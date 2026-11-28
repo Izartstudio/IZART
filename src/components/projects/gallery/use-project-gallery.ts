@@ -80,17 +80,22 @@ export function useProjectGallery(projects: ListingProject[], enabled: boolean) 
     requestRender();
   }, [projects.length, requestRender]);
 
-  const measure = useCallback(() => {
+  const measureScroll = useCallback(() => {
     const host = hostRef.current, gallery = galleryRef.current;
-    if (!host || !gallery || !enabledRef.current) return;
+    if (!host || !gallery) return;
     const offset = Number.parseFloat(getComputedStyle(gallery).top) || 0;
     scrollStart.current = Math.max(0, host.getBoundingClientRect().top + window.scrollY - offset);
     const mobile = matchMedia(MOBILE_QUERY).matches;
     const cardStep = gallery.offsetHeight * (mobile ? MOBILE_CARD_STEP : DESKTOP_CARD_STEP);
     scrollDistance.current = Math.max(1, Math.max(0, projects.length - 1) * cardStep);
+  }, [projects.length]);
+
+  const measure = useCallback(() => {
+    if (!enabledRef.current) return;
+    measureScroll();
     rendererRef.current?.resize();
     updateTarget();
-  }, [projects.length, updateTarget]);
+  }, [measureScroll, updateTarget]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -213,11 +218,21 @@ export function useProjectGallery(projects: ListingProject[], enabled: boolean) 
     };
   }, [measure, updateTarget]);
 
-  const goTo = useCallback((index: number) => {
+  const goTo = useCallback((index: number, instant = false) => {
     const destination = Math.min(projects.length - 1, Math.max(0, Math.round(index)));
+    if (instant) {
+      measureScroll();
+      // Enter Gallery already aligned to the selected card.
+      cancelAnimationFrame(frameId.current);
+      frameId.current = 0;
+      lastTime.current = 0;
+      targetProgress.current = displayProgress.current = destination;
+      select(destination);
+      if (canvasRef.current) canvasRef.current.dataset.painted = "false";
+    }
     const top = Math.max(0, scrollStart.current + scrollDistance.current * destination / Math.max(1, projects.length - 1));
-    window.scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }, [projects.length]);
+    window.scrollTo({ top, behavior: instant ? "instant" : matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [projects.length, measureScroll, select]);
 
   return { active, backdrop, hostRef, galleryRef, canvasRef, goTo };
 }

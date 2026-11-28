@@ -4,10 +4,10 @@ import { Showcase } from "@/components/home/showcase";
 import type { HomepageProject } from "@/sanity/projects";
 import { ProjectNavigationTheme } from "@/components/projects/project-navigation-theme.client";
 import type { Project } from "@/content/project";
+import { ProjectDetails } from "./project-details";
 import { ProjectHero } from "./project-hero";
 import { ProjectImageView } from "./project-image";
 import { ProjectVideo } from "./project-video";
-import { ProjectDetails } from "./project-details";
 
 function MediaStream({ project, eager = false }: { project: Project; eager?: boolean }) {
   return <>{project.media.map((panel, index) => <div className="project-panel" key={panel._key}>
@@ -18,7 +18,7 @@ function MediaStream({ project, eager = false }: { project: Project; eager?: boo
 export function ProjectPageView({ project, latestProjects = [] }: { project: Project; latestProjects?: HomepageProject[] }) {
   return <><main id="main" className="project"><ProjectNavigationTheme foreground="#fff" /><article>
     <ProjectHero project={project} />
-    <ProjectDetails project={project}><MediaStream project={project} eager /></ProjectDetails>
+    <ProjectDetails key={project.slug} project={project}><MediaStream project={project} eager /></ProjectDetails>
     <div data-project-latest-work><Showcase projects={latestProjects} latestWork={{ heading: project.latestWork?.heading || "Latest Work", introduction: project.latestWork?.introduction }} /></div>
   </article>
     <ContactForm />

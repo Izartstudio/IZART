@@ -33,7 +33,7 @@ export function HomeServices({ content }: { content: HomeServicesContent }) {
     const paint = (time: number) => {
       frame = 0;
       if (firstFrame) {
-        current = target = readPosition();
+        current = target = readPosition() ?? target;
         firstFrame = false;
       }
       const dt = previousTime ? Math.min((time - previousTime) / 1000, .064) : 1 / 60;
@@ -50,11 +50,20 @@ export function HomeServices({ content }: { content: HomeServicesContent }) {
       const { top, bottom } = track.getBoundingClientRect();
       const height = stage.offsetHeight;
       const travel = track.offsetHeight - height;
-      track.toggleAttribute("data-pinned", top <= 1 && bottom >= height - 1);
-      return travel > 0 ? Math.min(count, Math.max(0, (-top / travel) * count)) : 0;
+      track.toggleAttribute("data-pinned", travel > 0 && top <= 1 && bottom >= height - 1);
+      return travel > 0 ? Math.min(count, Math.max(0, (-top / travel) * count)) : null;
     };
     const update = () => {
-      target = readPosition();
+      const next = readPosition();
+      if (next === null) {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        firstFrame = true;
+        selected = -1;
+        previousTime = 0;
+        return;
+      }
+      target = next;
       if (!frame) frame = requestAnimationFrame(paint);
     };
     const schedule = update;
@@ -95,6 +104,10 @@ export function HomeServices({ content }: { content: HomeServicesContent }) {
     if (!track || !stage) return;
     const start = window.scrollY + track.getBoundingClientRect().top;
     const travel = track.offsetHeight - stage.offsetHeight;
+    if (travel <= 0) {
+      setActive(index);
+      return;
+    }
     const offset = ((index + .5) / count) * travel;
     window.scrollTo({ top: start + offset, behavior: "instant" });
   }

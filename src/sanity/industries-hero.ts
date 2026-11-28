@@ -4,7 +4,7 @@ import { createClient } from "@sanity/client";
 import type { BrandHeroContent } from "@/components/site/brand-hero";
 const fallback: BrandHeroContent = {
   title: "Built Across Industries.\nDesigned to Stand Apart.",
-  buttonLabel: "Explore industries", buttonHref: "/industries#industry-work",
+  buttonLabel: "Explore industries", buttonHref: "/industries#industry-directory",
 };
 const client = process.env.SANITY_PROJECT_ID ? createClient({ projectId: process.env.SANITY_PROJECT_ID, dataset: process.env.SANITY_DATASET || "production", apiVersion: "2026-09-17", useCdn: false, perspective: "published", token: process.env.SANITY_API_READ_TOKEN }) : null;
 export const getIndustriesHero = cache(async (): Promise<BrandHeroContent> => {

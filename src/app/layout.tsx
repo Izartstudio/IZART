@@ -1,3 +1,4 @@
+import { getMenuProject } from "@/sanity/projects";
 import type { Metadata } from "next";
 import { SiteNavigation } from "@/components/site/site-navigation";
 import { site } from "@/lib/site";
@@ -11,6 +12,6 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', images: ['/assets/site/open-menu-project.png'] },
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION, other: process.env.BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } : {} },
 };
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><a className="skip-link" href="#main">Skip to content</a><SiteNavigation />{children}</body></html>;
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body><a className="skip-link" href="#main">Skip to content</a><SiteNavigation project={await getMenuProject()} />{children}</body></html>;
 }

@@ -69,7 +69,7 @@ function frameArtwork(image: HTMLImageElement, mark: HTMLImageElement | null, as
   return card;
 }
 
-export function HeroTunnel({ leftImages, rightImages }: { leftImages?: string[]; rightImages?: string[] }) {
+export function HeroTunnel({ leftImages, rightImages, originalArtwork = false }: { leftImages?: string[]; rightImages?: string[]; originalArtwork?: boolean }) {
   const frameRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -79,7 +79,7 @@ export function HeroTunnel({ leftImages, rightImages }: { leftImages?: string[];
     let disposed = false;
     let cleanup = () => { disposed = true; };
 
-    void Promise.all([import("three"), loadCardMark()]).then(([THREE, mark]) => {
+    void Promise.all([import("three"), originalArtwork ? null : loadCardMark()]).then(([THREE, mark]) => {
       if (disposed) return;
 
       const scene = new THREE.Scene();
@@ -100,6 +100,14 @@ export function HeroTunnel({ leftImages, rightImages }: { leftImages?: string[];
       const geometry = new THREE.PlaneGeometry(1, 1);
       const fading = new Set<MeshBasicMaterial>();
       const textures = new Set<Texture>();
+      const artworkRatios = new Map<MeshBasicMaterial, number>();
+
+      const sizeCard = (mesh: Mesh<PlaneGeometry, MeshBasicMaterial>) => {
+        const ratio = artworkRatios.get(mesh.material);
+        if (!ratio) return;
+        const width = Math.min(SEGMENT_DEPTH, rowHeight * ratio);
+        mesh.scale.set(width, width / ratio, 1);
+      };
 
       const makeMaterials = (urls: string[]) => urls.map((url) => {
         const material = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, side: THREE.DoubleSide });
@@ -108,7 +116,7 @@ export function HeroTunnel({ leftImages, rightImages }: { leftImages?: string[];
           : url;
         loader.load(source, (artwork) => {
           if (disposed) { artwork.dispose(); return; }
-          const card = frameArtwork(artwork.image, mark, SEGMENT_DEPTH / rowHeight);
+          const card = originalArtwork ? null : frameArtwork(artwork.image, mark, SEGMENT_DEPTH / rowHeight);
           const texture = card ? new THREE.CanvasTexture(card) : artwork;
           if (card) artwork.dispose();
           texture.minFilter = THREE.LinearFilter;
@@ -119,6 +127,14 @@ export function HeroTunnel({ leftImages, rightImages }: { leftImages?: string[];
           texture.wrapT = THREE.ClampToEdgeWrapping;
           material.map = texture;
           material.needsUpdate = true;
+          if (originalArtwork) {
+            artworkRatios.set(material, artwork.image.width / artwork.image.height);
+            for (const segment of segments) {
+              for (const mesh of [...segment.userData.leftCards, ...segment.userData.rightCards]) {
+                if (mesh.material === material) sizeCard(mesh);
+              }
+            }
+          }
           textures.add(texture);
           fading.add(material);
         });
@@ -153,6 +169,7 @@ export function HeroTunnel({ leftImages, rightImages }: { leftImages?: string[];
         const materials = isLeft ? leftMaterials : rightMaterials;
         const index = isLeft ? leftIndex++ : rightIndex++;
         mesh.material = materials[index % materials.length];
+        if (originalArtwork) sizeCard(mesh);
         mesh.visible = true;
       };
 
@@ -259,7 +276,7 @@ export function HeroTunnel({ leftImages, rightImages }: { leftImages?: string[];
     });
 
     return () => cleanup();
-  }, [leftImages, rightImages]);
+  }, [leftImages, rightImages, originalArtwork]);
 
   return <div ref={frameRef} className="home-hero__tunnel" aria-hidden="true" />;
 }

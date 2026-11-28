@@ -5,17 +5,24 @@ import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { useSectionCursor } from "@/hooks/use-section-cursor";
 import { ScrollIndicator, projectProgressLeft } from "@/components/site/scroll-indicator";
 
-const compactQuery = "(max-width: 991px)";
+const shortQuery = "(max-height: 520px)";
+const compactQuery = "(max-width: 991px), (max-height: 520px)";
 const subscribeCompact = (notify: () => void) => {
   const query = window.matchMedia(compactQuery);
+  const short = window.matchMedia(shortQuery);
   query.addEventListener("change", notify);
-  return () => query.removeEventListener("change", notify);
+  short.addEventListener("change", notify);
+  return () => {
+    query.removeEventListener("change", notify);
+    short.removeEventListener("change", notify);
+  };
 };
-const getCompactSnapshot = () => window.matchMedia(compactQuery).matches;
-const getServerSnapshot = () => false;
+const getCompactSnapshot = () => window.matchMedia(shortQuery).matches ? "short" : window.matchMedia(compactQuery).matches ? "compact" : "wide";
+const getServerSnapshot = () => "wide" as const;
 
 export function ShowcaseMotion({ children, projectCount, bridge, header, latestWork = false }: { children: ReactNode; projectCount: number; bridge?: ReactNode; header?: ReactNode; latestWork?: boolean }) {
-  const compact = useSyncExternalStore(subscribeCompact, getCompactSnapshot, getServerSnapshot);
+  const layout = useSyncExternalStore(subscribeCompact, getCompactSnapshot, getServerSnapshot);
+  const compact = layout !== "wide";
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
@@ -36,8 +43,35 @@ export function ShowcaseMotion({ children, projectCount, bridge, header, latestW
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let cards = Array.from(track.querySelectorAll<HTMLElement>(".showcase-card"));
-    const bridge = track.querySelector<HTMLElement>(".point-to-pixel");
-    const bridgeSteps = Array.from(bridge?.querySelectorAll<HTMLElement>("[data-bridge-step]") ?? [], element => ({
+    const playVideo = (event: Event) => {
+      const video = (event.currentTarget as HTMLElement).querySelector("video");
+      if (video) void video.play().catch(() => undefined);
+    };
+    const pauseVideo = (event: Event) => {
+      const video = (event.currentTarget as HTMLElement).querySelector("video");
+      if (video) { video.pause(); video.currentTime = 0; }
+    };
+
+    cards.forEach((card) => {
+      card.addEventListener("pointerenter", playVideo);
+      card.addEventListener("pointerleave", pauseVideo);
+      card.addEventListener("focus", playVideo);
+      card.addEventListener("blur", pauseVideo);
+    });
+    const removeVideoListeners = () => {
+      cards.forEach((card) => {
+        card.removeEventListener("pointerenter", playVideo);
+        card.removeEventListener("pointerleave", pauseVideo);
+        card.removeEventListener("focus", playVideo);
+        card.removeEventListener("blur", pauseVideo);
+      });
+    };
+    if (bridge && layout === "short") {
+      track.style.removeProperty("transform");
+      return removeVideoListeners;
+    }
+    const bridgeElement = track.querySelector<HTMLElement>(".point-to-pixel");
+    const bridgeSteps = Array.from(bridgeElement?.querySelectorAll<HTMLElement>("[data-bridge-step]") ?? [], element => ({
       element,
       at: Number(element.dataset.bridgeAt || 0),
     }));
@@ -61,7 +95,7 @@ export function ShowcaseMotion({ children, projectCount, bridge, header, latestW
       frame = 0;
       // The sticky container releases at the native scroll boundary. The bridge
       // must reach its final horizontal offset on that same frame.
-      if (firstFrame || bridge) {
+      if (firstFrame || bridgeElement) {
         currentOffset = targetOffset = readTarget();
         firstFrame = false;
       }
@@ -84,7 +118,7 @@ export function ShowcaseMotion({ children, projectCount, bridge, header, latestW
       // The flex rail positions the end ticks half a tick-width inside its edges.
       indicator.style.left = projectProgressLeft(progress);
 
-      if (bridge) {
+      if (bridgeElement) {
         const bridgeLeft = bridgeStart - currentOffset;
         const fadeProgress = 1 - Math.min(1, Math.max(0, (bridgeLeft - viewportWidth * .5) / (viewportWidth * .5)));
         const bridgeProgress = Math.min(1, Math.max(0, (viewportWidth * .82 - bridgeLeft) / Math.max(1, viewportWidth)));
@@ -120,7 +154,7 @@ export function ShowcaseMotion({ children, projectCount, bridge, header, latestW
       travel = Math.max(0, track.scrollWidth - viewportWidth);
       sectionTop = section.getBoundingClientRect().top - (scrollRoot?.getBoundingClientRect().top || 0) + scrollPosition();
       const trackLeft = track.getBoundingClientRect().left;
-      bridgeStart = bridge ? bridge.getBoundingClientRect().left - trackLeft : 0;
+      bridgeStart = bridgeElement ? bridgeElement.getBoundingClientRect().left - trackLeft : 0;
       const firstCardLeft = cards[0]?.getBoundingClientRect().left ?? trackLeft;
       projectOffsets = cards.map(card => {
         const rect = card.getBoundingClientRect();
@@ -130,7 +164,7 @@ export function ShowcaseMotion({ children, projectCount, bridge, header, latestW
       const lastProjectOffset = Math.max(0, projectOffsets.at(-1) ?? 0);
       // A standalone rail ends at the last card center. When Point to Pixel
       // follows the cards, allow the track to continue into that animation.
-      travel = bridge ? Math.max(travel, lastProjectOffset) : lastProjectOffset;
+      travel = bridgeElement ? Math.max(travel, lastProjectOffset) : lastProjectOffset;
       section.style.setProperty("--showcase-travel", `${travel}px`);
       currentOffset = Math.min(travel, currentOffset);
       updateTarget();
@@ -142,17 +176,17 @@ export function ShowcaseMotion({ children, projectCount, bridge, header, latestW
       else window.scrollTo(options);
       updateTarget();
     };
-    const playVideo = (event: Event) => {
-      const video = (event.currentTarget as HTMLElement).querySelector("video");
-      if (video) void video.play().catch(() => undefined);
-    };
-    const pauseVideo = (event: Event) => {
-      const video = (event.currentTarget as HTMLElement).querySelector("video");
-      if (video) { video.pause(); video.currentTime = 0; }
+    let measurementFrame = 0;
+    const scheduleMeasure = () => {
+      if (measurementFrame) return;
+      measurementFrame = requestAnimationFrame(() => {
+        measurementFrame = 0;
+        measure();
+      });
     };
 
     measure();
-    const observer = new ResizeObserver(measure);
+    const observer = new ResizeObserver(scheduleMeasure);
     observer.observe(track);
     observer.observe(section);
     observer.observe(document.body);
@@ -162,15 +196,10 @@ export function ShowcaseMotion({ children, projectCount, bridge, header, latestW
     gallery?.addEventListener("scroll", onScroll, { passive: true });
     motionQuery.addEventListener("change", measure);
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", measure, { passive: true });
-    cards.forEach((card) => {
-      card.addEventListener("pointerenter", playVideo);
-      card.addEventListener("pointerleave", pauseVideo);
-      card.addEventListener("focus", playVideo);
-      card.addEventListener("blur", pauseVideo);
-    });
+    window.addEventListener("resize", scheduleMeasure, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(measurementFrame);
       sticky?.removeAttribute("data-cards-hidden");
       navigateRef.current = () => undefined;
       observer.disconnect();
@@ -178,17 +207,12 @@ export function ShowcaseMotion({ children, projectCount, bridge, header, latestW
       gallery?.removeEventListener("scroll", onScroll);
       motionQuery.removeEventListener("change", measure);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", measure);
-      cards.forEach((card) => {
-        card.removeEventListener("pointerenter", playVideo);
-        card.removeEventListener("pointerleave", pauseVideo);
-        card.removeEventListener("focus", playVideo);
-        card.removeEventListener("blur", pauseVideo);
-      });
+      window.removeEventListener("resize", scheduleMeasure);
+      removeVideoListeners();
     };
-  }, [children, projectCount, compact, latestWork, header]);
+  }, [children, projectCount, compact, latestWork, header, bridge, layout]);
 
-  return <>{header && <div className="showcase-industries-intro">{header}</div>}<section ref={sectionRef} className={`showcase${latestWork ? " showcase--latest" : header ? " showcase--industries" : ""}`} aria-labelledby="showcase-title">
+  return <>{header && <div className="showcase-industries-intro">{header}</div>}<section ref={sectionRef} id={bridge ? "selected-work" : undefined} className={`showcase${latestWork ? " showcase--latest" : header ? " showcase--industries" : ""}`} aria-labelledby="showcase-title">
     <div ref={stickyRef} className="showcase__sticky">
       <div ref={trackRef} className="showcase__track">{children}{!compact && bridge}</div>
       <ScrollIndicator variant="ruler" count={projectCount} className="showcase-progress" markerRef={progressRef}>

@@ -9,7 +9,7 @@ function ArchiveCard({ image, index }: { image: CareersImage; index: number }) {
     <div className="careers-media">
       <Image src={image.url} alt={image.alt} fill sizes="(max-width: 700px) 88vw, 22vw" style={{ objectPosition: image.position || "50% 50%" }} />
     </div>
-    <figcaption>{image.label}</figcaption>
+
   </figure>;
 }
 

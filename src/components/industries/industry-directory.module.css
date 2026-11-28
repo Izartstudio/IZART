@@ -1,0 +1,133 @@
+.section {
+  --accent: #35de12;
+  display: grid;
+  grid-template-columns: minmax(0, 227fr) minmax(0, 433fr) minmax(0, 480fr);
+  column-gap: clamp(28px, 6.94vw, 100px);
+  row-gap: clamp(48px, 8.6vw, 124px);
+  align-items: start;
+  padding: clamp(36px, 3.47vw, 50px) max(22px, 3.47vw) clamp(56px, 6vw, 86px);
+  scroll-margin-top: 96px;
+  background: #000;
+  color: #f5f5f5;
+  font-family: "Izart Grid Text", Arial, sans-serif;
+}
+
+.label { justify-self: start; min-width: 150px; justify-content: center; }
+.intro { grid-column: 3; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.5; margin: 0; }
+.navigator { border-inline-start: 1px solid #555; }
+.navigator button {
+  display: block;
+  min-height: 45px;
+  width: 100%;
+  margin-inline-start: -1px;
+  padding: 8px 12px 8px 20px;
+  border: 0;
+  border-inline-start: 1px solid transparent;
+  background: none;
+  color: #949494;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.navigator button[aria-current] { border-color: var(--accent); color: #fff; }
+.navigator button:hover, .navigator button:focus-visible { color: #fff; }
+.scroller { position: relative; min-width: 0; }
+.scroller::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 36px;
+  pointer-events: none;
+  background: linear-gradient(transparent, #000);
+}
+.groups {
+  --directory-height: clamp(360px, 68svh, 670px);
+  position: relative;
+  max-height: var(--directory-height);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #343434 transparent;
+  padding-bottom: 24px;
+}
+.group { min-height: 233px; padding-bottom: 40px; }
+.group h3 {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 0 0 17px;
+  border-bottom: 1px solid #252525;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.group h3 span[data-active="true"] { color: var(--accent); }
+.group ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 26px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #a0a0a0;
+  font-size: 14px;
+}
+.group a { text-decoration: none; }
+.group a:hover, .group a:focus-visible { color: var(--accent); }
+.group li a span { opacity: 0; }
+.group li a:is(:hover, :focus-visible) span { opacity: 1; }
+
+.preview { margin: 0; }
+.preview img { display: block; width: 100%; height: auto; }
+.preview figcaption { margin-top: clamp(18px, 2.15vw, 31px); }
+.preview strong { color: var(--accent); font-weight: 400; }
+.preview p { margin: 10px 0 0; font-size: 14px; line-height: 1.5; }
+
+@media (max-width: 1050px) {
+  .section { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .intro { grid-column: 2; }
+  .navigator { grid-column: 1 / -1; display: flex; overflow-x: auto; border-inline-start: 0; border-block-end: 1px solid #444; }
+  .navigator button { width: auto; flex: none; margin: 0; border-inline-start: 0; border-block-end: 1px solid transparent; padding-inline: 14px; }
+  .scroller, .preview { margin-top: calc(-1 * clamp(26px, 4vw, 44px)); }
+}
+
+@media (max-width: 700px) {
+  .section { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .intro { grid-column: 1; }
+  .scroller, .preview { margin-top: 0; }
+  .preview { max-width: 480px; }
+  .group { min-height: 210px; }
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-rows: 9.4% minmax(0, 1fr) 9.4%;
+  overflow: hidden;
+  background: #0b1009;
+}
+.frame :global(.artwork-strip) {
+  font-size: clamp(8px, .8vw, 11px);
+  background: linear-gradient(105deg, #11190c, #0a0e07 54%, #10160b);
+}
+.frame :global(.artwork-strip--bottom) { padding-inline: 2%; }
+.frameNumber {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 9.4%;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  font-size: clamp(8px, .8vw, 11px);
+}
+.artwork {
+  position: relative;
+  background:
+    linear-gradient(#1a3814 1px, transparent 1px),
+    linear-gradient(90deg, #1a3814 1px, transparent 1px),
+    #020402;
+  background-size: calc(100% / 9) calc(100% / 7);
+}
+.artwork img { object-fit: contain; }

@@ -8,6 +8,7 @@ import { ProjectImageView } from "@/components/project/project-image";
 import type { ProjectImage } from "@/content/project";
 import styles from "./industries-hero.module.css";
 
+
 export type IndustryPreview = { name: string; project: string; href: string; image: ProjectImage };
 
 export function IndustriesShowcase({ industries }: { industries: IndustryPreview[] }) {

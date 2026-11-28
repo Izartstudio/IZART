@@ -9,7 +9,7 @@ const reasons = [
   { title: "Connected by design", description: "We build cohesive brand experiences across physical and digital environments." },
 ];
 
-export function WhyUs() {
+export function WhyUs({ content }: { content?: { heading?: string; intro?: string; reasons?: typeof reasons } } = {}) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -30,12 +30,12 @@ export function WhyUs() {
 
   return <section ref={sectionRef} className={styles.section} aria-labelledby="industries-why-us">
     <h2 id="industries-why-us" className="section-selection">
-      <span className="section-selection__text">Why Us</span>
+      <span className="section-selection__text">{content?.heading || "Why Us"}</span>
       {["top", "right", "bottom", "left"].map(edge => <i key={edge} className={`selection-border selection-border--${edge}`} aria-hidden="true" />)}
     </h2>
-    <p className={styles.intro}>Good branding starts with understanding the business, its people, and environment. We apply strategic thinking and design expertise to create distinctive brand experiences grounded in business realities.</p>
+    <p className={styles.intro}>{content?.intro || "Good branding starts with understanding the business, its people, and environment. We apply strategic thinking and design expertise to create distinctive brand experiences grounded in business realities."}</p>
     <ol className={styles.reasons} role="list">
-      {reasons.map((reason, index) => <li key={reason.title}>
+      {(content?.reasons?.length ? content.reasons : reasons).map((reason, index) => <li key={reason.title}>
         <h3>{reason.title}</h3>
         <p>{reason.description}</p>
         <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>

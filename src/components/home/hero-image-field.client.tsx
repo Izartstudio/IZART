@@ -1,10 +1,12 @@
 "use client";
 
+import type { HomeHeroArtwork } from "@/content/home-hero-artwork";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { preload } from "react-dom";
 import { getImageProps } from "next/image";
 import type { Mesh, MeshBasicMaterial, PlaneGeometry, Texture } from "three";
 import { heroLeftImages, heroRightImages } from "@/content/hero-images";
+import { useHomeNavigationRevision } from "./home-navigation";
 import styles from "./hero-image-field.module.css";
 
 // Stable, repeatable positions keep the scene consistent across renders and visits.
@@ -13,37 +15,49 @@ const noise = (seed: number) => {
   return value - Math.floor(value);
 };
 
+function textureSource(src: string) {
+  // TextureLoader has no srcset support. Use a single bounded image width.
+  const { props } = getImageProps({ src, alt: "", fill: true, sizes: "640px" });
+  const candidate = props.srcSet?.split(", ").find(item => item.endsWith(" 640w"));
+  return candidate?.slice(0, -5) ?? props.src;
+}
+
 const introDuration = 3.5;
 const introProgress = (elapsed: number) => Math.min(1, elapsed / introDuration);
 const cameraTravel = (progress: number) => (1 - Math.cos(Math.PI * progress)) / 2;
-let homeCamera: { yaw: number; height: number; elapsed: number } | undefined;
+let homeCamera: { revision: number; yaw: number; height: number; elapsed: number } | undefined;
 
-export function HeroImageField({ leftImages = heroLeftImages, rightImages = heroRightImages, projectImages }: { projectImages?: string[]; leftImages?: string[]; rightImages?: string[] }) {
+export function HeroImageField({ leftImages = heroLeftImages, rightImages = heroRightImages, artwork }: { artwork?: HomeHeroArtwork[]; leftImages?: string[]; rightImages?: string[] }) {
   const frameRef = useRef<HTMLDivElement>(null);
+  const revision = useHomeNavigationRevision();
 
-  const isHome = Boolean(projectImages?.length);
-  if (isHome) {
-    for (const src of heroLeftImages.slice(0, 3)) {
-      preload(src, { as: "image", crossOrigin: "anonymous", fetchPriority: "high" });
+  const isHome = Boolean(artwork?.length);
+  if (artwork) {
+    for (const { url: src } of artwork.slice(0, 2)) {
+      preload(textureSource(src), { as: "image", crossOrigin: "anonymous", fetchPriority: "high" });
     }
   }
   useLayoutEffect(() => {
     if (!isHome) return;
     const section = frameRef.current?.parentElement;
-    if (homeCamera) {
+    if (homeCamera?.revision === revision) {
       section?.style.setProperty("--hero-intro", String(cameraTravel(introProgress(homeCamera.elapsed))));
       frameRef.current?.setAttribute("data-returning", "");
+    } else {
+      section?.style.removeProperty("--hero-intro");
+      frameRef.current?.removeAttribute("data-returning");
     }
-  }, [isHome]);
+  }, [isHome, revision]);
 
   useEffect(() => {
     const frame = frameRef.current;
     const section = frame?.parentElement;
     if (!frame || !section) return;
-    const returningCamera = isHome ? homeCamera : undefined;
+    const returningCamera = isHome && homeCamera?.revision === revision ? homeCamera : undefined;
     let disposed = false;
     let cleanup = () => { disposed = true; };
-    const urls = [...new Set([...(projectImages || []), ...leftImages, ...rightImages])];
+    const artworkByUrl = new Map(artwork?.map(image => [image.url, image]));
+    const urls = artwork ? [...artworkByUrl.keys()] : [...new Set([...leftImages, ...rightImages])];
     if (!urls.length) return;
 
     void Promise.all([
@@ -89,69 +103,108 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
         color: "#b6bcb1", transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false,
       }));
       const imageFade = new Float32Array(urls.length);
-      type Card = { mesh: Mesh<PlaneGeometry, MeshBasicMaterial>; image: number; width: number; tilt: number };
+      type Card = {
+        mesh: Mesh<PlaneGeometry, MeshBasicMaterial>;
+        image: number;
+        width: number;
+        opacity: number;
+        desktopOnly: boolean;
+      };
       const cards: Card[] = [];
-      // Seeded scattering keeps the composition organic and stable across renders.
-      const placements: { longitude: number; latitude: number }[] = [];
-      for (let attempt = 0; attempt < 1600 && cards.length < 250; attempt++) {
-        const seed = attempt + 1;
-        const longitude = noise(seed) * Math.PI * 2;
-        const latitude = (noise(seed + 1701) - .5) * 4.8;
-        const crowded = placements.some(position => {
-          const difference = Math.abs(longitude - position.longitude);
-          const horizontal = Math.min(difference, Math.PI * 2 - difference);
-          return Math.hypot(horizontal, latitude - position.latitude) < .19;
-        });
-        if (crowded) continue;
-        placements.push({ longitude, latitude });
-        const radius = 11 + noise(seed + 3201) * 3;
-        const image = Math.floor(noise(seed + 4901) * urls.length);
+      const artworkCards = urls.map((): Card[] => []);
+      const fullCircle = 2 * Math.PI;
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      const desktopCount = Math.min(Math.max(90, urls.length), urls.length * 3);
+      const touchCount = Math.min(44, desktopCount);
+      const placements: { longitude: number; elevation: number; halfWidth: number; halfHeight: number }[] = [];
+      // Compose the opening angle, then extend the arrangement around the viewer.
+      // Values are horizontal and vertical offsets relative to camera depth.
+      const opening: readonly [number, number, number][] = [
+        [-1.05, .24, 1.30], [-.64, .09, 1.08], [-.88, -.25, .96],
+        [-.35, .39, 1.13], [-.43, -.25, .73], [-.69, -.46, .94],
+        [-.19, .12, .62], [.13, .14, .76], [.24, -.16, .78],
+        [.44, .02, 1.27], [.71, .23, 1.17], [1.08, .32, 1.34],
+        [.32, -.39, .98], [.89, -.37, .94], [-.02, -.46, .73],
+      ];
+      for (let slot = 0; slot < desktopCount; slot++) {
+        const image = slot % urls.length;
+        const repeatIndex = Math.floor(slot / urls.length);
+        const seed = slot + 1;
+        const openingSlot = opening[slot];
+        const anchor = openingSlot ? Math.atan(openingSlot[0])
+          : repeatIndex ? placements[image].longitude + repeatIndex * fullCircle / 3 : image * goldenAngle;
+        const depth = (image + repeatIndex) % 3;
+        const radius = [10, 14, 19][depth] + noise(seed + 3201) * 1.8;
+        const width = [2.05, 2.45, 2.7][depth] * (openingSlot?.[2] ?? (.8 + noise(seed + 6101) * .42));
+        const halfWidth = width / (2 * radius);
+        // Reserve room for portrait artwork before its texture has loaded.
+        const halfHeight = halfWidth / (artworkByUrl.get(urls[image])?.aspectRatio ?? .65);
+        let longitude = (anchor + fullCircle) % fullCircle;
+        let elevation = openingSlot ? openingSlot[1] * Math.cos(anchor) : 0;
+        let bestClearance = -Infinity;
+        for (let attempt = 0; attempt < (openingSlot ? 0 : 64); attempt++) {
+          const sample = seed * 101 + attempt;
+          const angle = (anchor + (noise(sample) - .5) * (repeatIndex ? .22 : .5) + fullCircle) % fullCircle;
+          const level = (noise(sample + 4619) - .5) * 2.3;
+          const clearance = placements.reduce((nearest, other) => {
+            const angleDifference = Math.abs(angle - other.longitude);
+            const horizontal = Math.min(angleDifference, fullCircle - angleDifference);
+            const vertical = Math.abs(level - other.elevation);
+            const gap = Math.max(horizontal - halfWidth - other.halfWidth, vertical - halfHeight - other.halfHeight);
+            return Math.min(nearest, gap);
+          }, Infinity);
+          if (clearance <= bestClearance) continue;
+          bestClearance = clearance;
+          longitude = angle;
+          elevation = level;
+        }
+        placements.push({ longitude, elevation, halfWidth, halfHeight });
+        const height = elevation * radius;
         const mesh = new THREE.Mesh(geometry, materials[image].clone());
-        mesh.position.set(Math.sin(longitude) * radius, latitude * 12, -Math.cos(longitude) * radius);
-        mesh.lookAt(0, mesh.position.y, 0);
-        const width = 1.1 + noise(seed + 6101) ** 1.6 * 3;
+        mesh.position.set(Math.sin(longitude) * radius, height, -Math.cos(longitude) * radius);
+        mesh.lookAt(0, height, 0);
+        mesh.rotation.y += (noise(seed + 9001) - .5) * .24;
         mesh.scale.set(width, width / 1.25, 1);
+        mesh.visible = false;
         group.add(mesh);
-        cards.push({ mesh, image, width, tilt: mesh.rotation.y });
+        const card = { mesh, image, width, opacity: [1, .85, .66][depth], desktopOnly: slot >= touchCount };
+        cards.push(card);
+        artworkCards[image].push(card);
       }
       let failed = 0;
       let introElapsed = returningCamera?.elapsed ?? 0;
       let introFinished = false;
       let presented = false;
-      urls.forEach((url, index) => {
-        // Same-origin optimized textures also work when the asset CDN omits CORS
-        // headers. Ordinary <img> tags can display those files; WebGL cannot.
-        const textureUrl = url.startsWith("https://cdn.sanity.io/")
-          ? getImageProps({ src: url, alt: "", width: 512, height: 512, quality: 90 }).props.src
-          : url;
-        loader.load(textureUrl, artwork => {
-          if (disposed) { artwork.dispose(); return; }
-          const source = artwork.image as HTMLImageElement;
+      let nextImage = 0;
+      const loadNextImage = () => {
+        if (disposed || nextImage >= urls.length) return;
+        const index = nextImage++;
+        loader.load(textureSource(urls[index]), imageTexture => {
+          if (disposed) { imageTexture.dispose(); return; }
+          const source = imageTexture.image as HTMLImageElement;
           const originalAspect = source.width / source.height;
-          const aspect = projectImages?.includes(url) ? 400 / 501 : originalAspect;
-          const texture = artwork;
-          texture.repeat.set(Math.min(1, aspect / originalAspect), Math.min(1, originalAspect / aspect));
-          texture.offset.set((1 - texture.repeat.x) / 2, (1 - texture.repeat.y) / 2);
+          const texture = imageTexture;
           texture.colorSpace = THREE.SRGBColorSpace;
           texture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
           renderer.initTexture(texture);
           textures.add(texture);
           materials[index].map = texture;
           materials[index].needsUpdate = true;
-          cards.forEach(card => {
-            if (card.image !== index) return;
-            card.mesh.scale.y = card.width / aspect;
-            card.mesh.material.map = texture;
-            card.mesh.material.needsUpdate = true;
-          });
+          for (const { mesh, width } of artworkCards[index]) {
+            mesh.scale.set(width, width / originalAspect, 1);
+            mesh.material.map = texture;
+            mesh.material.needsUpdate = true;
+          }
           requestFrame();
+          loadNextImage();
         }, undefined, () => {
           if (disposed) return;
           failed++;
           if (failed === urls.length) frame.dataset.renderer = "fallback";
           else requestFrame();
+          loadNextImage();
         });
-      });
+      };
 
       const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
       let visible = true;
@@ -167,19 +220,21 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
       const cardDirection = new THREE.Vector3();
       const viewFrustum = new THREE.Frustum();
       const projectionView = new THREE.Matrix4();
+      const bounds = new THREE.Sphere();
+      const touchLayout = window.matchMedia("(max-width: 1024px), (pointer: coarse)");
       let drag: { x: number; y: number; yaw: number; id: number } | null = null;
       let contextLost = false;
       const canRender = () => !contextLost && visible && !document.hidden && !disposed && frame.dataset.renderer !== "fallback";
       const render = (now: number) => {
         raf = 0;
         if (!canRender()) { previousTime = 0; return; }
-        const delta = previousTime ? Math.min((now - previousTime) / 1000, .15) : 1 / 60;
+        const delta = previousTime ? Math.min((now - previousTime) / 1000, .064) : 1 / 60;
         previousTime = now;
         if (!textures.size) { previousTime = 0; return; }
         if (presented) introElapsed += delta;
         const progress = motion.matches ? 1 : introProgress(introElapsed);
         const entrance = cameraTravel(progress);
-        if (presented) section.style.setProperty("--hero-intro", String(entrance));
+        if (presented && !introFinished) section.style.setProperty("--hero-intro", String(entrance));
 
         const blend = 1 - Math.exp(-6 * delta);
         const interactionWeight = motion.matches ? 0 : entrance;
@@ -195,18 +250,10 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
         trail.uniforms.damp.value = motionAmount > .005 ? Math.pow(.38 + motionAmount * .2, delta * 60) : 0;
         camera.rotation.set(0, yaw, 0);
         camera.position.set(0, cameraHeight, 0);
-        if (!introFinished) {
-          // Enter the cylinder along its axis of view. Perspective carries the
-          // foreground cards out to the edges while distant cards stay near center.
-          const distance = 16 * (1 - entrance);
-          camera.position.z += distance;
-          for (const card of cards) {
-            const side = Math.sign(card.mesh.position.x);
-            card.mesh.rotation.y = card.tilt - side * .28 * (1 - THREE.MathUtils.smoothstep(introElapsed, 2.5, introDuration));
-          }
-        }
+        if (!introFinished) camera.position.z += 16 * (1 - entrance);
         if (!introFinished && progress === 1) {
           introFinished = true;
+          section.style.setProperty("--hero-intro", "1");
           frame.dataset.intro = "complete";
         }
         let imagesFading = false;
@@ -217,23 +264,27 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
           if (imageFade[index] < 1) imagesFading = true;
         });
         camera.getWorldDirection(viewDirection);
+        projectionView.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+        viewFrustum.setFromProjectionMatrix(projectionView);
         let hasVisibleArtwork = false;
-        if (!presented) {
-          scene.updateMatrixWorld();
-          projectionView.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-          viewFrustum.setFromProjectionMatrix(projectionView);
-        }
+        const compact = touchLayout.matches;
         for (const card of cards) {
-          cardDirection.copy(card.mesh.position).multiplyScalar(group.scale.x).sub(camera.position);
+          const { mesh, image } = card;
+          mesh.visible = false;
+          const opacity = materials[image].opacity;
+          if (!opacity || (compact && card.desktopOnly)) continue;
+          cardDirection.copy(mesh.position).sub(camera.position);
           const forwardDistance = cardDirection.dot(viewDirection);
-          const cameraClearance = THREE.MathUtils.smoothstep(forwardDistance, 3.5, 7);
-          cardDirection.normalize();
-          const alignment = Math.max(0, cardDirection.dot(viewDirection));
-          const frontOpacity = .28 + .72 * THREE.MathUtils.smoothstep(alignment, .45, .98);
-          card.mesh.material.opacity = materials[card.image].opacity * frontOpacity * cameraClearance;
-          if (!presented && !hasVisibleArtwork && card.mesh.material.opacity > 0) {
-            hasVisibleArtwork = viewFrustum.intersectsObject(card.mesh);
-          }
+          const clearance = THREE.MathUtils.smoothstep(forwardDistance, 4.5, 8);
+          if (!clearance) continue;
+          bounds.center.copy(mesh.position);
+          bounds.radius = Math.hypot(mesh.scale.x, mesh.scale.y) / 2;
+          if (!viewFrustum.intersectsSphere(bounds)) continue;
+          const alignment = Math.max(0, cardDirection.normalize().dot(viewDirection));
+          const facing = .36 + .64 * THREE.MathUtils.smoothstep(alignment, .42, .97);
+          mesh.material.opacity = opacity * facing * clearance * card.opacity;
+          mesh.visible = true;
+          hasVisibleArtwork = true;
         }
         composer.render(delta);
         if (!presented && hasVisibleArtwork) {
@@ -244,20 +295,31 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
           previousTime = 0;
           return;
         }
-        if (isHome && presented) homeCamera = { yaw, height: cameraHeight, elapsed: Math.min(introDuration, motion.matches ? introDuration : introElapsed) };
+        if (isHome && presented) homeCamera = { revision, yaw, height: cameraHeight, elapsed: Math.min(introDuration, motion.matches ? introDuration : introElapsed) };
         const stillTurning = Math.abs(desiredYaw - yaw) > .00005 || Math.abs(desiredHeight - cameraHeight) > .00005;
         const hoverPending = !motion.matches && (Math.abs(targetYaw + dragYaw - yaw) > .00005 || Math.abs(targetHeight - cameraHeight) > .00005);
         if (imagesFading || !introFinished || stillTurning || hoverPending || motionAmount > .001) requestFrame();
         else previousTime = 0;
       };
       function requestFrame() { if (!raf && canRender()) raf = requestAnimationFrame(render); }
+      let resizeFrame = 0;
+      let lastWidth = 0;
+      let lastHeight = 0;
+      let lastRatio = 0;
       const resize = () => {
+        resizeFrame = 0;
         const width = Math.max(1, frame.clientWidth);
         const height = Math.max(1, frame.clientHeight);
-        camera.fov = width < 768 ? 75 : 64;
+        const ratio = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(2_500_000 / (width * height)));
+        if (width === lastWidth && height === lastHeight && ratio === lastRatio) return;
+        lastWidth = width;
+        lastHeight = height;
+        lastRatio = ratio;
+        // Keep a comparable horizontal field of view as the aspect ratio changes.
+        camera.fov = THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(2 * Math.atan(1.05 * height / width)), 42, 83);
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setPixelRatio(ratio);
         renderer.setSize(width, height, false);
         composer.setPixelRatio(renderer.getPixelRatio());
         composer.setSize(width, height);
@@ -266,21 +328,22 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
       const pointerMove = (event: PointerEvent) => {
         if (motion.matches || !visible) return;
         const bounds = frame.getBoundingClientRect();
-        if (event.clientY < bounds.top || event.clientY > bounds.bottom) return;
+        if (!drag && (event.clientY < bounds.top || event.clientY > bounds.bottom || event.clientX < bounds.left || event.clientX > bounds.right)) return;
         if (event.pointerType === "mouse" && !drag) {
           const horizontal = THREE.MathUtils.clamp((event.clientX - bounds.left) / bounds.width * 2 - 1, -1, 1);
           const vertical = THREE.MathUtils.clamp((event.clientY - bounds.top) / bounds.height * 2 - 1, -1, 1);
           targetYaw = -horizontal * 2.2;
-          targetHeight = -vertical * 11.5;
+          targetHeight = -vertical * 7.5;
         }
         if (drag && drag.id === event.pointerId) dragYaw = drag.yaw - (event.clientX - drag.x) / bounds.width * 2.4;
         requestFrame();
       };
       const pointerDown = (event: PointerEvent) => {
         if (motion.matches || event.button !== 0 || (event.target as Element).closest("a,button,input")) return;
+        if (drag || !event.isPrimary) return;
         drag = { x: event.clientX, y: event.clientY, yaw: dragYaw, id: event.pointerId };
       };
-      const pointerUp = () => { drag = null; };
+      const pointerUp = (event: PointerEvent) => { if (drag?.id === event.pointerId) drag = null; };
       const pointerLeave = () => {
         drag = null;
         targetYaw = yaw - dragYaw;
@@ -301,7 +364,9 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
       };
       canvas.addEventListener("webglcontextlost", onContextLost);
       canvas.addEventListener("webglcontextrestored", onContextRestored);
-      const resizeObserver = new ResizeObserver(resize);
+      const resizeObserver = new ResizeObserver(() => {
+        if (!resizeFrame) resizeFrame = requestAnimationFrame(resize);
+      });
       resizeObserver.observe(frame);
       const intersectionObserver = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; onVisibility(); });
       intersectionObserver.observe(section);
@@ -312,11 +377,14 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
       window.addEventListener("pointercancel", pointerUp);
       document.addEventListener("visibilitychange", onVisibility);
       motion.addEventListener("change", onMotion);
+      touchLayout.addEventListener("change", requestFrame);
       resize();
+      for (let index = 0; index < 6; index++) loadNextImage();
       cleanup = () => {
         disposed = true;
         cancelAnimationFrame(raf);
         resizeObserver.disconnect();
+        cancelAnimationFrame(resizeFrame);
         intersectionObserver.disconnect();
         window.removeEventListener("pointermove", pointerMove);
         section.removeEventListener("pointerdown", pointerDown);
@@ -325,6 +393,7 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
         window.removeEventListener("pointercancel", pointerUp);
         document.removeEventListener("visibilitychange", onVisibility);
         motion.removeEventListener("change", onMotion);
+        touchLayout.removeEventListener("change", requestFrame);
         textures.forEach(texture => texture.dispose());
         materials.forEach(material => material.dispose());
         cards.forEach(card => card.mesh.material.dispose());
@@ -343,7 +412,7 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
       };
     }).catch(() => { if (!disposed) frame.dataset.renderer = "fallback"; });
     return () => cleanup();
-  }, [leftImages, rightImages, projectImages, isHome]);
+  }, [leftImages, rightImages, artwork, isHome, revision]);
 
   return <div ref={frameRef} className={styles.field} data-renderer="pending" aria-hidden="true" />;
 }

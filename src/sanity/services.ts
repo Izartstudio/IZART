@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { createClient } from "@sanity/client";
+import { serviceSubpages } from "@/content/service-subpages";
 
 export type ServicesHeroImage = { url: string; alt: string; position?: string };
 
@@ -81,10 +82,6 @@ export const getServicesHeroData = cache(async (): Promise<ServicesHeroData> => 
   return { images, labels };
 });
 
-export const getServicesHeroImages = cache(async (): Promise<ServicesHeroImage[]> => {
-  return (await getServicesHeroData()).images;
-});
-
 export type ServiceDetailContent = {
   showcase?: { heading?: string; description?: string; states?: import("@/components/services/service-showcase-data").ShowcaseService[] };
   title?: string;
@@ -97,20 +94,26 @@ export type ServiceDetailContent = {
 
 export const getServiceDetailContent = cache(async (slug: string): Promise<ServiceDetailContent> => {
   if (!client) return {};
-  const content = await client.fetch<ServiceDetailContent | null>(
+  const content = await client.fetch<(Omit<ServiceDetailContent, "heroImages"> & { heroImages?: Array<ServicesHeroImage & { hotspot?: { x: number; y: number } }> }) | null>(
     `*[_type == "serviceDetailPage" && service == $slug][0]{title, description,
-      "heroImages": heroImages[]{alt, "url": asset->url},
+      "heroImages": heroImages[]{alt, hotspot, "url": asset->url},
       "processSteps": processSteps[]{weekStart, weekEnd, number, title, description, "images": images[].asset->url},
       showcase{heading, description, "states": states[]{"slug": _key, title, description, href, "image": image.asset->url, "mobileImage": mobileImage.asset->url, "video": video.asset->url, "mobileVideo": mobileVideo.asset->url}},
       outcome, faqs[]{question, answer}}`,
     { slug }, { next: { revalidate: 60 } },
   );
   if (!content) return {};
+  const child = serviceSubpages.some(page => page.slug === slug);
+  const heroImages = !child && content.heroImages?.length === 7 ? content.heroImages.slice(1, 6) : content.heroImages;
+  const imageCounts = child ? [5, 7, 9] : [5];
   return {
     ...content,
     outcome: content.outcome || undefined,
     showcase: content.showcase ? { ...content.showcase, states: content.showcase.states?.filter(state => state.title && state.image && /^(\/(?!\/)|https:\/\/)/.test(state.href || "")) } : undefined,
-    heroImages: content.heroImages?.length === 7 && content.heroImages.every(image => image.url) ? content.heroImages : undefined,
+    heroImages: heroImages && imageCounts.includes(heroImages.length) && heroImages.every(image => image.url) ? heroImages.map(image => ({
+      ...image,
+      position: image.hotspot ? `${image.hotspot.x * 100}% ${image.hotspot.y * 100}%` : undefined,
+    })) : undefined,
     processSteps: content.processSteps?.length ? content.processSteps.map((step, index) => ({ ...step, number: String(index + 1).padStart(2, "0"), images: (step.images || []).filter(Boolean) })) : undefined,
     faqs: content.faqs?.length ? content.faqs : undefined,
   };

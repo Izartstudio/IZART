@@ -7,7 +7,7 @@ export function PointToPixel() {
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
-    const compact = window.matchMedia("(max-width: 991px)");
+    const compact = window.matchMedia("(max-width: 991px), (max-height: 520px)");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const steps = Array.from(host.querySelectorAll<HTMLElement>("[data-bridge-step]"));
     const connector = host.querySelector<HTMLElement>(".point-to-pixel__line-wrapper");

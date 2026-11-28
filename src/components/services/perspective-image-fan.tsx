@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import type { ServicesHeroImage } from "@/sanity/services";
 import { FAN_INTRO_MS, FAN_START_MS, FAN_STEP_MS, fanBounds, fanEntrance, sampleFan, type FanLayout } from "./fan-motion";
 
-type Props = { images: ServicesHeroImage[]; layout?: FanLayout };
+type Props = { images: ServicesHeroImage[]; layout?: FanLayout; artworkStrip?: ReactNode; bottomArtworkStrip?: ReactNode };
 
 function panelStyle(panel: ReturnType<typeof sampleFan>): CSSProperties {
   return {
@@ -16,15 +16,17 @@ function panelStyle(panel: ReturnType<typeof sampleFan>): CSSProperties {
 }
 
 /** One visible-time clock owns every panel; React never drives animation frames. */
-export function PerspectiveImageFan({ images, layout = "fan" }: Props) {
+export function PerspectiveImageFan({ images, layout = "fan", artworkStrip, bottomArtworkStrip }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const visibleImages = images.slice(0, 7);
+  const visibleImages = images.slice(0, layout === "child" ? 9 : 7);
   const { min, max } = fanBounds(layout);
   const count = visibleImages.length;
+  const imageOffset = layout === "child" ? Math.floor(count / 2) - 3 : 0;
   // Buffers on both sides repeat the source sequence, including short CMS lists.
   const panels = count ? Array.from({ length: count + max - min + 1 }, (_, i) => {
     const position = i + min;
-    return { position, image: visibleImages[((position % count) + count) % count] };
+    const imageIndex = ((position + imageOffset) % count + count) % count;
+    return { position, image: visibleImages[imageIndex] };
   }) : [];
 
   useEffect(() => {
@@ -102,13 +104,16 @@ export function PerspectiveImageFan({ images, layout = "fan" }: Props) {
     };
   }, [count, layout, min, max, images]);
 
-  return <div ref={hostRef} className="services-fan" aria-hidden="true">
-    {panels.map(({ image, position }) => <div className="services-fan__slot" key={position} style={{ ...panelStyle(sampleFan(position, layout)), opacity: 0 }}>
-      <Image src={image.url} alt="" fill sizes="(max-width: 700px) 55vw, 25vw"
+  const hasEditorialArtwork = layout === "stepped" || layout === "child" || layout === "industry";
+  return <div ref={hostRef} className="services-fan" aria-hidden={hasEditorialArtwork ? undefined : true}>
+    {panels.map(({ image, position }) => <div className="services-fan__slot" key={position} style={{ ...panelStyle(sampleFan(position, layout)), opacity: 0, visibility: position <= min || position >= max ? "hidden" : "visible" }}>
+      {artworkStrip}
+      <div className="services-fan__media"><Image src={image.url} alt={hasEditorialArtwork ? image.alt || "" : ""} fill sizes={layout === "stepped" ? "(max-width: 720px) 40vw, 23vw" : "(max-width: 700px) 55vw, 25vw"}
         loading="eager"
-        fetchPriority={position === 3 ? "high" : "auto"}
-        unoptimized={image.url.startsWith("http")}
-        style={{ objectFit: "cover", objectPosition: image.position || "center" }} />
+        fetchPriority={position === (layout === "child" ? 3 : layout === "stepped" ? 2 : 3) ? "high" : "auto"}
+        unoptimized={!hasEditorialArtwork && image.url.startsWith("http")}
+        style={{ objectFit: "cover", objectPosition: image.position || "center" }} /></div>
+      {bottomArtworkStrip}
     </div>)}
   </div>;
 }

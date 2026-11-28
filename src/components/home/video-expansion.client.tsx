@@ -31,7 +31,11 @@ export function VideoExpansion() {
 
       const width = interpolate(small.width, large.width);
       const height = interpolate(small.height, large.height);
-      const centerX = interpolate(small.left + small.width / 2, large.left + large.width / 2);
+      const smallCenterX = small.left + small.width / 2;
+      const largeCenterX = large.left + large.width / 2;
+      // Lead with horizontal travel so the frame moves across before it fills the section.
+      const horizontalBlend = reduced ? blend : 1 - (1 - blend) ** 2;
+      const centerX = smallCenterX + (largeCenterX - smallCenterX) * horizontalBlend;
       const centerY = interpolate(previewTop + small.height / 2, large.top + large.height / 2);
 
       layer.style.setProperty("--showreel-x", `${centerX - width / 2 - bounds.left}px`);
@@ -41,7 +45,7 @@ export function VideoExpansion() {
       // Scale the running player as a unit so Vimeo never has to resize mid-transition.
       for (const [variant, aspect] of [["desktop", 16 / 9], ["mobile", 9 / 16]] as const) {
         const playerWidth = Math.max(large.width, large.height * aspect, 1);
-        const scale = Math.max(width, height * aspect) / playerWidth;
+        const scale = Math.min(width, height * aspect) / playerWidth;
         layer.style.setProperty(`--showreel-${variant}-width`, `${playerWidth}px`);
         layer.style.setProperty(`--showreel-${variant}-scale`, String(scale));
       }

@@ -3,9 +3,9 @@ import { OutcomeStats } from "./outcome-stats.client";
 
 export type ServiceOutcome = { summary?: string; benefit?: string; why?: string };
 
-export async function OutcomeSection({ content = {} }: { content?: ServiceOutcome }) {
+export async function OutcomeSection({ content = {}, showStats = true }: { content?: ServiceOutcome; showStats?: boolean }) {
   return <section className="outcome-section" aria-labelledby="outcome-title">
-    <OutcomeStats stats={await getOutcomeStats()} />
+    {showStats && <OutcomeStats stats={await getOutcomeStats()} />}
     <div className="outcome-section__body">
       <h2 id="outcome-title" className="section-selection outcome-section__label">
         <span className="section-selection__text">The Outcome</span>

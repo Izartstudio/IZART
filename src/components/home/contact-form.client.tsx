@@ -19,7 +19,7 @@ const referrals = ["Behance", "LinkedIn", "Instagram", "Google Search", "X / Twi
 
 const revealStyle = (order: number) => ({ "--reveal-order": order } as CSSProperties);
 
-export function ContactForm({ animatedBackground = false }: { animatedBackground?: boolean }) {
+export function ContactForm({ standalone = false }: { standalone?: boolean } = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -76,15 +76,17 @@ export function ContactForm({ animatedBackground = false }: { animatedBackground
     }
   }
 
-  return <section ref={sectionRef} id="Get-Quote" className={`contact-form${animatedBackground ? " contact-form--shader" : ""}`} aria-labelledby="contact-form-title">
-    {animatedBackground && <>
-      <ContactShader />
-      <div className="contact-form__header"><ArtworkStrip /></div>
-    </>}
+  return <section ref={sectionRef} id="Get-Quote" className={`contact-form contact-form--shader${standalone ? " contact-form--standalone" : ""}`} aria-labelledby="contact-form-title">
+    <ContactShader />
+    {standalone && <header className="contact-form__intro">
+      <h1 id="contact-form-title">Send us your<br /><span>blueprint</span></h1>
+      <p>A rough idea, a half-finished deck or a full brief: all of it is a good place to start. Tell us what you’re building and we’ll take it from there.</p>
+    </header>}
+    <div className="contact-form__header"><ArtworkStrip /></div>
     <div className="contact-form__panel">
-      <h2 id="contact-form-title" className="contact-form__title contact-form__animate" style={revealStyle(0)}>
+      {!standalone && <h2 id="contact-form-title" className="contact-form__title contact-form__animate" style={revealStyle(0)}>
         Have a cool idea?<br />Let’s collaborate
-      </h2>
+      </h2>}
 
       <form onSubmit={submitForm} onReset={() => setBudgetIndex(null)}>
         <div className="contact-form__fields">

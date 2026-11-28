@@ -22,5 +22,8 @@ export default async function BlogsPage({ searchParams }: Props) {
   const posts = (await getBlogs()).filter(post => !category || post.category === category);
   const start = page === 1 ? 0 : 5 + (page - 2) * 4;
   if (page > 1 && start >= posts.length) notFound();
-  return <><BlogIndex posts={posts.slice(start, start + (page === 1 ? 5 : 4))} category={category} page={page} hasNext={start + (page === 1 ? 5 : 4) < posts.length} /><SiteFooter /></>;
+  const cards = posts.slice(start).map(({ slug, title, author, excerpt, image, imageAlt }, index) => ({
+    slug, title, author, image, imageAlt, excerpt: index === 0 ? excerpt : undefined,
+  }));
+  return <><BlogIndex key={`${category ?? 'all'}-${page}`} posts={cards} category={category} page={page} /><SiteFooter /></>;
 }

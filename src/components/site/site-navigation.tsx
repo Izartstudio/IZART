@@ -1,10 +1,12 @@
 "use client";
+import { HomeLink } from "@/components/site/home-link.client";
 import Image from "next/image";
 import { NavigationContrast } from "./navigation-contrast";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { MouseEvent } from "react";
 import { useEffect, useState, useRef } from "react";
+import type { MenuProject } from "@/sanity/projects";
 import { ArrowIcon, SiteButton } from "./site-button";
 
 type Item = { label: string; href: string; children?: Item[] };
@@ -22,10 +24,10 @@ const sections: Record<string, Item[]> = {
     { label: "Real Estate", href: "/industries/real-estate" },
     { label: "Hospitality", href: "/industries/hospitality" },
   ],
-  Resources: [{ label: "Brand Masterclass", href: "/brand-masterclass" }, { label: "Insights", href: "/blogs" }, { label: "Case Studies", href: "/projects" }, { label: "Authors", href: "/authors" }],
+  Resources: [{ label: "Insights", href: "/blogs" }, { label: "Case Studies", href: "/projects" }, { label: "Authors", href: "/authors" }],
 };
 const sectionPages: Partial<Record<string, string>> = { Services: "/services", Industries: "/industries" };
-const utilities = [["Careers", "/careers"], ["Manifesto", "/manifesto"], ["About Us", "/#about-izart"], ["Brand Masterclass", "/brand-masterclass"], ["Store", "/store"], ["Playground", "/playground"]] as const;
+const utilities = [["Careers", "/careers"], ["Manifesto", "/manifesto"], ["Playground", "/playground"]] as const;
 const socials = [["Instagram", "https://www.instagram.com/izart_studio/", "ig"], ["Behance", "https://www.behance.net/izartstudio_", "Bē"], ["Pinterest", "https://in.pinterest.com/izartstudio/", "p"], ["LinkedIn", "https://www.linkedin.com/company/izart-media", "in"]] as const;
 
 const primaryLinks = [
@@ -33,7 +35,7 @@ const primaryLinks = [
   ["Careers", "/careers"], ["Manifesto", "/manifesto"],
 ] as const;
 
-export function SiteNavigation() {
+export function SiteNavigation({ project }: { project: MenuProject | null }) {
   const pathname = usePathname();
   const currentPage = (href: string) => pathname === href ? "page" as const : undefined;
   const [compact, setCompact] = useState(false);
@@ -126,14 +128,14 @@ export function SiteNavigation() {
           </div>
           <div className="menu-overlay__utility">{utilities.map(([label, href]) => <Link href={href} key={label} onClick={close} onPointerEnter={() => { if (!compact) showDefault(); }} onFocus={() => { if (!compact) showDefault(); }}>{label}</Link>)}</div>
         </div>
-        <article className={`menu-overlay__project${section ? "" : " is-visible"}`} aria-hidden={Boolean(section)} inert={section ? true : undefined}>
-          <div className="menu-overlay__project-media"><Image src="/assets/projects/benicio/cover.webp" alt="Benicio Homes project artwork" width={1920} height={1080} priority /></div>
+        {project && <article className={`menu-overlay__project${section ? "" : " is-visible"}`} aria-hidden={Boolean(section)} inert={section ? true : undefined}>
+          <div className="menu-overlay__project-media"><Image src={project.image.url} alt={`${project.name} project artwork`} width={project.image.width} height={project.image.height} priority /></div>
           <div className="menu-overlay__project-copy">
-            <p>Latest Project · Real Estate</p>
-            <h2>BENICIO HOMES</h2>
+            <p>Latest Project{project.industry && ` · ${project.industry}`}</p>
+            <h2>{project.name.toUpperCase()}</h2>
           </div>
-          <SiteButton custom className="site-button menu-overlay__project-cta" href="/projects/benicio" onClick={close}>View Project <span aria-hidden="true">→</span></SiteButton>
-        </article>
+          <SiteButton custom className="site-button menu-overlay__project-cta" href={`/projects/${project.slug}`} onClick={close}>View Project <span aria-hidden="true">→</span></SiteButton>
+        </article>}
         {Object.entries(sections).map(([sectionName, sectionItems]) => <nav className={`menu-overlay__secondary${section === sectionName ? " is-visible" : ""}`} aria-label={`${sectionName} navigation`} aria-hidden={section !== sectionName} inert={section !== sectionName ? true : undefined} key={sectionName}>
           {sectionItems.map((item, itemIndex) => compact ? <div className="menu-overlay__mobile-service" key={item.label}>
             <div className="menu-overlay__mobile-row">
@@ -155,7 +157,7 @@ export function SiteNavigation() {
     <header className={`site-nav${hidden ? " is-hidden" : ""}${open ? " is-menu-open" : ""}`}>
     <div className="site-nav__backdrop" aria-hidden="true"><span /><span /><span /><span /></div>
     <div className="site-nav__inner">
-      <Link className="site-nav__logo" href="/" aria-label="Izart Studio home" onClick={close}><Image src="/assets/site/logo.svg" alt="Izart Studio" width={157} height={20} priority /></Link>
+      <HomeLink className="site-nav__logo" aria-label="Izart Studio home" onClick={close}><Image src="/assets/site/logo.svg" alt="Izart Studio" width={157} height={20} priority /></HomeLink>
       <nav className="site-nav__links" aria-label="Primary navigation">
         {primaryLinks.map(([label, href]) => <Link key={href} href={href} aria-current={currentPage(href)} onClick={close}>{label}</Link>)}
       </nav>

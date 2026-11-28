@@ -1,6 +1,6 @@
 import type { ProjectColorOverrides, ProjectTheme } from "@/lib/project-theme";
 
-export const maxProjectMedia = 51;
+export const maxProjectMedia = 60;
 
 export type ProjectImage = { url: string; width: number; height: number };
 export type ImagePanel = { _key: string; _type: "imagePanel"; image: ProjectImage; mobileImage?: ProjectImage; alt: string; decorative?: boolean; imageTitle?: string; caption?: string; creditText?: string; creatorName?: string; licenseUrl?: string; rightsUrl?: string };
@@ -15,6 +15,8 @@ export type Project = {
   listingAlt?: string;
   listingOrder?: number; showInProjects?: boolean;
   featuredOnHomepage?: boolean; featuredOnIndustries?: boolean; homepageOrder?: number;
+  featuredOnIndustrySpecialties?: boolean; featuredOnServices?: boolean; featuredOnServiceParents?: boolean; featuredOnServiceChildren?: boolean;
+  featuredInLatestWork?: boolean; featuredInMenu?: boolean;
   homepageImage?: ProjectImage; homepageHoverVideo?: string;
   latestWork?: { heading?: string; introduction?: string; projectSlugs?: string[] };
   media: (ImagePanel | VideoPanel)[];

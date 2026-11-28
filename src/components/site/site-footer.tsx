@@ -4,7 +4,7 @@ import { FooterImageCycle } from "./footer-image-cycle.client";
 
 const quickLinks = [
   ["Work", "/projects"],
-  ["Contact", "/#Get-Quote"],
+  ["Contact", "/contact"],
   ["Authors", "/authors"],
   ["Careers", "/careers"],
   ["Blog", "/blogs"],

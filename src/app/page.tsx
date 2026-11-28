@@ -1,3 +1,4 @@
+import { getHomeHeroImages } from "@/sanity/home-hero";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { Homepage } from "@/components/home/homepage";
@@ -11,7 +12,7 @@ const description = "Izart is a creative studio helping consumer and enterprise 
 export const metadata: Metadata = pageMetadata("/", { title: title, description: description });
 
 export default async function Home() {
-  const [projects, services] = await Promise.all([getHomepageProjects(), getHomeServices()]);
+  const [projects, services, heroImages] = await Promise.all([getHomepageProjects(), getHomeServices(), getHomeHeroImages()]);
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -22,6 +23,6 @@ export default async function Home() {
 
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-    <Homepage projects={projects} services={services} />
+    <Homepage projects={projects} services={services} heroImages={heroImages} />
   </>;
 }

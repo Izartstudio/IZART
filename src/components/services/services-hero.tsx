@@ -1,34 +1,43 @@
-import type { ReactNode } from "react";
-import type { ServicesHeroImage } from "@/sanity/services";
 import { PerspectiveImageFan } from "./perspective-image-fan";
-import { ServicesHeroMosaic } from "./services-hero-mosaic.client";
+import type { ServicesHeroImage } from "@/sanity/services";
+import { ArtworkStrip } from "@/components/site/artwork-strip";
+import styles from "./services-hero.module.css";
 
-type ServicesHeroProps = {
-  images: ServicesHeroImage[];
-  labels?: string[];
-  title?: ReactNode;
-  description?: ReactNode;
-  imageLayout?: "fan" | "brand-identity";
-  animation?: boolean;
-};
+const defaultArtwork: ServicesHeroImage[] = [
+  { url: "/assets/services/hero/slot-1.webp", alt: "" },
+  { url: "/assets/services/hero/slot-3.webp", alt: "" },
+  { url: "/assets/services/hero/soak-reference.webp", alt: "" },
+  { url: "/assets/services/hero/slot-4.webp", alt: "" },
+  { url: "/assets/services/hero/slot-0.webp", alt: "" },
+];
 
-export function ServicesHero({
-  images,
-  labels = [],
-  title = <>Brand &amp; digital,<br />built to perform</>,
-  description,
-  imageLayout = "fan",
-  animation = false,
-}: ServicesHeroProps) {
-  if (animation) return <ServicesHeroMosaic images={images} labels={labels} />;
-  return <section className={`services-hero${imageLayout === "brand-identity" ? " services-hero--brand-identity" : ""}`} aria-labelledby="services-hero-title">
-    <div className="services-hero__canvas">
-      <div className="services-hero__radial" aria-hidden="true" />
-      <h1 id="services-hero-title" className="services-hero__title">{title}</h1>
-      {description && <p className="services-hero__description">{description}</p>}
-      <PerspectiveImageFan images={images} layout={imageLayout} />
-      <div className="services-hero__side-shade" aria-hidden="true" />
-      <div className="services-hero__bottom-shade" aria-hidden="true" />
+const childArtwork: ServicesHeroImage[] = Array.from({ length: 9 }, (_, index) => ({
+  url: `/assets/services/hero/child-${index + 1}.webp`,
+  alt: "",
+}));
+
+const industryArtwork: ServicesHeroImage[] = Array.from({ length: 7 }, (_, index) => ({
+  url: `/assets/services/hero/slot-${index}.webp`,
+  alt: "",
+}));
+
+export function ServicesHero({ images, title, description, subpage = false, industry = false }: {
+  images?: ServicesHeroImage[];
+  subpage?: boolean;
+  industry?: boolean;
+  title: string;
+  description?: string;
+}) {
+  return <section className={industry ? `${styles.hero} ${styles.industry}` : subpage ? `${styles.hero} ${styles.child}` : styles.hero} aria-labelledby="services-hero-title">
+    <div className={styles.copy}>
+      <h1 id="services-hero-title">{title}</h1>
+      {description && <p>{description}</p>}
+    </div>
+    <div className={styles.gallery}>
+      <PerspectiveImageFan images={images ?? (industry ? industryArtwork : subpage ? childArtwork : defaultArtwork)}
+        layout={industry ? "industry" : subpage ? "child" : "stepped"}
+        artworkStrip={subpage ? undefined : <ArtworkStrip />}
+        bottomArtworkStrip={industry ? <ArtworkStrip edge="bottom" /> : undefined} />
     </div>
   </section>;
 }

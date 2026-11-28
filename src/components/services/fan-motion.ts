@@ -1,4 +1,4 @@
-export type FanLayout = "fan" | "brand-identity";
+export type FanLayout = "fan" | "brand-identity" | "stepped" | "child" | "industry";
 type Slot = { x: number; y: number; width: number; height: number; corners: number[]; entryX: number; entryScale: number; opacity: number };
 const left = [0, .9, 100, 0, 100, 100, 0, 95.2];
 const right = [0, 0, 100, .9, 100, 95.2, 0, 100];
@@ -14,6 +14,11 @@ const fan = [
   slot(79.741, 46.87, 11.535, 32.15, right, -100, .48),
   slot(93.707, 51.65, 8.103, 22.59, right, -170, .45),
 ];
+const industry = fan.map(panel => ({
+  ...panel,
+  y: (panel.y - fan[3].y) / fan[3].height * 100,
+  height: panel.height / fan[3].height * 100,
+}));
 const brand = [
   slot(-5.606, 48.107, 12.727, 39.83, rectangle, 170, .45),
   slot(7.121, 51.621, 12.727, 32.801, rectangle, 135, .47),
@@ -25,18 +30,33 @@ const brand = [
   slot(79.041, 51.621, 12.727, 32.801, rectangle, -135, .47),
   slot(91.768, 48.107, 12.727, 39.83, rectangle, -170, .45),
 ];
+// Reuse the original wide-to-narrow fan, normalized to the child artwork row.
+const child = brand.map(panel => ({
+  ...panel,
+  y: (panel.y - brand[0].y) / brand[0].height * 100,
+  height: panel.height / brand[0].height * 100,
+}));
+const stepped = [
+  [0, 270, 282, 135, .47],
+  [270, 288, 332, 48, .55],
+  [558, 325, 380, 0, .3],
+  [883, 288, 332, -48, .55],
+  [1171, 269, 282, -135, .47],
+].map(([left, width, height, entryX, entryScale]) =>
+  slot(left / 14.4, (380 - height) / 3.8, width / 14.4, height / 3.8, rectangle, entryX, entryScale));
 export const FAN_STEP_MS = 850;
 export const FAN_START_MS = 650;
 export const FAN_INTRO_MS = 600;
-export const fanBounds = (layout: FanLayout) => layout === "fan" ? { min: -1, max: 7 } : { min: -2, max: 8 };
+export const fanBounds = (layout: FanLayout) => layout === "stepped" ? { min: -1, max: 5 } : (layout === "fan" || layout === "industry") ? { min: -1, max: 7 } : { min: -2, max: 8 };
 
 export function sampleFan(position: number, layout: FanLayout): Slot {
-  const visible = layout === "fan" ? fan : brand;
+  const visible = layout === "child" ? child : layout === "stepped" ? stepped : layout === "fan" ? fan : layout === "industry" ? industry : brand;
   const first = visible[0], last = visible[visible.length - 1];
   // Hidden endpoints extend horizontally. They must never pull an exiting
   // panel up/down or resize it before it disappears.
-  const slots = [{ ...first, x: first.x - first.width - 3, opacity: 0 }, ...visible,
-    { ...last, x: last.x + last.width + 3, opacity: 0 }];
+  const edgeGap = layout === "stepped" ? 0 : 3;
+  const slots = [{ ...first, x: first.x - first.width - edgeGap, opacity: 0 }, ...visible,
+    { ...last, x: last.x + last.width + edgeGap, opacity: 0 }];
   const { min } = fanBounds(layout);
   const cursor = Math.max(0, Math.min(slots.length - 1, position - min));
   const index = Math.floor(cursor), from = slots[index], to = slots[Math.min(index + 1, slots.length - 1)];

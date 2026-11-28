@@ -43,21 +43,23 @@
   padding-block: 40px 15px;
   border-bottom: 1px solid #d9d9d933;
 }
-.question summary {
+.question button {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   color: #fff;
   cursor: pointer;
-  list-style: none;
 }
-.question summary::-webkit-details-marker { display: none; }
-.question summary:focus-visible { outline: 1px solid #fff; outline-offset: 8px; }
+.question button:focus-visible { outline: 1px solid #fff; outline-offset: 8px; }
 .question h3 { margin: 0; font-size: 18px; font-weight: 400; line-height: 1.4; }
 .indicator { flex: 0 0 24px; text-align: center; font-size: 15px; }
-.indicator::before { content: "[ + ]"; }
-.question[open] .indicator::before { content: "[ − ]"; }
 .answer { padding-block: 24px 20px; }
 @media (max-width: 991px) {
   .column { width: min(750px, calc(100% - 48px)); padding-block: 140px 100px; }

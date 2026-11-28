@@ -418,3 +418,19 @@
     transition: none;
   }
 }
+
+@media (max-height: 650px) {
+  .track { height: auto; }
+  .stage { position: relative; height: auto; grid-template-rows: minmax(52px, auto) auto; }
+  .panel:not([hidden]) { position: relative; }
+  .details { padding-bottom: clamp(64px, 13vh, 96px); }
+  .learnText { top: auto; bottom: 16px; }
+  .background + .background { clip-path: none; }
+  .background[data-active="false"] { visibility: hidden; }
+  .steps, .scrollCue { display: none; }
+}
+
+@media (max-width: 767px) {
+  .panel:not([hidden]) { grid-template-rows: auto auto; }
+  .details { padding-bottom: clamp(60px, 11vh, 90px); }
+}

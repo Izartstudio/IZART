@@ -19,7 +19,5 @@ export function CareersDivider({ className = "" }: { className?: string }) {
     return () => observer.disconnect();
   }, []);
 
-  return <span ref={ref} className={`careers-divider ${visible ? "is-drawn" : ""} ${className}`} aria-hidden="true">
-    <svg viewBox="0 0 2 100" preserveAspectRatio="none"><path pathLength="1" d="M1 0V100" /></svg>
-  </span>;
+  return <span ref={ref} className={`careers-divider ${visible ? "is-drawn" : ""} ${className}`} aria-hidden="true" />;
 }

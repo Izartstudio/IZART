@@ -28,8 +28,8 @@ export function ProcessFaq({ entries = items }: { entries?: { question: string; 
               <span>{item.question}</span><span className="process-faq__indicator" aria-hidden="true">[ {open ? "−" : "+"} ]</span>
             </button>
           </h3>
-          <div id={answerId} className={`process-faq__answer${open ? " is-open" : ""}`} aria-hidden={!open}>
-            <div className="process-faq__answer-inner"><p>{item.answer}</p></div>
+          <div id={answerId} className="faq-answer" aria-hidden={!open} inert={!open}>
+            <div className="faq-answer__inner"><p>{item.answer}</p></div>
           </div>
         </div>;
       })}

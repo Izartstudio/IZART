@@ -31,16 +31,21 @@ export function ProjectDetails({ project, children }: { project: Project; childr
   const drawerClosing = closingButton !== null;
   const [settling, setSettling] = useState(false);
   const [placeholderHeight, setPlaceholderHeight] = useState(0);
-  const [expanded, setExpanded] = useState<string | null>(project.details?.[0]?._key || null);
-  const enabled = Boolean(project.details?.length && project.media.length);
+  const details = project.details?.length ? project.details : [
+    { _key: "overview", title: "Overview", body: project.introduction },
+  ];
+  const [expanded, setExpanded] = useState<string | null>(details[0]._key);
+  const enabled = project.media.length > 0;
 
   useEffect(() => {
     const update = () => {
       if (open || !gallery.current) return;
-      const { top, bottom } = gallery.current.getBoundingClientRect();
+      const { top, bottom, height } = gallery.current.getBoundingClientRect();
       // Show only while the viewport is within the case-study media.
       // Hide as soon as Latest Work starts entering the screen.
-      setVisible(top <= window.innerHeight * 0.14 && bottom >= window.innerHeight - 1);
+      const viewportHeight = window.innerHeight;
+      const minimumBottom = Math.min(viewportHeight - 1, height * .8);
+      setVisible(top <= viewportHeight * .14 && bottom >= minimumBottom);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -82,7 +87,11 @@ export function ProjectDetails({ project, children }: { project: Project; childr
     const animation = content.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduced ? 0 : 360, easing });
     animations.current = [animation];
     content.inert = false;
-    animation.finished.then(() => { busy.current = false; }).catch(() => {});
+    workspace.current?.focus({ preventScroll: true });
+    animation.finished.then(() => {
+      busy.current = false;
+      closeButton.current?.focus({ preventScroll: true });
+    }).catch(() => {});
     return () => {
       animations.current.forEach(item => item.cancel());
       document.body.style.overflow = previousOverflow;
@@ -200,7 +209,7 @@ export function ProjectDetails({ project, children }: { project: Project; childr
           <div ref={copy} className="project-details-copy" tabIndex={open ? 0 : -1} role="region" aria-label="Project description">
             <button ref={closeButton} className="project-details-close" aria-label="Close project details" onClick={() => void close()}><span aria-hidden="true">[ − ]</span></button>
           <div className="project-details-brand">{project.logo ? <ProjectImageView image={project.logo} alt={`${project.client} logo`} sizes="180px" /> : <p>{project.name}</p>}</div>
-          <div className="project-accordion">{project.details?.map((detail, index) => {
+          <div className="project-accordion">{details.map((detail, index) => {
             const active = expanded === detail._key;
             const id = `project-detail-${index}`;
             return <div className={`project-accordion-item${active ? " is-expanded" : ""}`} key={detail._key}>

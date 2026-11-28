@@ -61,7 +61,16 @@ export async function POST(request: Request) {
 
     if (!sheetsResponse.ok) throw new Error(`Google Sheets returned ${sheetsResponse.status}`);
     const acknowledgement = await sheetsResponse.json();
-    if (acknowledgement?.ok !== true) throw new Error("Enquiry was not acknowledged");
+    if (acknowledgement?.ok !== true) {
+      const code = acknowledgement?.code;
+      const knownCodes = ["SECRET_REJECTED", "MISSING_SETTINGS", "SPREADSHEET_UNAVAILABLE", "TAB_NOT_FOUND"];
+      throw new Error(knownCodes.includes(code) ? `Apps Script rejected the enquiry (${code})` : "Enquiry was not acknowledged");
+    }
+    if (acknowledgement.emailSent !== true) {
+      console.warn(acknowledgement.emailSent === false
+        ? "Contact enquiry saved, but Apps Script could not send the notification email."
+        : "Contact enquiry saved, but the webhook did not report email delivery. Check the deployed Apps Script version.");
+    }
     return Response.json({ ok: true });
   } catch (error) {
     console.error("Contact form delivery failed", error);

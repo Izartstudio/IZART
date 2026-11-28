@@ -15,7 +15,12 @@ function compile(path, imports = {}) {
   return exports;
 }
 const geometry = compile('src/components/services/fan-motion.ts');
-for (const layout of ['fan', 'brand-identity']) {
+for (let position = -1; position <= 4; position += .025) {
+  const current = geometry.sampleFan(position, 'stepped');
+  const next = geometry.sampleFan(position + 1, 'stepped');
+  assert.ok(Math.abs(current.x + current.width - next.x) < .001, 'Stepped cards meet at their edges during recycling');
+}
+for (const layout of ['fan', 'brand-identity', 'stepped', 'child']) {
   const { min, max } = geometry.fanBounds(layout);
   for (const [edge, neighbor] of [[min, min + 1], [max, max - 1]]) {
     const a = geometry.sampleFan(edge, layout), b = geometry.sampleFan(neighbor, layout);
@@ -56,7 +61,7 @@ function tick(dt = 16) {
   const pending = [...frames.values()]; frames.clear(); pending.forEach(cb => cb(time));
   assert.ok(frames.size <= 1, 'one clock only');
 }
-for (const layout of ['fan', 'brand-identity']) {
+for (const layout of ['fan', 'brand-identity', 'stepped', 'child']) {
   mount(layout); assert.equal(observers, 1); tick();
   for (let i = 0; i < 100; i++) tick();
   for (let cycle = 0; cycle < 100; cycle++) {

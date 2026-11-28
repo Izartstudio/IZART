@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbData, pageMetadata } from "@/lib/seo";
 import content from "@/content/manifesto.json";
+import { ManifestoFaqItem } from "./manifesto-faq-item.client";
 import styles from "./manifesto.module.css";
 
 export const metadata = pageMetadata("/manifesto", {
@@ -26,10 +27,7 @@ export default function ManifestoPage() {
         <section className={styles.faq} aria-labelledby="manifesto-faq-title">
           <h2 id="manifesto-faq-title">Frequently asked questions</h2>
           <div className={styles.questions}>
-            {content.faq.map(item => <details key={item.question} className={styles.question}>
-              <summary><h3>{item.question}</h3><span className={styles.indicator} aria-hidden="true" /></summary>
-              <div className={styles.answer}>{item.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
-            </details>)}
+            {content.faq.map(item => <ManifestoFaqItem key={item.question} {...item} />)}
           </div>
         </section>
       </article>

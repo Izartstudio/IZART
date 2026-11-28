@@ -3,9 +3,9 @@ import type { BrandHeroContent } from "./brand-hero";
 import { ScrollIndicator } from "./scroll-indicator";
 import { SiteButton } from "./site-button";
 
-export function TunnelHero({ content, id }: { content: BrandHeroContent; id: string }) {
+export function TunnelHero({ content, id, originalArtwork }: { content: BrandHeroContent; id: string; originalArtwork?: boolean }) {
   return <section className="home-hero" aria-labelledby={id}>
-    <HeroTunnel leftImages={content.leftImages} rightImages={content.rightImages} />
+    <HeroTunnel leftImages={content.leftImages} rightImages={content.rightImages} originalArtwork={originalArtwork} />
     <div className="home-hero__shade" aria-hidden="true" />
     <div className="home-hero__content">
       <h1 id={id} style={{ whiteSpace: "pre-line" }}>

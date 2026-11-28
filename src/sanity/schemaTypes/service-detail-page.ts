@@ -21,7 +21,16 @@ export const serviceDetailPage = defineType({
     }) }),
     defineField({ name: "title", title: "Hero heading", type: "string" }),
     defineField({ name: "description", title: "Hero description", type: "text", rows: 3 }),
-    defineField({ name: "heroImages", title: "Hero images — left to right", type: "array", of: [image()], description: "Leave empty to use the shared service images. Provide exactly seven to replace them.", validation: rule => rule.custom(value => !value?.length || value.length === 7 || "Provide seven images.") }),
+    defineField({ name: "heroImages", title: "Hero images — left to right", type: "array", of: [image()],
+      description: "Add five images for parent pages or nine for child pages. The middle image appears in the center.",
+      validation: rule => rule.custom((value, context) => {
+        if (!value?.length) return true;
+        const child = serviceSubpages.some(page => page.slug === context.document?.service);
+        return child
+          ? [5, 7, 9].includes(value.length) || "Provide nine images for the child layout."
+          : [5, 7].includes(value.length) || "Provide five images for the parent layout.";
+      }),
+    }),
     defineField({ name: "showcase", title: "Our Services showcase", type: "object",
       description: "Independent content for Digital Ecosystem or Spatial Design. Empty fields use the homepage defaults.",
       hidden: ({ document }) => !["digital-ecosystem", "spatial-design"].includes(String(document?.service)),

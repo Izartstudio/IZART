@@ -22,7 +22,7 @@
 .blog-card:nth-child(even) { border-left:1px solid #303030; padding-inline:15.2% 13.8%; }
 .blog-card h2 { font-size:25px; line-height:1.2; font-weight:400; letter-spacing:-.025em; margin:0 0 16px; max-width:440px; }
 .blog-card .blog-cover { margin-top:50px; }
-.blog-load { padding:50px 20px 70px; text-align:center; }
+.blog-load { padding:50px 20px 70px; text-align:center; overflow-anchor:none; }
 .blog-load a { display:inline-block; margin:0 6px; text-decoration:none; padding:20px 50px; min-width:250px; border:0; background:#fff; color:#111; font:inherit; font-size:14px; }
 .blog-empty { min-height:400px; padding:100px 24px; text-align:center; color:#aaa; }
 .blog-article { background:#fff; color:#191919; color-scheme:light; }

@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function LegacyRoute({ params }: Props) {
   const path = '/' + (await params).legacy.join('/');
   const service = serviceSubpages.find(page => page.path === path);
-  if (service) return <ServiceDetailPage slug={service.slug} title={service.title} description={serviceSubpageDescription} />;
+  if (service) return <ServiceDetailPage slug={service.slug} title={service.title} description={serviceSubpageDescription} subpage />;
   const page = pages.find(page => page.path === path); if (!page) notFound();
   return <PreservedPage page={page} />;
 }
