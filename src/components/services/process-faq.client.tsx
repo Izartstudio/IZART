@@ -1,25 +1,23 @@
 "use client";
 
+import { useSiteCopy } from "@/components/site/site-copy-provider.client";
 import { useState } from "react";
 
-const items = [
-  {
-    question: "Do I need years of experience to apply?",
-    answer: "The foundation of every brand system. We design logos and visual marks that are distinctive, scalable, and built to hold equity over time - not just look good in a pitch deck.",
-  },
-  { question: "What kind of people usually do well here?", answer: "Details for this question are coming soon." },
-  { question: "Is the work fully remote?", answer: "Details for this question are coming soon." },
-  { question: "What kind of projects would I work on?", answer: "Details for this question are coming soon." },
-  { question: "What do you look for in portfolios?", answer: "Details for this question are coming soon." },
-];
-
-export function ProcessFaq({ entries = items }: { entries?: { question: string; answer: string }[] }) {
+export function ProcessFaq({ entries }: { entries?: { question: string; answer: string }[] }) {
+  const { services: copy } = useSiteCopy();
+  const items = entries ?? [
+    { question: copy.defaultFaqQuestion1, answer: copy.defaultFaqAnswer1 },
+    { question: copy.defaultFaqQuestion2, answer: copy.defaultFaqAnswer2 },
+    { question: copy.defaultFaqQuestion3, answer: copy.defaultFaqAnswer3 },
+    { question: copy.defaultFaqQuestion4, answer: copy.defaultFaqAnswer4 },
+    { question: copy.defaultFaqQuestion5, answer: copy.defaultFaqAnswer5 },
+  ];
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return <section className="process-faq" aria-labelledby="process-faq-title">
-    <h2 id="process-faq-title" className="process-faq__heading">Frequently Asked<br />Questions</h2>
+    <h2 id="process-faq-title" className="process-faq__heading" style={{ whiteSpace: "pre-line" }}>{copy.faqHeading}</h2>
     <div className="process-faq__items">
-      {entries.map((item, index) => {
+      {items.map((item, index) => {
         const open = openIndex === index;
         const answerId = `process-faq-answer-${index}`;
         return <div className="process-faq__item" key={item.question}>
@@ -29,7 +27,11 @@ export function ProcessFaq({ entries = items }: { entries?: { question: string; 
             </button>
           </h3>
           <div id={answerId} className="faq-answer" aria-hidden={!open} inert={!open}>
-            <div className="faq-answer__inner"><p>{item.answer}</p></div>
+            <div className="faq-answer__inner">
+              <p>{item.answer.split(/(\*\*[^*]+\*\*)/g).map((part, partIndex) =>
+                partIndex % 2 === 1 ? <strong key={partIndex}>{part.slice(2, -2)}</strong> : part,
+              )}</p>
+            </div>
           </div>
         </div>;
       })}

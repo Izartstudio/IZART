@@ -65,3 +65,19 @@
   inset: auto;
   transform: none;
 }
+
+.copy .action {
+  width: max-content;
+  min-width: 169px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.description {
+  margin: clamp(24px, 2.5vw, 36px) auto 0;
+  max-width: 44ch;
+  font-size: clamp(13px, 1.3vw, 17px);
+  line-height: 1.5;
+  text-transform: none;
+  text-wrap: balance;
+}

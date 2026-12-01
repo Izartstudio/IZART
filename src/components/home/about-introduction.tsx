@@ -1,8 +1,9 @@
-export function AboutIntroduction() {
+import { getSiteCopy } from "@/sanity/site-copy";
+
+export async function AboutIntroduction() {
+  const { home } = await getSiteCopy();
   return <header className="about-stats__introduction">
-    <h2 className="sr-only">About Izart</h2>
-    <p className="about-stats__copy">
-      Great brands are built on bold ideas and precise execution. And that&apos;s what we offer at <strong>Izart.</strong> With over 4 years of experience, we provide multi disciplinary creative solutions including branding, web design and development, and content production. We partner with fast moving ambitious businesses ready to challenge the status quo. If that&apos;s you, we&apos;d like to accelerate your growth.
-    </p>
+    <h2 className="sr-only">{home.aboutHeading}</h2>
+    <p className="about-stats__copy">{home.studioStatement}</p>
   </header>;
 }

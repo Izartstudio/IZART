@@ -7,13 +7,13 @@ import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as R
 const services = [
   {
     title: "Branding",
-    href: "/brand-identity",
+    href: "/services/branding",
     image: "/assets/services/example.png",
     marquee: ["Brand Strategy", "Visual Identity", "Naming", "Verbal Identity"],
   },
   {
     title: "Digital Ecosystem",
-    href: "/website-design-and-development",
+    href: "/services/digital-ecosystem",
     image: "/assets/services/example.png",
     marquee: ["Webflow Development", "Website Development", "App Development"],
   },

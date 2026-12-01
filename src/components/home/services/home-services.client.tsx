@@ -4,12 +4,13 @@ import { useSectionCursor } from "@/hooks/use-section-cursor";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { ArrowIcon, SiteButtonBadge } from "@/components/site/site-button";
 import { ScrollIndicator } from "@/components/site/scroll-indicator";
 import type { HomeService, HomeServicesContent } from "@/content/home-services";
 import styles from "./home-services.module.css";
 
-export function HomeServices({ content }: { content: HomeServicesContent }) {
-  const { heading, introduction, learnMoreLabel, services, industries, industriesLink } = content;
+export function HomeServices({ content, mobileArtwork }: { content: HomeServicesContent; mobileArtwork?: Record<string, string> }) {
+  const { heading, introduction, learnMoreLabel, services } = content;
   const id = useId();
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -132,16 +133,20 @@ export function HomeServices({ content }: { content: HomeServicesContent }) {
   return (
     <section className={styles.section} aria-labelledby={`${id}-heading`}>
       <h2 className="sr-only" id={`${id}-heading`}>{heading}</h2>
-      <p className={styles.intro}>{introduction}</p>
+      {introduction && <p className={styles.intro}>{introduction}</p>}
       <div ref={trackRef} className={styles.track} style={{ "--tab-count": count } as CSSProperties}>
         <div ref={stageRef} className={styles.stage}>
           {services.map((service, index) => (
             <div key={service.id} className={styles.background} data-active={active === index}
               style={{ "--service-index": index } as CSSProperties} aria-hidden="true">
-              <Image src={service.background.src.replace(/^(\/assets\/home\/services\/service-[1-5])\.svg$/, "$1-fallback.webp")} alt="" fill
+              {Math.abs(index - active) <= 1 && <picture>
+                {mobileArtwork?.[service.id] && <source media="(max-width: 767px)" srcSet={mobileArtwork[service.id]} />}
+                <Image src={service.background.src} alt="" fill
+                unoptimized={/\.png(?:\?|$)/i.test(service.background.src)}
                 sizes="(max-aspect-ratio: 8/5) 160svh, 100vw"
-                fetchPriority={index === 0 || index === active ? "auto" : "low"}
-                style={{ objectPosition: service.background.position }} />
+                fetchPriority={index === active ? "auto" : "low"}
+                style={{ "--artwork-position": service.background.position } as CSSProperties} />
+              </picture>}
             </div>
           ))}
           <div className={styles.overlay} aria-hidden="true" />
@@ -159,13 +164,6 @@ export function HomeServices({ content }: { content: HomeServicesContent }) {
               `${id}-panel-${active}`
             } role="tabpanel" aria-labelledby={`${id}-tab-${active}`}>
               <ServiceDetails service={service} learnMoreLabel={learnMoreLabel} />
-              <aside className={styles.sidebar}>
-                <ProjectCard project={service.project} />
-                <div className={styles.industries}>
-                  <ul>{industries.map((industry, index) => <li key={`${industry}-${index}`}>{industry}</li>)}</ul>
-                  <Link href={industriesLink.href}>{industriesLink.label} <span aria-hidden="true">→</span></Link>
-                </div>
-              </aside>
             </div>
             {services.map((item, index) => index !== active && (
               <div key={item.id} id={`${id}-panel-${index}`} role="tabpanel"
@@ -177,6 +175,12 @@ export function HomeServices({ content }: { content: HomeServicesContent }) {
           </div>
           <span ref={cursorRef} className={styles.cursor} aria-hidden="true"><span>{learnMoreLabel} →</span></span>
           <div className={styles.scrollCue}><ScrollIndicator /></div>
+          <button className={styles.mobileScrollCue} type="button"
+            aria-label={active < count - 1 ? "Show next service" : "Scroll past services"}
+            onClick={() => {
+              if (active < count - 1) select(active + 1);
+              else if (trackRef.current) window.scrollTo({ top: window.scrollY + trackRef.current.getBoundingClientRect().bottom, behavior: "instant" });
+            }}><ScrollIndicator /></button>
         </div>
       </div>
     </section>
@@ -189,28 +193,9 @@ function ServiceDetails({ service, learnMoreLabel }: { service: HomeService; lea
       <h3>{service.title}</h3>
       <p>{service.description}</p>
       <Link className={`${styles.learn} service-learn-target`} href={service.href} aria-label={`${learnMoreLabel} about ${service.title}`}>
-        <span className={styles.learnText}>{learnMoreLabel} <span aria-hidden="true">→</span></span>
-
+        <SiteButtonBadge className={styles.learnText}>{learnMoreLabel} <span aria-hidden="true">→</span></SiteButtonBadge>
       </Link>
+      <Link className={styles.mobileLearn} href={service.href}>{learnMoreLabel}<ArrowIcon /></Link>
     </div>
-  );
-}
-
-function ProjectCard({ project }: { project: HomeService["project"] }) {
-  return (
-    <Link href={project.href} className={styles.project}>
-      <span className={styles.projectArtwork}>
-        <Image src={project.image.src} alt={project.image.alt ?? ""} fill quality={90}
-          sizes="(max-width: 767px) 40vw, 21vw" style={{ objectPosition: project.image.position }} />
-      </span>
-      <span className={styles.projectHeader}>
-        <span className={styles.projectMark} aria-hidden="true" />
-        <span className={styles.projectMeta}>
-          <span className={styles.projectTriangle} aria-hidden="true" />
-          {project.year}
-        </span>
-      </span>
-      <span className={styles.projectLabel}>{project.label} <span aria-hidden="true">→</span></span>
-    </Link>
   );
 }

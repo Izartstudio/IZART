@@ -1,10 +1,12 @@
+import { getSiteCopy } from "@/sanity/site-copy";
 import Image from "next/image";
 import type { CareersPageData } from "@/sanity/careers";
 import { CareersDivider } from "./careers-divider.client";
 import { CareersHeroBackground } from "./careers-hero-background";
 import { CareersArchiveGrid } from "./careers-archive-grid.client";
 
-export function CareersPage({ data }: { data: CareersPageData }) {
+export async function CareersPage({ data }: { data: CareersPageData }) {
+  const { careers: copy } = await getSiteCopy();
   return <main id="main" className="careers-page">
     <section className="careers-hero" aria-labelledby="careers-title">
       <CareersHeroBackground />
@@ -41,10 +43,10 @@ export function CareersPage({ data }: { data: CareersPageData }) {
     </section>
 
     <section className="careers-openings" aria-labelledby="careers-openings-title">
-      <h2 id="careers-openings-title" className="sr-only">Open roles</h2>
+      <h2 id="careers-openings-title" className="sr-only">{copy.openings}</h2>
       <div className="careers-jobs" role="table" aria-label="Current job openings">
         <div className="careers-job careers-job--head" role="row">
-          <span role="columnheader">Role</span><span role="columnheader">Work type</span><span role="columnheader">Location</span>
+          <span role="columnheader">{copy.role}</span><span role="columnheader">{copy.workType}</span><span role="columnheader">{copy.location}</span>
         </div>
         {data.jobs.map(job => {
           const content = <><span>{job.role}</span><span>{job.workType}</span><span>{job.location}</span></>;

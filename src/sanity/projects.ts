@@ -12,10 +12,12 @@ const projection = `{
   "slug": slug.current, name, client, "year": coalesce(year, ""), introduction, services, industries,
   "background": coalesce(background, "#000000"), "foreground": coalesce(foreground, "#ffffff"), colorOverrides,
   "listingImage": listingImage${image}, listingDescription, listingAlt,
+  "portfolioGalleryImage": select(defined(portfolioGalleryImage.asset) => portfolioGalleryImage${image.replace("{", "{alt,")}),
+  "portfolioCoverImage": select(defined(portfolioCoverImage.asset) => portfolioCoverImage${image.replace("{", "{alt,")}),
   "listingPalette": coalesce(listingImage.asset->metadata.palette, media[_type == "imagePanel"][0].image.asset->metadata.palette),
   "listingOrder": coalesce(listingOrder, 999), "showInProjects": coalesce(showInProjects, true),
   "featuredOnHomepage": coalesce(featuredOnHomepage, false), featuredOnIndustries, featuredOnIndustrySpecialties, featuredOnServices, featuredOnServiceParents, featuredOnServiceChildren, featuredInLatestWork, "homepageOrder": coalesce(homepageOrder, 999),
-  "homepageImage": homepageImage${image}, "homepageHoverVideo": homepageHoverVideo.asset->url,
+  "homepageImage": homepageImage${image}, "latestWorkImage": latestWorkImage${image}, "homepageHoverVideo": homepageHoverVideo.asset->url,
   "latestWork": latestWork{heading, introduction, "projectSlugs": projects[]->slug.current},
   "details": coalesce(details[]{_key, title, body}, []),
   "logo": logo${image}, seoTitle, description, socialImageAlt, publishedAt, "socialImage": socialImage${image},
@@ -96,7 +98,7 @@ export const getServicesProjects = () => getShowcaseProjects("services");
 export const getServiceDetailProjects = (subpage: boolean) => getShowcaseProjects(subpage ? "serviceChildren" : "serviceParents");
 export const getLatestWorkProjects = () => getProjects("latestWork");
 
-export type MenuProject = { slug: string; name: string; industry?: string; image: NonNullable<Project["listingImage"]> };
+export type MenuProject = { slug: string; name: string; industry?: string; year?: string; image: NonNullable<Project["listingImage"]> };
 export const getMenuProject = cache(async (): Promise<MenuProject | null> => {
   if (!client) return { slug: "benicio", name: "Benicio Homes", industry: "Real Estate", image: { url: "/assets/projects/benicio/cover.webp", width: 1920, height: 1080 } };
   try {
@@ -104,7 +106,7 @@ export const getMenuProject = cache(async (): Promise<MenuProject | null> => {
       `*[_type == "project" && defined(slug.current) && !(slug.current in $retired) &&
         (featuredInMenu == true || (slug.current == "benicio" && !defined(featuredInMenu)))]
         | order(coalesce(featuredInMenu, false) desc, coalesce(listingOrder,999) asc, name asc)
-        {"slug":slug.current,name,"industry":industries[0],"image":coalesce(listingImage, media[_type=="imagePanel"][0].image)${image}}
+        {"slug":slug.current,name,year,"industry":industries[0],"image":coalesce(listingImage, media[_type=="imagePanel"][0].image)${image}}
         [defined(image.url)][0]`,
       { retired: [...retiredProjectSlugs] }, { next: { revalidate: 60 } },
     );

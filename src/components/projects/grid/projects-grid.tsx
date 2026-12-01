@@ -1,14 +1,13 @@
 "use client";
 
-import Image, { type ImageLoaderProps } from "next/image";
+import Image from "next/image";
+import { isSanityPortfolioImage, portfolioImageLoader } from "../portfolio-image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { ListingProject, ProjectsView } from "../project-types";
 import type { PortfolioSettings } from "@/content/portfolio-page";
 import { ProjectPagination } from "../gallery/project-pagination";
 import { ViewToggle } from "../gallery/view-toggle";
-
-const imageLoader = ({ src }: ImageLoaderProps) => src;
 
 export function ProjectsGrid({ filters, settings, projects, view, setView, onActiveChange }: { filters?: ReactNode; settings: PortfolioSettings; projects: ListingProject[]; view: ProjectsView; setView: (view: ProjectsView) => void; onActiveChange: (index: number) => void }) {
   const [active, setActive] = useState(0);
@@ -83,12 +82,18 @@ export function ProjectsGrid({ filters, settings, projects, view, setView, onAct
       <ViewToggle view={view} setView={setView} labels={settings} />
     </aside>
     <div className="projects-grid__column"><ul ref={gridRef} className="projects-grid">
-      {projects.map((project, index) => <li key={project.slug} ref={node => { itemsRef.current[index] = node; }}>
-        <Link href={`/projects/${project.slug}`} className="projects-card">
-          <span className="projects-card__image"><Image loader={imageLoader} unoptimized src={project.listingImage.url} width={project.listingImage.width} height={project.listingImage.height} sizes="(max-width: 767px) 90vw, 31vw" alt={project.listingAlt || `${project.name} project`} /></span>
-          <span className="projects-card__details"><span className="projects-card__name">{project.name}</span><span className="projects-card__services">{project.services.map(service => <span key={service}>{service}</span>)}</span></span>
-        </Link>
-      </li>)}
+      {projects.map((project, index) => {
+        const cover = project.portfolioCoverImage?.url ? project.portfolioCoverImage : undefined;
+        const image = cover || project.listingImage;
+        return <li key={project.slug} ref={node => { itemsRef.current[index] = node; }}>
+          <Link href={`/projects/${project.slug}`} className="projects-card">
+            <span className="projects-card__image">
+              <Image loader={portfolioImageLoader} unoptimized={!isSanityPortfolioImage(image.url)} src={image.url} width={image.width} height={image.height} sizes="(max-width: 767px) 90vw, 31vw" alt={(cover ? cover.alt : project.listingAlt) || `${project.name} project`} />
+            </span>
+            <span className="projects-card__details"><span className="projects-card__name">{project.name}</span><span className="projects-card__services">{project.services.map(service => <span key={service}>{service}</span>)}</span></span>
+          </Link>
+        </li>;
+      })}
     </ul></div>
   </section>;
 }

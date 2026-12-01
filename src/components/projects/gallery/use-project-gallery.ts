@@ -2,12 +2,18 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getImageProps } from "next/image";
+import { portfolioImageLoader } from "../portfolio-image";
 import { createPaperRenderer, type PaperRenderer } from "../paper-renderer";
 import type { ListingProject } from "../project-types";
 import { DESKTOP_CARD_STEP, MOBILE_CARD_STEP, MOBILE_QUERY } from "./constants";
 
 import { createProjectTheme, type ProjectTheme } from "@/lib/project-theme";
 type BackdropState = { current: number; themes: [ProjectTheme, ProjectTheme] };
+
+const originalGalleryTextures: Record<string, string> = {
+  "05ca38e94ce9f603d8831a9d5b338445c45ec4bb-1600x900.png": "/assets/projects/benicio/gallery-original.png",
+  "6177e89f4eb419db17045e2751764810e8fb52c1-1200x675.png": "/assets/projects/untld/gallery-original.png",
+};
 
 export function useProjectGallery(projects: ListingProject[], enabled: boolean) {
   const [active, setActive] = useState(0);
@@ -27,15 +33,21 @@ export function useProjectGallery(projects: ListingProject[], enabled: boolean) 
   const scrollStart = useRef(0);
   const scrollDistance = useRef(1);
   const viewport = useRef({ width: 0, height: 0 });
-  // WebGL needs CORS-clean textures. Normal <img> elements can display an
-  // external asset even when that same response is forbidden as a GL texture.
-  // Next's existing allowlisted optimizer gives the renderer same-origin URLs.
-  const imageSources = useMemo(() => projects.map(project => getImageProps({
-    src: project.listingImage.url,
-    width: Math.min(1920, project.listingImage.width),
-    height: Math.max(1, Math.round(project.listingImage.height * Math.min(1920, project.listingImage.width) / project.listingImage.width)),
-    alt: "", quality: 75,
-  }).props.src), [projects]);
+  const imageSources = useMemo(() => projects.map(({ listingImage }) => {
+    // These copies match the published Sanity PNGs byte for byte and load as same-origin WebGL textures.
+    const filename = listingImage.url.split("/").at(-1);
+    const original = filename ? originalGalleryTextures[filename] : undefined;
+    if (original) return original;
+    const width = Math.min(1920, listingImage.width);
+    const thumbnail = portfolioImageLoader({ src: listingImage.url, width });
+    return getImageProps({
+      src: thumbnail,
+      width,
+      height: Math.max(1, Math.round(listingImage.height * width / listingImage.width)),
+      alt: "",
+      quality: 75,
+    }).props.src;
+  }), [projects]);
   const sourceKey = imageSources.join("\u0000");
 
   const select = useCallback((index: number) => {

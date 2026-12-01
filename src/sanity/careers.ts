@@ -20,13 +20,13 @@ export type CareersPageData = {
   jobs: CareerJob[];
 };
 
-const fallbackImages = [
-  ["/assets/home/showcase/project1.png", "Archive Item 01"],
-  ["/assets/home/showcase/project2.png", "Archive Item 02"],
-  ["/assets/home/showcase/project3.png", "Archive Item 03"],
-  ["/assets/services/example.png", "Archive Item 04"],
-  ["/assets/site/open-menu-project.png", "Archive Item 05"],
-] as const;
+const fallbackImages: CareersImage[] = [
+  { url: "/assets/careers/archive-4.png", label: "Archive Item 01", alt: "Design swatches and layout studies on a worktable" },
+  { url: "/assets/careers/archive-2.png", label: "Archive Item 02", alt: "Three people reviewing design work around a table" },
+  { url: "/assets/careers/archive-1.png", label: "Archive Item 03", alt: "Hands sketching the Benicio brand identity" },
+  { url: "/assets/careers/archive-3.png", label: "Archive Item 04", alt: "Designer arranging references on a mood board" },
+  { url: "/assets/careers/archive-5.png", label: "Archive Item 05", alt: "Close-up of a handheld camera" },
+];
 
 const jobCopy = {
   summary: "We want you if you have a perfect combination of design skills, leadership and a fantastic ability to bring innovations to the product while owning your successes and failures.",
@@ -62,7 +62,7 @@ const fallback: CareersPageData = {
   heroIntroduction: "We’re a lean team building brands,\nwebsites and ideas with intention.",
   workTitle: "THE WORK",
   workCopy: "We work on brand strategy, visual identity, websites, packaging, and content systems for businesses that take their own brand seriously. The discipline is design, but most of what makes the work good lives upstream of it. Before a logo is ever drawn, we are working out what a business is trying to say in the world and why it should be heard. That part of the work shapes everything downstream. Once the thinking is clear, the visuals sharpen, decisions get easier, and the output starts to carry meaning beyond what it looks like.",
-  archiveImages: fallbackImages.map(([url, label]) => ({ url, label, alt: "" })),
+  archiveImages: fallbackImages,
   disciplineTitle: "THE DISCIPLINE",
   disciplineCopy: "The way we work is straightforward. We think first, then we build. Execution waits until the thinking is ready, and if something feels off, we pause and fix it before moving ahead. That often means asking better questions, challenging assumptions, and stepping back when the work calls for it. The pace can feel slower at the start, and it leads to work that holds up over time, instead of work that has to be reworked again and again.",
   teamImage: { url: "/assets/careers/team.JPG", alt: "Izart Studio team", label: "" },
@@ -102,7 +102,7 @@ export const getCareersPage = cache(async (): Promise<CareersPageData> => {
   });
   return {
     ...fallback,
-    ...value,
+    ...Object.fromEntries(Object.entries(value).filter(([, field]) => field != null)),
     archiveImages: value.archiveImages?.length ? value.archiveImages.slice(0, 5).map(mapImage) : fallback.archiveImages,
     teamImage: value.teamImage?.url ? {
       url: value.teamImage.url,

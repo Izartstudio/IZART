@@ -1,4 +1,5 @@
 "use client";
+import { useSiteCopy } from "@/components/site/site-copy-provider.client";
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from "react";
 import { ProjectFilter } from "./project-filter";
 import { ProjectBackdrop } from "./gallery/project-backdrop";
@@ -18,6 +19,7 @@ const industriesBySlug: Record<string, string[]> = {
 const industryLabels = (project: ListingProject) => project.industries?.length ? project.industries : industriesBySlug[project.slug] || [];
 
 export function ProjectsIndex({ projects, settings }: { projects: ListingProject[]; settings: PortfolioSettings }) {
+  const { portfolio: copy } = useSiteCopy();
   const [view, setView] = useState<ProjectsView>(settings.defaultView);
   const [service, setService] = useState("");
   const [industry, setIndustry] = useState("");
@@ -31,19 +33,25 @@ export function ProjectsIndex({ projects, settings }: { projects: ListingProject
   const filtered = projects.filter(project => serviceMatches(project) && industryMatches(project));
 
   const filters = <div className="projects-filters" aria-label="Filter projects">
-    <ProjectFilter label="Services" allLabel="All Services" value={service} options={serviceOptions} onChange={setService} />
-    <ProjectFilter label="Industry" allLabel="All Industries" value={industry} options={industryOptions} onChange={setIndustry} />
-    {(service || industry) && <button type="button" onClick={() => { setService(""); setIndustry(""); }}>Clear ×</button>}
+    <ProjectFilter label={copy.services} allLabel={copy.allServices} value={service} options={serviceOptions} onChange={setService} />
+    <ProjectFilter label={copy.industry} allLabel={copy.allIndustries} value={industry} options={industryOptions} onChange={setIndustry} />
+    {(service || industry) && <button type="button" onClick={() => { setService(""); setIndustry(""); }}>{copy.clear}</button>}
     <span className="sr-only" role="status">{filtered.length} projects found</span>
   </div>;
   return <ProjectsResults key={filtered.map(project => project.slug).join("|")} projects={filtered} settings={settings} view={view} setView={setView} filters={filters} />;
 }
 
 function ProjectsResults({ projects, settings, view, setView, filters }: { projects: ListingProject[]; settings: PortfolioSettings; view: ProjectsView; setView: (view: ProjectsView) => void; filters: ReactNode }) {
+  const { portfolio: copy } = useSiteCopy();
   const [gridActive, setGridActive] = useState(0);
   const resultsRef = useRef<HTMLElement>(null);
   const pendingView = useRef<{ index: number; restoreFocus: boolean } | null>(null);
-  const gallery = useProjectGallery(projects, view === "gallery");
+  const galleryProjects = useMemo(() => projects.map(project => project.portfolioGalleryImage?.url ? {
+    ...project,
+    listingImage: project.portfolioGalleryImage,
+    listingAlt: project.portfolioGalleryImage.alt,
+  } : project), [projects]);
+  const gallery = useProjectGallery(galleryProjects, view === "gallery");
   const { goTo } = gallery;
 
   const switchView = (next: ProjectsView) => {
@@ -87,12 +95,12 @@ function ProjectsResults({ projects, settings, view, setView, filters }: { proje
   const theme = projects[view === "gallery" ? gallery.active : gridActive]?.theme || createProjectTheme([]);
   const backdrop = view === "gallery" ? gallery.backdrop : { current: 0, themes: [theme, theme] as [typeof theme, typeof theme] };
   const style = { "--project-bg": "#000", "--project-fg": "#fff", "--project-muted": "#d6d6d6" } as CSSProperties;
-  if (!projects.length) return <main id="main" className="projects-index" style={style}>{filters}<h1>{settings.heading}</h1><p>No projects match these filters. Try another selection or clear the filters.</p></main>;
+  if (!projects.length) return <main id="main" className="projects-index" style={style}>{filters}<h1>{settings.heading}</h1><p>{copy.empty}</p></main>;
   return <main ref={resultsRef} id="main" className="projects-index" data-view={view} style={style}>
     <ProjectNavigationTheme foreground="#fff" />
     <h1 className="sr-only">{settings.heading}</h1>
     <ProjectBackdrop {...backdrop} />
-    <ProjectsGallery filters={filters} settings={settings} projects={projects} active={gallery.active} view={view} setView={switchView} hostRef={gallery.hostRef} galleryRef={gallery.galleryRef} canvasRef={gallery.canvasRef} goTo={gallery.goTo} />
+    <ProjectsGallery filters={filters} settings={settings} projects={galleryProjects} active={gallery.active} view={view} setView={switchView} hostRef={gallery.hostRef} galleryRef={gallery.galleryRef} canvasRef={gallery.canvasRef} goTo={gallery.goTo} />
     <ProjectsGrid filters={filters} settings={settings} projects={projects} view={view} setView={switchView} onActiveChange={setGridActive} />
   </main>;
 }

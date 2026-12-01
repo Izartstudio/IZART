@@ -1,4 +1,4 @@
-import { ButtonBorder } from "./button-border";
+import { ButtonPixels } from "./button-pixels.client";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
@@ -10,11 +10,13 @@ type SiteButtonProps = Appearance & (
 );
 
 export function SiteButton({ children, className, icon, custom, ...props }: SiteButtonProps) {
-  const classes = custom ? className : ["site-button", className].filter(Boolean).join(" ");
+  const classes = [custom ? undefined : "site-button", className, "site-button--pixel"].filter(Boolean).join(" ");
   const contents = <>
-    <ButtonBorder />
-    {custom ? children : <span className="site-button__label">{children}</span>}
-    {icon && <span className="site-button__icon" aria-hidden="true">{icon}</span>}
+    <ButtonPixels />
+    <span className="site-button__label">
+      {children}
+      {icon && <span className="site-button__icon" aria-hidden="true">{icon}</span>}
+    </span>
   </>;
 
   if (props.as === "button") {
@@ -27,6 +29,13 @@ export function SiteButton({ children, className, icon, custom, ...props }: Site
     return <Anchor {...attributes} className={classes}>{contents}</Anchor>;
   }
   return <Link {...props} className={classes}>{contents}</Link>;
+}
+
+export function SiteButtonBadge({ children, className }: { children: ReactNode; className: string }) {
+  return <span className={`${className} site-button--pixel`}>
+    <ButtonPixels />
+    <span className="site-button__label">{children}</span>
+  </span>;
 }
 
 export function ArrowIcon() {

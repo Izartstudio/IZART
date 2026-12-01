@@ -1,22 +1,24 @@
+import { getSiteCopy } from "@/sanity/site-copy";
 import { SiteButton } from "@/components/site/site-button";
 import { CareerApplicationForm } from "./career-application-form.client";
 import type { CareerJob } from "@/sanity/careers";
 import { CareersHeroBackground } from "./careers-hero-background";
 import { CareerToc } from "./career-toc.client";
 
-export function CareerJobPage({ job }: { job: CareerJob }) {
+export async function CareerJobPage({ job }: { job: CareerJob }) {
+  const { careers: copy } = await getSiteCopy();
   return <main id="main" className="career-detail">
     <section className="career-detail__hero" aria-labelledby="career-job-title">
       <CareersHeroBackground />
       <div className="career-detail__hero-copy">
         <h1 id="career-job-title">{job.heroTitle || job.role}</h1>
         <p>{job.summary}</p>
-        <SiteButton as="a" className="career-detail__apply" href="#apply">{job.applyLabel || "Apply Now"}</SiteButton>
+        <SiteButton as="a" className="career-detail__apply" href="#apply">{job.applyLabel || copy.apply}</SiteButton>
       </div>
       <dl className="career-detail__facts">
-        <div><dt>Role</dt><dd>{job.role}</dd></div>
-        <div><dt>Experience</dt><dd>{job.experience}</dd></div>
-        <div><dt>Location</dt><dd>{job.location}</dd></div>
+        <div><dt>{copy.role}</dt><dd>{job.role}</dd></div>
+        <div><dt>{copy.experience}</dt><dd>{job.experience}</dd></div>
+        <div><dt>{copy.location}</dt><dd>{job.location}</dd></div>
       </dl>
     </section>
 
@@ -32,7 +34,7 @@ export function CareerJobPage({ job }: { job: CareerJob }) {
         {job.requirements.length > 0 && <section id="requirements" className="career-detail__list"><h2>{job.requirementsTitle}</h2>
           <ol>{job.requirements.map((item, index) => <li key={index}><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}</ol>
         </section>}
-        <SiteButton className="career-detail__back" href="/careers"><span aria-hidden="true">←</span> Back to careers</SiteButton>
+        <SiteButton className="career-detail__back" href="/careers"><span aria-hidden="true">←</span> {copy.back}</SiteButton>
       </div>
     </section>
     <CareerApplicationForm role={job.role} slug={job.slug} />

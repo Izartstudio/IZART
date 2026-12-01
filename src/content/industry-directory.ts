@@ -27,6 +27,20 @@ export type IndustryDirectoryContent = {
   groups: IndustryGroup[];
 };
 
+const directoryArtwork: Record<string, IndustryArtwork> = {
+  "food-beverage": { url: "/assets/industries/directory-2.png", alt: "Food and drink packaging with green technical outlines", width: 480, height: 333 },
+  "fashion-lifestyle": { url: "/assets/industries/directory-3.png", alt: "A watch, sneaker and shopping bag", width: 480, height: 384 },
+  "property-living": { url: "/assets/industries/directory-4.png", alt: "Architectural model and rolled plans", width: 476, height: 384 },
+  "technology-education": { url: "/assets/industries/directory-5.png", alt: "Laptop and books with green technical outlines", width: 480, height: 390 },
+  "health-wellness": { url: "/assets/industries/directory-6.png", alt: "Dumbbell, supplement jar and stacked stones", width: 480, height: 390 },
+  "hospitality-experiences": { url: "/assets/industries/directory-7.png", alt: "Serving cloche and wine glass", width: 480, height: 390 },
+  "business-institutions": { url: "/assets/industries/directory-8.png", alt: "Scales, books and a pen", width: 480, height: 390 },
+};
+
+export function getDirectoryArtwork(slug: string): IndustryArtwork | undefined {
+  return directoryArtwork[slug];
+}
+
 export const industryDirectoryId = "industry-directory";
 export const defaultIndustryDirectory: IndustryDirectoryContent = {
   heading: "Industries",
@@ -36,5 +50,5 @@ export const defaultIndustryDirectory: IndustryDirectoryContent = {
     artwork: { url: "/assets/industries/beauty-personal-care.webp", alt: "Skincare packaging with green technical outlines", width: 490, height: 390 },
     caption: group.title,
     description: "Beauty & Personal Care branding and packaging that conveys effectiveness instantly and stands out on busy shelves.",
-  } : group),
+  } : { ...group, artwork: getDirectoryArtwork(group.slug) }),
 };

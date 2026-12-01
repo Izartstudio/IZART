@@ -1,3 +1,5 @@
+import { getSiteCopy } from "@/sanity/site-copy";
+import { SiteCopyProvider } from "@/components/site/site-copy-provider.client";
 import { getMenuProject } from "@/sanity/projects";
 import type { Metadata } from "next";
 import { SiteNavigation } from "@/components/site/site-navigation";
@@ -13,5 +15,10 @@ export const metadata: Metadata = {
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION, other: process.env.BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } : {} },
 };
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><a className="skip-link" href="#main">Skip to content</a><SiteNavigation project={await getMenuProject()} />{children}</body></html>;
+  const [project, copy] = await Promise.all([getMenuProject(), getSiteCopy()]);
+  return <html lang="en"><body><SiteCopyProvider copy={{ home: copy.home, services: copy.services, contact: copy.contact, careers: copy.careers, navigation: copy.navigation, footer: copy.footer, blog: copy.blog, whyUs: copy.whyUs, process: copy.process, portfolio: copy.portfolio, industries: copy.industries }}>
+    <a className="skip-link" href="#main">{copy.utility.skipLink}</a>
+    <SiteNavigation project={project} />
+    {children}
+  </SiteCopyProvider></body></html>;
 }

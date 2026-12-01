@@ -4,7 +4,7 @@ import { getServiceDetailContent } from "@/sanity/services";
 import { showcaseServices } from "@/components/services/service-showcase-data";
 import { pageMetadata } from "@/lib/seo";
 
-const services = showcaseServices.filter(service => service.href.startsWith("/services/"));
+const services = showcaseServices.filter(service => !["brand-identity", "digital-ecosystem"].includes(service.slug));
 export function generateStaticParams() { return services.map(service => ({ service: service.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ service: string }> }) {
   const { service: slug } = await params;

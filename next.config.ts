@@ -4,9 +4,17 @@ const config: NextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
-      { source: "/services/brand-identity", destination: "/brand-identity", permanent: true },
-      { source: "/services/digital-ecosystem", destination: "/website-design-and-development", permanent: true },
-      { source: "/digital-ecosystem", destination: "/website-design-and-development", permanent: true },
+      ...["/services/branding", "/services/brand-identity", "/branding", "/brand-identity"].map(prefix => ({
+        source: `${prefix}/:child(brand-strategy|visual-identity)`,
+        destination: "/services/branding",
+        permanent: true,
+      })),
+      { source: "/branding", destination: "/services/branding", permanent: true },
+      { source: "/:child(brandstrategy|brand-strategy|visual-identity)", destination: "/services/branding", permanent: true },
+      { source: "/brand-identity/:path*", destination: "/services/branding/:path*", permanent: true },
+      { source: "/services/brand-identity/:path*", destination: "/services/branding/:path*", permanent: true },
+      { source: "/website-design-and-development/:path*", destination: "/services/digital-ecosystem/:path*", permanent: true },
+      { source: "/digital-ecosystem/:path*", destination: "/services/digital-ecosystem/:path*", permanent: true },
     ];
   },
   images: {

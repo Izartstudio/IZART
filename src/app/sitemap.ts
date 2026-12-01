@@ -6,6 +6,7 @@ import { getCareerJobSlugs } from '@/sanity/careers';
 import { getBlogs } from '@/sanity/blogs';
 import { getPlaygroundPage } from '@/sanity/playground';
 import preserved from '@/content/preserved-pages.json';
+import { serviceSubpages } from '@/content/service-subpages';
 import { showcaseServices } from '@/components/services/service-showcase-data';
 export const revalidate = 60;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -14,7 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getProjectSlugs().then(slugs => Promise.all(slugs.map(getProject))), getBlogs(), getCareerJobSlugs(), getPlaygroundPage(),
   ]);
   const entries: MetadataRoute.Sitemap = [
-    ...['/', '/projects', '/services', '/careers', '/contact', '/blogs', '/brand-identity', '/website-design-and-development'].map(path => ({ url: new URL(path, site.url).href })),
+    ...['/', '/projects', '/services', '/careers', '/contact', '/blogs'].map(path => ({ url: new URL(path, site.url).href })),
+    ...serviceSubpages.map(page => ({ url: new URL(page.path, site.url).href })),
     ...showcaseServices.map(service => ({ url: new URL(service.href, site.url).href })),
     ...(playground.indexable ? [{ url: new URL('/playground', site.url).href }] : []),
     ...preserved.filter(page => !projects.some(project => project && page.path === `/projects/${project.slug}`)).map(page => ({ url: new URL(page.path, site.url).href })),

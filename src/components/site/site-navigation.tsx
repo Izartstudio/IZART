@@ -1,4 +1,6 @@
 "use client";
+import { SocialIcon } from "./social-icon";
+import { useSiteCopy } from "./site-copy-provider.client";
 import { HomeLink } from "@/components/site/home-link.client";
 import Image from "next/image";
 import { NavigationContrast } from "./navigation-contrast";
@@ -12,8 +14,8 @@ import { ArrowIcon, SiteButton } from "./site-button";
 type Item = { label: string; href: string; children?: Item[] };
 const sections: Record<string, Item[]> = {
   Services: [
-    { label: "Branding", href: "/brand-identity", children: [{ label: "Brand Strategy", href: "/brand-identity/brand-strategy" }, { label: "Visual Identity", href: "/brand-identity/visual-identity" }] },
-    { label: "Digital Ecosystem", href: "/website-design-and-development", children: [{ label: "Website Design", href: "/website-design-and-development/website-design" }, { label: "Webflow Development", href: "/website-design-and-development/webflow-development" }, { label: "App Development", href: "/website-design-and-development/app-development" }] },
+    { label: "Branding", href: "/services/branding" },
+    { label: "Digital Ecosystem", href: "/services/digital-ecosystem", children: [{ label: "Website Design", href: "/services/digital-ecosystem/website-design" }, { label: "Webflow Development", href: "/services/digital-ecosystem/webflow-development" }, { label: "App Development", href: "/services/digital-ecosystem/app-development" }] },
     { label: "Brand Growth", href: "/services/brand-growth", children: [{ label: "Campaign Strategy", href: "/services/brand-growth/campaign-strategy" }, { label: "Social Media", href: "/services/brand-growth/social-media" }, { label: "Content Systems", href: "/services/brand-growth/content-systems" }] },
     { label: "Brand Launch & Campaign Planning", href: "/services/brand-launch", children: [{ label: "Launch Strategy", href: "/services/brand-launch/launch-strategy" }, { label: "Creative Campaigns", href: "/services/brand-launch/creative-campaigns" }] },
     { label: "Spatial Design", href: "/services/spatial-design", children: [{ label: "Retail Design", href: "/services/spatial-design/retail-design" }, { label: "Exhibition Design", href: "/services/spatial-design/exhibition-design" }] },
@@ -36,6 +38,21 @@ const primaryLinks = [
 ] as const;
 
 export function SiteNavigation({ project }: { project: MenuProject | null }) {
+  const { navigation: copy } = useSiteCopy();
+  const labels: Record<string, string> = {
+    Services: copy.services, Industries: copy.industries, Resources: copy.resources, Portfolio: copy.portfolio,
+    Careers: copy.careers, Manifesto: copy.manifesto, Playground: copy.playground,
+  };
+  const itemLabels: Record<string, string> = {
+    Branding: copy.branding, "Digital Ecosystem": copy.digitalEcosystem, "Website Design": copy.websiteDesign,
+    "Webflow Development": copy.webflowDevelopment, "App Development": copy.appDevelopment, "Brand Growth": copy.brandGrowth,
+    "Campaign Strategy": copy.campaignStrategy, "Social Media": copy.socialMedia, "Content Systems": copy.contentSystems,
+    "Brand Launch & Campaign Planning": copy.brandLaunch, "Launch Strategy": copy.launchStrategy, "Creative Campaigns": copy.creativeCampaigns,
+    "Spatial Design": copy.spatialDesign, "Retail Design": copy.retailDesign, "Exhibition Design": copy.exhibitionDesign,
+    "Consumer Brands": copy.consumerBrands, Technology: copy.technology, "Real Estate": copy.realEstate, Hospitality: copy.hospitality,
+    Insights: copy.insights, "Case Studies": copy.caseStudies, Authors: copy.authors,
+  };
+  const itemLabel = (label: string) => itemLabels[label] || label;
   const pathname = usePathname();
   const currentPage = (href: string) => pathname === href ? "page" as const : undefined;
   const [compact, setCompact] = useState(false);
@@ -98,7 +115,11 @@ export function SiteNavigation({ project }: { project: MenuProject | null }) {
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, [present]);
-  const activate = (name: string) => { setSection(name); setChild(null); };
+  const activate = (name: string) => {
+    setSection(name);
+    setChild(null);
+    if (compact) menuRef.current?.scrollTo(0, 0);
+  };
   const showDefault = () => { setSection(null); setChild(null); };
   const activateChild = (item: Item) => { if (!compact && item.children) setChild(item.label); };
   const followSecondaryLink = (event: MouseEvent<HTMLAnchorElement>, item: Item) => {
@@ -112,56 +133,70 @@ export function SiteNavigation({ project }: { project: MenuProject | null }) {
   return <>
     <NavigationContrast />
     <div ref={menuRef} id="open-menu-navigation" className={`menu-overlay${open ? " is-open" : ""}`} aria-hidden={!open} inert={!open ? true : undefined}>
-      {compact && section && <div className="menu-overlay__backbar"><button type="button" onClick={() => { setChild(null); setSection(null); }}>← Back</button><span>{section}</span></div>}
+      {compact && section && <div className="menu-overlay__backbar"><button type="button" onClick={() => { showDefault(); menuRef.current?.scrollTo(0, 0); }}><span aria-hidden="true">←</span> {copy.back}</button></div>}
       <div className={`menu-overlay__body${section ? " has-section" : ""}${child ? " has-child" : ""}`}>
+        {compact && section && <div className="menu-overlay__mobile-heading">
+          <p>{copy.back} / {labels[section]}</p>
+          <h2>{labels[section]}</h2>
+          {sectionPages[section] && <Link className="menu-overlay__mobile-cta" href={sectionPages[section]} onClick={close}>{copy.viewAll} {labels[section]}<ArrowIcon /></Link>}
+        </div>}
         <div className="menu-overlay__primary">
           <div className="menu-overlay__main-links">
             {Object.keys(sections).map(name => {
               const href = sectionPages[name];
-              if (!href) return <button type="button" className={section === name ? "is-active" : ""} key={name} onClick={() => activate(name)} onPointerEnter={event => { if (!compact && event.pointerType === "mouse") activate(name); }} onFocus={() => { if (!compact) activate(name); }} aria-expanded={section === name}><span>{name}</span><ArrowIcon /></button>;
+              if (compact) return <button type="button" key={name} onClick={() => activate(name)} aria-expanded={section === name}><span>{labels[name]}</span><ArrowIcon /></button>;
+              if (!href) return <button type="button" className={section === name ? "is-active" : ""} key={name} onClick={() => activate(name)} onPointerEnter={event => { if (!compact && event.pointerType === "mouse") activate(name); }} onFocus={() => { if (!compact) activate(name); }} aria-expanded={section === name}><span>{labels[name]}</span><ArrowIcon /></button>;
               return <div className={`menu-overlay__section-link${section === name ? " is-active" : ""}`} key={name} onPointerEnter={event => { if (!compact && event.pointerType === "mouse") activate(name); }}>
-                <Link href={href} onClick={close} onFocus={() => { if (!compact) activate(name); }} aria-current={currentPage(href)}><span>{name}</span><ArrowIcon /></Link>
+                <Link href={href} onClick={close} onFocus={() => { if (!compact) activate(name); }} aria-current={currentPage(href)}><span>{labels[name]}</span><ArrowIcon /></Link>
                 <button className="menu-overlay__section-toggle" type="button" aria-label={`Show ${name} submenu`} aria-expanded={section === name} onClick={() => activate(name)}><ArrowIcon /></button>
               </div>;
             })}
-            <Link href="/projects" onClick={close} onPointerEnter={() => { if (!compact) showDefault(); }} onFocus={() => { if (!compact) showDefault(); }}>Portfolio</Link>
+            <Link href="/projects" onClick={close} onPointerEnter={() => { if (!compact) showDefault(); }} onFocus={() => { if (!compact) showDefault(); }}>{copy.portfolio}</Link>
           </div>
-          <div className="menu-overlay__utility">{utilities.map(([label, href]) => <Link href={href} key={label} onClick={close} onPointerEnter={() => { if (!compact) showDefault(); }} onFocus={() => { if (!compact) showDefault(); }}>{label}</Link>)}</div>
+          <div className="menu-overlay__utility">{utilities.map(([label, href]) => <Link href={href} key={label} className={label === "Playground" ? "menu-overlay__utility-extra" : undefined} onClick={close} onPointerEnter={() => { if (!compact) showDefault(); }} onFocus={() => { if (!compact) showDefault(); }}>{labels[label] || label}</Link>)}</div>
+          {compact && <Link className="menu-overlay__mobile-cta menu-overlay__mobile-quote" href="/#Get-Quote" onClick={close}>{copy.quote}<ArrowIcon /></Link>}
         </div>
         {project && <article className={`menu-overlay__project${section ? "" : " is-visible"}`} aria-hidden={Boolean(section)} inert={section ? true : undefined}>
           <div className="menu-overlay__project-media"><Image src={project.image.url} alt={`${project.name} project artwork`} width={project.image.width} height={project.image.height} priority /></div>
           <div className="menu-overlay__project-copy">
-            <p>Latest Project{project.industry && ` · ${project.industry}`}</p>
+            <p>{copy.latestProject}{project.industry && ` · ${project.industry}`}{compact && project.year && ` · ${project.year}`}</p>
             <h2>{project.name.toUpperCase()}</h2>
           </div>
-          <SiteButton custom className="site-button menu-overlay__project-cta" href={`/projects/${project.slug}`} onClick={close}>View Project <span aria-hidden="true">→</span></SiteButton>
+          {compact
+            ? <Link className="menu-overlay__mobile-project-link" href={`/projects/${project.slug}`} onClick={close} aria-label={`View ${project.name}`}><ArrowIcon /></Link>
+            : <SiteButton custom className="site-button menu-overlay__project-cta" href={`/projects/${project.slug}`} onClick={close}>{copy.viewProject} <span aria-hidden="true">→</span></SiteButton>}
         </article>}
         {Object.entries(sections).map(([sectionName, sectionItems]) => <nav className={`menu-overlay__secondary${section === sectionName ? " is-visible" : ""}`} aria-label={`${sectionName} navigation`} aria-hidden={section !== sectionName} inert={section !== sectionName ? true : undefined} key={sectionName}>
           {sectionItems.map((item, itemIndex) => compact ? <div className="menu-overlay__mobile-service" key={item.label}>
             <div className="menu-overlay__mobile-row">
-              <Link href={item.href} onClick={close}><span>{item.label} <span aria-hidden="true">↗</span></span></Link>
-              {item.children && <button type="button" aria-label={`${child === item.label ? "Collapse" : "Expand"} ${item.label} services`} aria-expanded={child === item.label} aria-controls={`mobile-services-${sectionName}-${itemIndex}`} onClick={() => setChild(child === item.label ? null : item.label)}><svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.5" /></svg></button>}
+              {item.children
+                ? <button type="button" aria-expanded={child === item.label} aria-controls={`mobile-services-${sectionName}-${itemIndex}`} onClick={() => setChild(child === item.label ? null : item.label)}>
+                    {itemLabel(item.label)}<span aria-hidden="true">{child === item.label ? "[−]" : "[+]"}</span>
+                  </button>
+                : <Link href={item.href} onClick={close}>{itemLabel(item.label)}<ArrowIcon /></Link>}
             </div>
             {item.children && <div id={`mobile-services-${sectionName}-${itemIndex}`} className="menu-overlay__mobile-dropdown" inert={child !== item.label} aria-hidden={child !== item.label} data-open={child === item.label}>
-              <div>{item.children.map(page => <Link href={page.href} key={page.label} onClick={close}>{page.label}<span aria-hidden="true">↗</span></Link>)}</div>
+              <div>
+                <Link className="menu-overlay__mobile-overview" href={item.href} onClick={close}>{itemLabel(item.label)} {copy.overview}<ArrowIcon /></Link>
+                {item.children.map(page => <Link href={page.href} key={page.label} onClick={close}>{page.label === "Webflow Development" ? copy.mobileWebsiteDevelopment : itemLabel(page.label)}<ArrowIcon /></Link>)}
+              </div>
             </div>}
-          </div> : <Link href={item.href} className={child === item.label ? "is-active" : ""} key={item.label} onClick={event => followSecondaryLink(event, item)} onPointerEnter={() => activateChild(item)} onFocus={() => activateChild(item)} aria-expanded={item.children ? child === item.label : undefined}><span>{item.label}</span>{item.children && <ArrowIcon />}</Link>)}
+          </div> : <Link href={item.href} className={child === item.label ? "is-active" : ""} key={item.label} onClick={event => followSecondaryLink(event, item)} onPointerEnter={() => activateChild(item)} onFocus={() => activateChild(item)} aria-expanded={item.children ? child === item.label : undefined}><span>{itemLabel(item.label)}</span>{item.children && <ArrowIcon />}</Link>)}
         </nav>)}
         {!compact && Object.entries(sections).flatMap(([sectionName, sectionItems]) => sectionItems.filter(item => item.children).map(item => <nav className={`menu-overlay__tertiary${section === sectionName && child === item.label ? " is-visible" : ""}`} aria-label={`${item.label} pages`} aria-hidden={section !== sectionName || child !== item.label} inert={section !== sectionName || child !== item.label ? true : undefined} key={`${sectionName}-${item.label}`}>
-          {item.children!.map(page => <Link href={page.href} key={page.label} onClick={close}>{page.label}</Link>)}
+          {item.children!.map(page => <Link href={page.href} key={page.label} onClick={close}>{itemLabel(page.label)}</Link>)}
         </nav>))}
       </div>
-      {compact && <Link className="menu-overlay__mobile-quote" href="/#Get-Quote" onClick={close}>Get Quote <span aria-hidden="true">→</span></Link>}
-      <nav className="menu-overlay__social" aria-label="Social media">{socials.map(([label, href, icon]) => <a href={href} target="_blank" rel="noreferrer" key={label}><i aria-hidden="true">{icon}</i>{label}</a>)}</nav>
+      <nav className="menu-overlay__social" aria-label="Social media">{socials.map(([label, href, icon]) => <a href={href} target="_blank" rel="noreferrer" key={label} aria-label={label}><i aria-hidden="true"><SocialIcon icon={icon} /></i><span>{label}</span></a>)}</nav>
     </div>
     <header className={`site-nav${hidden ? " is-hidden" : ""}${open ? " is-menu-open" : ""}`}>
     <div className="site-nav__backdrop" aria-hidden="true"><span /><span /><span /><span /></div>
     <div className="site-nav__inner">
       <HomeLink className="site-nav__logo" aria-label="Izart Studio home" onClick={close}><Image src="/assets/site/logo.svg" alt="Izart Studio" width={157} height={20} priority /></HomeLink>
       <nav className="site-nav__links" aria-label="Primary navigation">
-        {primaryLinks.map(([label, href]) => <Link key={href} href={href} aria-current={currentPage(href)} onClick={close}>{label}</Link>)}
+        {primaryLinks.map(([label, href]) => <Link key={href} href={href} aria-current={currentPage(href)} onClick={close}>{labels[label] || label}</Link>)}
       </nav>
-      <div className="site-nav__actions"><SiteButton className="site-nav__quote" href="/#Get-Quote" icon={<ArrowIcon />}>Get Quote</SiteButton><button ref={toggleRef} className="site-nav__menu" type="button" aria-expanded={open} aria-controls="open-menu-navigation" aria-label={open ? "Close menu" : "Open menu"} onClick={() => { if (open) close(); else { setHidden(false); setPresent(true); setOpen(true); } }}><span /><span /><span /></button></div>
+      <div className="site-nav__actions"><SiteButton className="site-nav__quote" href="/#Get-Quote" icon={<ArrowIcon />}>{copy.quote}</SiteButton><button ref={toggleRef} className="site-nav__menu" type="button" aria-expanded={open} aria-controls="open-menu-navigation" aria-label={open ? copy.menuClose : copy.menuOpen} onClick={() => { if (open) close(); else { setHidden(false); setPresent(true); setOpen(true); } }}><span /><span /><span /></button></div>
     </div>
     </header>
   </>;

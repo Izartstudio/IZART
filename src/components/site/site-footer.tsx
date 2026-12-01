@@ -1,14 +1,8 @@
+import { getSiteCopy } from "@/sanity/site-copy";
 import Image from "next/image";
 import Link from "next/link";
+import { SocialIcon } from "./social-icon";
 import { FooterImageCycle } from "./footer-image-cycle.client";
-
-const quickLinks = [
-  ["Work", "/projects"],
-  ["Contact", "/contact"],
-  ["Authors", "/authors"],
-  ["Careers", "/careers"],
-  ["Blog", "/blogs"],
-] as const;
 
 const socialLinks = [
   ["Behance", "https://www.behance.net/izartstudio_", "be"],
@@ -23,23 +17,38 @@ function MarqueeGroup({ duplicate = false }: { duplicate?: boolean }) {
   </div>;
 }
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const { footer: copy } = await getSiteCopy();
+  const exploreLinks = [
+    [copy.work, "/projects"], [copy.authors, "/authors"],
+    [copy.blog, "/blogs"], [copy.contact, "/contact"],
+  ];
+  const discoverLinks = [[copy.services, "/services"], [copy.industries, "/industries"]];
   return <footer className="site-footer">
     <div className="site-footer__top">
-      <address className="site-footer__contact">
-        <p><strong>M:</strong> <a href="tel:+919711106474">+91-97111 06474</a></p>
-        <p><strong>E:</strong> <a href="mailto:operations@izart.in">operations@izart.in</a></p>
-        <p><strong>A:</strong> B-40, Vasant Kunj, Sector D,<br />New Delhi 110070</p>
-      </address>
+      <div className="site-footer__studio">
+        <h2 className="site-footer__heading">{copy.studioHeading}</h2>
+        <address className="site-footer__contact">
+        <p><strong>M:</strong> <a href={`tel:${copy.phone.replace(/[^+\d]/g, "")}`}>{copy.phone}</a></p>
+        <p><strong>E:</strong> <a href={`mailto:${copy.email}`}>{copy.email}</a></p>
+        <p><strong>A:</strong> <span style={{ whiteSpace: "pre-line" }}>{copy.address}</span></p>
+        </address>
+      </div>
 
-      <nav className="site-footer__quick" aria-label="Footer navigation">
-        <strong>Quick Links</strong>
-        {quickLinks.map(([label, href]) => <Link href={href} key={label}>{label}</Link>)}
+      <nav className="site-footer__links" aria-label={copy.exploreHeading}>
+        <h2 className="site-footer__heading">{copy.exploreHeading}</h2>
+        {exploreLinks.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
       </nav>
 
-      <nav className="site-footer__social" aria-label="Social links">
+      <nav className="site-footer__links" aria-label={copy.discoverHeading}>
+        <h2 className="site-footer__heading">{copy.discoverHeading}</h2>
+        {discoverLinks.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
+      </nav>
+
+      <nav className="site-footer__social" aria-label={copy.connectHeading}>
+        <h2 className="site-footer__heading">{copy.connectHeading}</h2>
         {socialLinks.map(([label, href, icon]) => <a href={href} key={label} target="_blank" rel="noreferrer">
-          <i aria-hidden="true">{icon}</i><span>{label}</span>
+          <i aria-hidden="true"><SocialIcon icon={icon} /></i><span>{label}</span>
         </a>)}
       </nav>
     </div>
@@ -53,10 +62,10 @@ export function SiteFooter() {
     </div>
 
     <div className="site-footer__legal">
-      <p>© Izart Content PVT LTD.</p>
+      <p>{copy.legal}</p>
       <nav aria-label="Legal information">
-        <Link href="/privacy-policy">Privacy</Link>
-        <Link href="/terms">Terms</Link>
+        <Link href="/privacy-policy">{copy.privacy}</Link>
+        <Link href="/terms">{copy.terms}</Link>
       </nav>
     </div>
   </footer>;

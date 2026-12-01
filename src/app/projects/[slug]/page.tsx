@@ -33,6 +33,6 @@ export default async function ProjectPage({ params }: Props) {
   const nextProjects = selected?.length
     ? selected.map(slug => projects.find(item => item.slug === slug)).filter((item): item is (typeof projects)[number] => Boolean(item))
     : ordered.slice(0, 4);
-  const latestProjects = nextProjects.map(item => ({ ...item, homepageImage: item.homepageImage || item.listingImage, listingDescription: item.listingDescription || item.introduction }));
+  const latestProjects = nextProjects.map(item => ({ ...item, homepageImage: item.latestWorkImage?.url ? item.latestWorkImage : item.homepageImage?.url ? item.homepageImage : item.listingImage, listingDescription: item.listingDescription || item.introduction }));
   return <><JsonLd data={projectStructuredData(project)} /><ProjectPageView project={project} latestProjects={latestProjects} /></>;
 }

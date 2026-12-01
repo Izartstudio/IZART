@@ -1,15 +1,14 @@
 "use client";
 
+import { useSiteCopy } from "@/components/site/site-copy-provider.client";
 import { useEffect, useMemo, useState } from "react";
 
-const baseItems = [
-  ["about", "About Us"],
-  ["team", "The Team"],
-  ["responsibilities", "What You’ll Do"],
-] as const;
-
 export function CareerToc({ hasRequirements }: { hasRequirements: boolean }) {
-  const items = useMemo(() => hasRequirements ? [...baseItems, ["requirements", "Job Requirements"] as const] : [...baseItems], [hasRequirements]);
+  const { careers: copy } = useSiteCopy();
+  const items = useMemo(() => {
+    const base = [["about", copy.about], ["team", copy.team], ["responsibilities", copy.responsibilities]];
+    return hasRequirements ? [...base, ["requirements", copy.requirements]] : base;
+  }, [hasRequirements, copy]);
   const [active, setActive] = useState<string>(items[0][0]);
 
   useEffect(() => {
@@ -27,7 +26,7 @@ export function CareerToc({ hasRequirements }: { hasRequirements: boolean }) {
   }, [items]);
 
   return <aside className="career-detail__toc">
-    <p>Table of Contents</p>
+    <p>{copy.tableOfContents}</p>
     <nav aria-label="Job description sections">
       {items.map(([id, label]) => <a href={`#${id}`} aria-current={active === id ? "location" : undefined} key={id}>{label}</a>)}
     </nav>

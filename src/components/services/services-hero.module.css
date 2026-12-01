@@ -110,3 +110,5 @@
   flex-basis: 7%;
   padding-inline: 4%;
 }
+
+.copy { text-transform: uppercase; }

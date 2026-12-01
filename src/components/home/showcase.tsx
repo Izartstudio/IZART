@@ -1,3 +1,4 @@
+import { getSiteCopy } from "@/sanity/site-copy";
 import { SiteButton } from "@/components/site/site-button";
 import Link from "next/link";
 import Image from "next/image";
@@ -5,13 +6,14 @@ import type { HomepageProject } from "@/sanity/projects";
 import { PointToPixel } from "./point-to-pixel";
 import { ShowcaseMotion } from "./showcase-motion.client";
 
-export function Showcase({ projects, latestWork, variant = "home" }: { projects: HomepageProject[]; variant?: "home" | "industries"; latestWork?: { heading?: string; introduction?: string } }) {
+export async function Showcase({ projects, latestWork, introduction, variant = "home" }: { projects: HomepageProject[]; introduction?: string; variant?: "home" | "industries"; latestWork?: { heading?: string; introduction?: string } }) {
   if (!projects.length) return null;
 
+  const { services: copy } = await getSiteCopy();
   const intro = <header className="showcase__intro">
-      <h2 id="showcase-title" className={latestWork ? "showcase__heading" : "sr-only"}>{latestWork?.heading || "Selected work"}</h2>
-      <p>{latestWork?.introduction || (latestWork ? "Every project is a chance to try something new. Look at something with a fresh perspective. Do something for the first time." : "Brand identities, digital products, and websites built to perform - explore Izart's work.")}</p>
-      <SiteButton custom className="site-button showcase__all" href="/projects">View All Work <span aria-hidden="true">→</span></SiteButton>
+      <h2 id="showcase-title" className={latestWork ? "showcase__heading" : "sr-only"}>{latestWork?.heading || copy.showcaseHeading}</h2>
+      <p>{latestWork?.introduction || introduction || (latestWork ? copy.latestWorkIntroduction : copy.showcaseIntroduction)}</p>
+      <SiteButton custom className="site-button showcase__all" href="/projects">{copy.showcaseAction} <span aria-hidden="true">→</span></SiteButton>
     </header>;
 
   return <ShowcaseMotion projectCount={projects.length} bridge={!latestWork && variant === "home" ? <PointToPixel /> : undefined} latestWork={Boolean(latestWork)} header={variant === "industries" ? intro : undefined}>

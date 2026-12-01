@@ -1,5 +1,6 @@
 "use client";
 
+import { useSiteCopy } from "@/components/site/site-copy-provider.client";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import type { IndustrySpecialtyContent } from "@/content/industry-specialty";
 import styles from "./industry-specialty.module.css";
@@ -41,6 +42,7 @@ export function IndustryFindings({ content, label, takeaway }: {
   label: ReactNode;
   takeaway?: ReactNode;
 }) {
+  const { industries } = useSiteCopy();
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -75,7 +77,7 @@ export function IndustryFindings({ content, label, takeaway }: {
       })}
       {(takeaway || content.source) && <div className={styles.takeaway}>
         {takeaway && <p>{takeaway}</p>}
-        {content.source && <small>Source: {content.source}</small>}
+        {content.source && <small>{industries.findingsSource}: {content.source}</small>}
       </div>}
     </div>
   </section>;

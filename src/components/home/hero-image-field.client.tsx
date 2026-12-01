@@ -207,11 +207,13 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
       };
 
       const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const touchLayout = window.matchMedia("(max-width: 1024px), (pointer: coarse)");
+      const staticHomeLayout = () => isHome && touchLayout.matches;
       let visible = true;
       let raf = 0;
       let previousTime = 0;
-      let yaw = returningCamera?.yaw ?? 0;
-      let cameraHeight = returningCamera?.height ?? 0;
+      let yaw = staticHomeLayout() ? 0 : returningCamera?.yaw ?? 0;
+      let cameraHeight = staticHomeLayout() ? 0 : returningCamera?.height ?? 0;
       let targetYaw = yaw;
       let targetHeight = cameraHeight;
       let dragYaw = 0;
@@ -221,7 +223,6 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
       const viewFrustum = new THREE.Frustum();
       const projectionView = new THREE.Matrix4();
       const bounds = new THREE.Sphere();
-      const touchLayout = window.matchMedia("(max-width: 1024px), (pointer: coarse)");
       let drag: { x: number; y: number; yaw: number; id: number } | null = null;
       let contextLost = false;
       const canRender = () => !contextLost && visible && !document.hidden && !disposed && frame.dataset.renderer !== "fallback";
@@ -326,7 +327,7 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
         requestFrame();
       };
       const pointerMove = (event: PointerEvent) => {
-        if (motion.matches || !visible) return;
+        if (motion.matches || !visible || staticHomeLayout() || (isHome && event.pointerType === "touch")) return;
         const bounds = frame.getBoundingClientRect();
         if (!drag && (event.clientY < bounds.top || event.clientY > bounds.bottom || event.clientX < bounds.left || event.clientX > bounds.right)) return;
         if (event.pointerType === "mouse" && !drag) {
@@ -339,7 +340,7 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
         requestFrame();
       };
       const pointerDown = (event: PointerEvent) => {
-        if (motion.matches || event.button !== 0 || (event.target as Element).closest("a,button,input")) return;
+        if (motion.matches || staticHomeLayout() || (isHome && event.pointerType === "touch") || event.button !== 0 || (event.target as Element).closest("a,button,input")) return;
         if (drag || !event.isPrimary) return;
         drag = { x: event.clientX, y: event.clientY, yaw: dragYaw, id: event.pointerId };
       };
@@ -348,6 +349,15 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
         drag = null;
         targetYaw = yaw - dragYaw;
         targetHeight = cameraHeight;
+      };
+      const onLayoutChange = () => {
+        if (staticHomeLayout()) {
+          drag = null;
+          yaw = targetYaw = dragYaw = 0;
+          cameraHeight = targetHeight = 0;
+          motionAmount = 0;
+        }
+        requestFrame();
       };
       const onVisibility = () => { previousTime = 0; if (canRender()) requestFrame(); };
       const onMotion = () => { introFinished = false; introElapsed = introDuration; targetYaw = 0; targetHeight = 0; requestFrame(); };
@@ -377,7 +387,7 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
       window.addEventListener("pointercancel", pointerUp);
       document.addEventListener("visibilitychange", onVisibility);
       motion.addEventListener("change", onMotion);
-      touchLayout.addEventListener("change", requestFrame);
+      touchLayout.addEventListener("change", onLayoutChange);
       resize();
       for (let index = 0; index < 6; index++) loadNextImage();
       cleanup = () => {
@@ -393,7 +403,7 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
         window.removeEventListener("pointercancel", pointerUp);
         document.removeEventListener("visibilitychange", onVisibility);
         motion.removeEventListener("change", onMotion);
-        touchLayout.removeEventListener("change", requestFrame);
+        touchLayout.removeEventListener("change", onLayoutChange);
         textures.forEach(texture => texture.dispose());
         materials.forEach(material => material.dispose());
         cards.forEach(card => card.mesh.material.dispose());

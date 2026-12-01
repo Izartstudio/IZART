@@ -1,5 +1,6 @@
 "use client";
 
+import { useSiteCopy } from "@/components/site/site-copy-provider.client";
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 
@@ -12,10 +13,19 @@ type ProcessProps = {
   id?: string;
 };
 
-export function BrandProcess({ steps = defaultProcessSteps, heading, variant = "default", id }: ProcessProps) {
+export function BrandProcess({ steps, heading, variant = "default", id }: ProcessProps) {
   const headingId = useId();
   const styled = variant !== "default";
-  const processSteps = steps.length ? steps : defaultProcessSteps;
+  const { process, services } = useSiteCopy();
+  const copy: Record<string, string> = process;
+  const processSteps = steps?.length ? steps : defaultProcessSteps.map((step, index) => ({
+    ...step,
+    title: copy[`step${index + 1}Title`] || step.title,
+    description: id === "industry-work" && index === 0 ? process.industryFirstDescription : copy[`step${index + 1}Description`] || step.description,
+    weekStart: copy[`step${index + 1}WeekStart`] || step.weekStart,
+    weekEnd: copy[`step${index + 1}WeekEnd`] || step.weekEnd,
+  }));
+  const stepCount = processSteps.length;
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeStep, setActiveStep] = useState(0);
@@ -38,7 +48,7 @@ export function BrandProcess({ steps = defaultProcessSteps, heading, variant = "
       const start = section.offsetTop;
       const distance = Math.max(1, section.offsetHeight - window.innerHeight);
       target = Math.max(0, Math.min(1, (window.scrollY - start) / distance));
-      const nextStep = Math.min(processSteps.length - 1, Math.floor(target * processSteps.length));
+      const nextStep = Math.min(stepCount - 1, Math.floor(target * stepCount));
       setActiveStep(previous => previous === nextStep ? previous : nextStep);
     };
 
@@ -46,7 +56,7 @@ export function BrandProcess({ steps = defaultProcessSteps, heading, variant = "
       current = reducedMotion ? target : current + (target - current) * .09;
       parallaxX += (targetParallaxX - parallaxX) * .075;
       parallaxY += (targetParallaxY - parallaxY) * .075;
-      track.style.transform = `translate3d(${-current * (processSteps.length - 1) * 100}vw,0,0)`;
+      track.style.transform = `translate3d(${-current * (stepCount - 1) * 100}vw,0,0)`;
       section.style.setProperty("--process-parallax-x", `${parallaxX}px`);
       section.style.setProperty("--process-parallax-y", `${parallaxY}px`);
       const isMoving = Math.abs(target - current) > .0001
@@ -87,7 +97,7 @@ export function BrandProcess({ steps = defaultProcessSteps, heading, variant = "
       section.removeEventListener("pointerleave", resetScene);
       cancelAnimationFrame(frame);
     };
-  }, [processSteps]);
+  }, [stepCount]);
 
   const step = processSteps[Math.min(activeStep, processSteps.length - 1)];
 
@@ -106,7 +116,7 @@ export function BrandProcess({ steps = defaultProcessSteps, heading, variant = "
           </div>)}
         </div>)}
       </div>
-      <h2 id={headingId} className="brand-process__label">{heading ?? (styled ? "The Process" : "Our Process")}</h2>
+      <h2 id={headingId} className="brand-process__label">{heading ?? (styled ? process.styledHeading : services.processHeading)}</h2>
       <article className="brand-process__card">
         <div className="brand-process__card-copy" key={step.number}>
           <div className="brand-process__weeks">

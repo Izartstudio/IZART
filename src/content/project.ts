@@ -13,6 +13,9 @@ export type Project = {
   theme?: ProjectTheme; colorOverrides?: ProjectColorOverrides | null;
   listingPalette?: Record<string, { background?: string }>;
   listingAlt?: string;
+  latestWorkImage?: ProjectImage;
+  portfolioGalleryImage?: ProjectImage & { alt?: string };
+  portfolioCoverImage?: ProjectImage & { alt?: string };
   listingOrder?: number; showInProjects?: boolean;
   featuredOnHomepage?: boolean; featuredOnIndustries?: boolean; homepageOrder?: number;
   featuredOnIndustrySpecialties?: boolean; featuredOnServices?: boolean; featuredOnServiceParents?: boolean; featuredOnServiceChildren?: boolean;

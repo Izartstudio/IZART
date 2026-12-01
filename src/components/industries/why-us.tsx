@@ -1,15 +1,18 @@
 "use client";
 
+import { useSiteCopy } from "@/components/site/site-copy-provider.client";
 import { useEffect, useRef } from "react";
 import styles from "./why-us.module.css";
 
-const reasons = [
-  { title: "Strategic by nature", description: "Every creative decision begins with a clear understanding of the business." },
-  { title: "Built around context", description: "Our work responds to the needs of each industry, audience and market." },
-  { title: "Connected by design", description: "We build cohesive brand experiences across physical and digital environments." },
-];
+type Reason = { title: string; description: string };
 
-export function WhyUs({ content }: { content?: { heading?: string; intro?: string; reasons?: typeof reasons } } = {}) {
+export function WhyUs({ content }: { content?: { heading?: string; intro?: string; reasons?: Reason[] } } = {}) {
+  const { whyUs: copy } = useSiteCopy();
+  const reasons = [
+    { title: copy.firstTitle, description: copy.firstDescription },
+    { title: copy.secondTitle, description: copy.secondDescription },
+    { title: copy.thirdTitle, description: copy.thirdDescription },
+  ];
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -30,10 +33,10 @@ export function WhyUs({ content }: { content?: { heading?: string; intro?: strin
 
   return <section ref={sectionRef} className={styles.section} aria-labelledby="industries-why-us">
     <h2 id="industries-why-us" className="section-selection">
-      <span className="section-selection__text">{content?.heading || "Why Us"}</span>
+      <span className="section-selection__text">{content?.heading || copy.heading}</span>
       {["top", "right", "bottom", "left"].map(edge => <i key={edge} className={`selection-border selection-border--${edge}`} aria-hidden="true" />)}
     </h2>
-    <p className={styles.intro}>{content?.intro || "Good branding starts with understanding the business, its people, and environment. We apply strategic thinking and design expertise to create distinctive brand experiences grounded in business realities."}</p>
+    <p className={styles.intro}>{content?.intro || copy.introduction}</p>
     <ol className={styles.reasons} role="list">
       {(content?.reasons?.length ? content.reasons : reasons).map((reason, index) => <li key={reason.title}>
         <h3>{reason.title}</h3>

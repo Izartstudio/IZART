@@ -1,8 +1,10 @@
 "use client";
 
+import { useSiteCopy } from "@/components/site/site-copy-provider.client";
 import { useEffect, useRef } from "react";
 
 export function PointToPixel() {
+  const { home } = useSiteCopy();
   const hostRef = useRef<HTMLElement>(null);
   useEffect(() => {
     const host = hostRef.current;
@@ -47,15 +49,15 @@ export function PointToPixel() {
     };
   }, []);
   return <section ref={hostRef} className="point-to-pixel" aria-labelledby="point-to-pixel-title">
-    <h2 id="point-to-pixel-title" className="sr-only">From point to pixel</h2>
+    <h2 id="point-to-pixel-title" className="sr-only">{[home.bridgeFrom, home.bridgePoint, home.bridgeTo, home.bridgePixel].join(" ")}</h2>
     <div className="point-to-pixel__item">
-      <BridgePhrase leading="From" selected="Point" leadingAt={0.08} selectedAt={0.2} borderAt={0.32} />
+      <BridgePhrase leading={home.bridgeFrom} selected={home.bridgePoint} leadingAt={0.08} selectedAt={0.2} borderAt={0.32} />
     </div>
     <div className="point-to-pixel__line-wrapper" data-bridge-step data-bridge-at="0.44" aria-hidden="true">
       <span className="point-to-pixel__line" />
     </div>
     <div className="point-to-pixel__item">
-      <BridgePhrase leading="To" selected="Pixel" leadingAt={0.58} selectedAt={0.7} borderAt={0.82} pixel />
+      <BridgePhrase leading={home.bridgeTo} selected={home.bridgePixel} leadingAt={0.58} selectedAt={0.7} borderAt={0.82} pixel />
     </div>
   </section>;
 }

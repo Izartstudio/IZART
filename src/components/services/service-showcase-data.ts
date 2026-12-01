@@ -12,13 +12,13 @@ export type ShowcaseService = {
 
 /** Optimized films with matching first-frame posters; mobile downloads only its own variant. */
 export const showcaseServices: ShowcaseService[] = [
-  { slug: "brand-identity", title: "Brand Identity", href: "/brand-identity", image: "/assets/services/showcase/service-1-desktop.jpg", mobileImage: "/assets/services/showcase/service-1-mobile.jpg", video: "/assets/services/showcase/service-1-desktop.mp4", mobileVideo: "/assets/services/showcase/service-1-mobile.mp4",
+  { slug: "brand-identity", title: "Brand Identity", href: "/services/branding", image: "/assets/services/showcase/service-1-desktop.jpg", mobileImage: "/assets/services/showcase/service-1-mobile.jpg", video: "/assets/services/showcase/service-1-desktop.mp4", mobileVideo: "/assets/services/showcase/service-1-mobile.mp4",
     description: "Define a distinct visual and verbal system that makes your brand instantly recognizable.",
     details: "Build a cohesive identity across your logo, typography, colour, visual language, and voice. We bring strategy and design together to create a brand system that stays consistent as your business grows." },
   { slug: "spatial-design", title: "Spatial Design", href: "/services/spatial-design", image: "/assets/services/showcase/service-2-desktop.jpg", mobileImage: "/assets/services/showcase/service-2-mobile.jpg", video: "/assets/services/showcase/service-2-desktop.mp4", mobileVideo: "/assets/services/showcase/service-2-mobile.mp4",
     description: "Bring your brand into physical spaces through immersive, memorable experiences.",
     details: "Translate your brand into retail environments, exhibitions, and spaces people can experience. We connect environmental graphics, wayfinding, and spatial storytelling to create a coherent physical expression of your brand." },
-  { slug: "digital-ecosystem", title: "Digital Ecosystem", href: "/website-design-and-development", image: "/assets/services/showcase/service-3-desktop.jpg", mobileImage: "/assets/services/showcase/service-3-mobile.jpg", video: "/assets/services/showcase/service-3-desktop.mp4", mobileVideo: "/assets/services/showcase/service-3-mobile.mp4",
+  { slug: "digital-ecosystem", title: "Digital Ecosystem", href: "/services/digital-ecosystem", image: "/assets/services/showcase/service-3-desktop.jpg", mobileImage: "/assets/services/showcase/service-3-mobile.jpg", video: "/assets/services/showcase/service-3-desktop.mp4", mobileVideo: "/assets/services/showcase/service-3-mobile.mp4",
     description: "Design high-conversion digital experiences that are intuitive, fast, and visually compelling.",
     details: "Connect strategy, interface design, and development across websites and digital products. We create clear user journeys and scalable experiences that turn attention into action." },
   { slug: "brand-growth", title: "Brand Growth", href: "/services/brand-growth", image: "/assets/services/showcase/service-4-desktop.jpg", mobileImage: "/assets/services/showcase/service-4-mobile.jpg", video: "/assets/services/showcase/service-4-desktop.mp4", mobileVideo: "/assets/services/showcase/service-4-mobile.mp4",

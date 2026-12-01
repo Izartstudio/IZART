@@ -91,12 +91,28 @@
   .scroller, .preview { margin-top: calc(-1 * clamp(26px, 4vw, 44px)); }
 }
 
-@media (max-width: 700px) {
-  .section { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .intro { grid-column: 1; }
-  .scroller, .preview { margin-top: 0; }
-  .preview { max-width: 480px; }
-  .group { min-height: 210px; }
+.controls { display: none; }
+
+@media (max-width: 767px) {
+  .section { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 50px clamp(20px, 7.63vw, 44px) 36px; }
+  .label { align-self: flex-start; }
+  .intro { margin-top: 32px; }
+  .navigator { margin: 50px calc(-1 * clamp(20px, 7.63vw, 44px)) 0 0; gap: 24px; scrollbar-width: none; }
+  .navigator button { padding-inline: 0; margin-bottom: -1px; }
+  .preview { order: 1; margin: 48px 0 0; }
+  .preview figcaption, .scroller::after { display: none; }
+  .scroller { order: 2; margin: 46px 0 0; }
+  .groups { max-height: none; overflow: visible; padding: 0; }
+  .group { min-height: 0; padding: 0; }
+  .group[data-active="false"] { display: none; }
+  .group h3 { padding: 0 5px 0 0; border: 0; justify-content: space-between; }
+  .group h3 span { order: 1; flex: none; }
+  .group ul { display: block; margin-top: 18px; color: #dedede; }
+  .group li + li { border-top: 1px solid #252525; }
+  .group a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 41px; padding-block: 6px; }
+  .group li a span { opacity: 1; }
+  .controls { display: grid; order: 3; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 36px; padding: 4px; border: 1px solid #181818; background: #080808; }
+  .controls button { min-height: 44px; border: 1px solid #181818; color: #fff; background: #0a0a0a; font: inherit; font-size: 22px; cursor: pointer; }
 }
 
 .frame {

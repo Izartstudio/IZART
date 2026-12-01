@@ -1,3 +1,4 @@
+import { getSiteCopy } from "@/sanity/site-copy";
 import { Fragment } from "react";
 import { ArrowIcon, SiteButton } from "@/components/site/site-button";
 import type { IndustrySpecialtyContent } from "@/content/industry-specialty";
@@ -19,13 +20,14 @@ function Highlights({ text }: { text: string }) {
   </Fragment>);
 }
 
-export function IndustrySpecialtySections({ content }: { content: IndustrySpecialtyContent }) {
+export async function IndustrySpecialtySections({ content }: { content: IndustrySpecialtyContent }) {
+  const { industries: copy } = await getSiteCopy();
   const { problem, findings = {} } = content;
   return <>
     <section className={`${styles.section} ${styles.problem}`} aria-labelledby="industry-problem-title">
-      <SectionLabel id="industry-problem-title" title={problem?.heading || "The Problem"} />
+      <SectionLabel id="industry-problem-title" title={problem?.heading || copy.problemHeading} />
       {problem?.statement && <p className={styles.statement}><Highlights text={problem.statement} /></p>}
-      <SiteButton className={styles.contact} href="#Get-Quote" icon={<ArrowIcon />}>{problem?.actionLabel || "Make Yours Stand Out"}</SiteButton>
+      <SiteButton className={styles.contact} href="#Get-Quote" icon={<ArrowIcon />}>{problem?.actionLabel || copy.contactAction}</SiteButton>
       {Boolean(problem?.points?.length) && <ol className={styles.points}>
         {problem?.points?.map((point, index) => <li key={index}>
           <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
@@ -34,7 +36,7 @@ export function IndustrySpecialtySections({ content }: { content: IndustrySpecia
         </li>)}
       </ol>}
     </section>
-    <IndustryFindings content={findings} label={<SectionLabel id="industry-findings-title" title={findings?.heading || "What We Found"} />}
+    <IndustryFindings content={findings} label={<SectionLabel id="industry-findings-title" title={findings?.heading || copy.findingsHeading} />}
       takeaway={findings?.takeaway ? <Highlights text={findings.takeaway} /> : undefined} />
   </>;
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import Image, { type ImageLoaderProps } from "next/image";
+import Image from "next/image";
+import { isSanityPortfolioImage, portfolioImageLoader } from "../portfolio-image";
 import Link from "next/link";
 import type { RefObject, ReactNode, CSSProperties } from "react";
 import type { ListingProject, ProjectsView } from "../project-types";
@@ -8,8 +9,6 @@ import { ProjectPagination } from "./project-pagination";
 import type { PortfolioSettings } from "@/content/portfolio-page";
 import { DESKTOP_CARD_STEP, MOBILE_CARD_STEP } from "./constants";
 import { ViewToggle } from "./view-toggle";
-
-const imageLoader = ({ src }: ImageLoaderProps) => src;
 
 export function ProjectsGallery({ filters, settings, projects, active, view, setView, hostRef, galleryRef, canvasRef, goTo }: {
   filters?: ReactNode; settings: PortfolioSettings; projects: ListingProject[]; active: number; view: ProjectsView; setView: (view: ProjectsView) => void;
@@ -36,7 +35,7 @@ export function ProjectsGallery({ filters, settings, projects, active, view, set
       </div>
       <div className="projects-gallery__stage">
         <canvas ref={canvasRef} className="projects-paper-canvas" aria-hidden="true" />
-        <Image className="projects-paper-fallback" loader={imageLoader} unoptimized src={project.listingImage.url} width={project.listingImage.width} height={project.listingImage.height} sizes="(max-width: 767px) 88vw, 64vw" alt={project.listingAlt || `${project.name} project`} priority />
+        <Image className="projects-paper-fallback" loader={portfolioImageLoader} unoptimized={!isSanityPortfolioImage(project.listingImage.url)} src={project.listingImage.url} width={project.listingImage.width} height={project.listingImage.height} sizes="(max-width: 767px) 88vw, 64vw" alt={project.listingAlt || `${project.name} project`} priority />
         <Link href={`/projects/${project.slug}`} className="projects-paper-link" aria-label={`View ${project.name} case study`} />
       </div>
     </div>
