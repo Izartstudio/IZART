@@ -1,3 +1,4 @@
+import { showcaseArtwork } from "@/content/showcase-artwork";
 import { getSiteCopy } from "@/sanity/site-copy";
 import { SiteButton } from "@/components/site/site-button";
 import Link from "next/link";
@@ -8,6 +9,13 @@ import { ShowcaseMotion } from "./showcase-motion.client";
 
 export async function Showcase({ projects, latestWork, introduction, variant = "home" }: { projects: HomepageProject[]; introduction?: string; variant?: "home" | "industries"; latestWork?: { heading?: string; introduction?: string } }) {
   if (!projects.length) return null;
+
+  projects = projects.map(project => {
+    const name = project.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const aliases: Record<string, string> = { beniciohomes: "benicio", seraanobyaarza: "seraano", kynddaily: "kynd", ykbipilates: "ykbi", dogsandcats: "dogs-and-cats", dogscats: "dogs-and-cats" };
+    const artwork = showcaseArtwork[project.slug] || showcaseArtwork[aliases[name] || name];
+    return artwork ? { ...project, homepageImage: artwork } : project;
+  });
 
   const { services: copy } = await getSiteCopy();
   const currentIntroduction = latestWork?.introduction || introduction || (latestWork ? copy.latestWorkIntroduction : copy.showcaseIntroduction);

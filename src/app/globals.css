@@ -349,8 +349,8 @@ html:has(.project-details-shell) { overflow-anchor: none; }
 .projects-paper-canvas[data-painted="true"] + .projects-paper-fallback { opacity: 0; }
 .projects-paper-link { position: absolute; z-index: 2; left: 50%; top: var(--iz-card-center); width: var(--iz-card-width); height: var(--iz-card-height); transform: translate(-50%, -50%); border-radius: 1.25rem; }
 @media (prefers-reduced-motion: reduce) { .projects-paper-canvas { display: none; } .projects-paper-fallback { display: block; } }
-@font-face { font-family: "Izart Grid Text"; src: url("https://cdn.prod.website-files.com/69a03138419968b64e2da0ef/69a079ec30b0f644ef27149c_NeurialGrotesk-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Izart Grid Display"; src: url("https://cdn.prod.website-files.com/69a03138419968b64e2da0ef/69a07a17bfd7fcdf26462c0b_Mafinest-free.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Izart Grid Text"; src: url("https://cdn.prod.website-files.com/69a03138419968b64e2da0ef/69a079ec30b0f644ef27149c_NeurialGrotesk-Regular.woff2") format("woff2"); font-weight: 400; font-display: optional; }
+@font-face { font-family: "Izart Grid Display"; src: url("https://cdn.prod.website-files.com/69a03138419968b64e2da0ef/69a07a17bfd7fcdf26462c0b_Mafinest-free.woff2") format("woff2"); font-weight: 400; font-display: optional; }
 .projects-grid-section { --grid-top: max(120px,13.88058vw); display: grid; grid-template-columns: 32% minmax(0,1fr); min-height: 100svh; padding: 0 3.47015vw; background: transparent; color: var(--project-fg,#f5f5f5); font-family: "Izart Grid Text",Arial,sans-serif; }
 .projects-grid__aside { position: sticky; top: var(--grid-top); padding: 0 3vw 32px 0; display: flex; flex-direction: column; align-self: start; margin-top: var(--grid-top); }
 .projects-grid__aside > p { margin: 16px 0 0; font-size: 1.38806vw; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
@@ -954,7 +954,26 @@ html:has(.career-detail) { scroll-behavior: smooth; }
   --showcase-nav-bottom: calc(clamp(20px, 7.111111svh, 64px) + env(safe-area-inset-bottom, 0px));
   /* Reserve three tag rows, the description, and space above the ruler. */
   --showcase-card-budget: calc(100svh - var(--showcase-card-top) - var(--showcase-nav-bottom) - 200px);
+  --showcase-estimated-card: min(30.208333vw, 435px, calc(max(48px, var(--showcase-card-budget)) * 435 / 545));
+  --showcase-estimated-gap: clamp(16px, 2.222222vw, 32px);
+  --showcase-estimated-intro: max(27.013889vw, 330px);
+  /* Reserve the rail's measured geometry in the server-rendered page. */
+  --showcase-travel: max(0px, calc(var(--showcase-estimated-intro) + (var(--showcase-project-count, 1) - 1) * (var(--showcase-estimated-card) + var(--showcase-estimated-gap)) + var(--showcase-estimated-card) / 2 - 50vw));
   font-family: "Izart Grid Text", Arial, sans-serif;
+}
+@media (min-width: 992px) and (min-height: 521px) {
+  .showcase[data-has-bridge="true"] {
+    --showcase-travel: max(0px, calc(var(--showcase-estimated-intro) + var(--showcase-project-count, 1) * var(--showcase-estimated-card) + (var(--showcase-project-count, 1) - 1) * var(--showcase-estimated-gap) + 33.314766vw + 118.875vw - 100vw));
+  }
+}
+@media (max-width: 767px) {
+  .showcase:not(.showcase--latest) {
+    --showcase-estimated-card: min(74vw, 390px, calc(max(48px, var(--showcase-card-budget)) * 435 / 545));
+    --showcase-estimated-intro: 78vw;
+  }
+}
+.showcase.showcase--industries {
+  --showcase-travel: max(0px, calc((var(--showcase-project-count, 1) - 1) * (var(--showcase-estimated-card) + var(--showcase-estimated-gap))));
 }
 .showcase:not(.showcase--latest) .showcase__sticky { min-height: 0; }
 .showcase:not(.showcase--latest) :is(.showcase__intro, .showcase__list) { padding-top: var(--showcase-card-top); }

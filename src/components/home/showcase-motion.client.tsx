@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 
 import { useSectionCursor } from "@/hooks/use-section-cursor";
 import { ScrollIndicator, projectProgressLeft } from "@/components/site/scroll-indicator";
@@ -32,7 +32,7 @@ export function ShowcaseMotion({ children, projectCount, bridge, header, latestW
   const stickyRef = useRef<HTMLDivElement>(null);
   useSectionCursor(stickyRef, cursorRef, ".showcase__sticky:not([data-cards-hidden])");
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const section = sectionRef.current;
     const sticky = stickyRef.current;
     const track = trackRef.current;
@@ -237,7 +237,7 @@ export function ShowcaseMotion({ children, projectCount, bridge, header, latestW
     };
   }, [children, projectCount, compact, latestWork, header, bridge, layout]);
 
-  return <>{header && <div className="showcase-industries-intro">{header}</div>}<section ref={sectionRef} id={bridge ? "selected-work" : undefined} className={`showcase${latestWork ? " showcase--latest" : header ? " showcase--industries" : ""}`} aria-labelledby="showcase-title">
+  return <>{header && <div className="showcase-industries-intro">{header}</div>}<section ref={sectionRef} id={bridge ? "selected-work" : undefined} data-has-bridge={Boolean(bridge)} style={{ "--showcase-project-count": projectCount } as CSSProperties} className={`showcase${latestWork ? " showcase--latest" : header ? " showcase--industries" : ""}`} aria-labelledby="showcase-title">
     <div ref={stickyRef} className="showcase__sticky">
       <div ref={trackRef} className="showcase__track">{children}{!compact && bridge}</div>
       <ScrollIndicator variant="ruler" count={projectCount} className="showcase-progress" markerRef={progressRef}>
