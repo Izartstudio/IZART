@@ -209,6 +209,7 @@ canvas, [aria-hidden="true"]:not(.menu-overlay__project-media) { pointer-events:
 .project-details-trigger.is-expanded { visibility: hidden; pointer-events: none; transition: none; }
 .project-details-trigger.is-settling { transition: none; }
 .project-details-shell { position: relative; }
+html:has(.project-details-shell) { overflow-anchor: none; }
 .project-details-panel { display: none; }
 .project-details-gallery { transform-origin: top left; }
 .is-open .project-details-workspace { position: fixed; z-index: 30; inset: 0; overflow: hidden; background: #0b0b0b; isolation: isolate; }
@@ -1576,6 +1577,10 @@ html:has(.career-detail) { scroll-behavior: smooth; }
 
 /* Expanded desktop details belong to normal document flow and end with the media. */
 @media(min-width:768px) {
+  html:has(.project-details-shell.is-open) .site-nav { pointer-events: none; }
+  html:has(.project-details-shell.is-open) .site-nav :is(a, button) { pointer-events: auto; }
+  .project-details-close { position: relative; z-index: 3; }
+  .project-details-close::before { content: ""; position: absolute; inset: -16px; }
   .is-open .project-details-workspace { position: relative; inset: auto; display: grid; grid-template-columns: 45.75% 54.25%; align-items: start; overflow: visible; }
   .is-open .project-details-panel { position: sticky; top: 0; inset-inline: auto; width: 100%; height: 100svh; grid-column: 1; grid-row: 1; }
   .is-open .project-details-gallery { position: relative; inset: auto; width: 100%; overflow: visible; grid-column: 2; grid-row: 1; }

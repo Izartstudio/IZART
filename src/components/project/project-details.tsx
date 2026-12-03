@@ -3,12 +3,20 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import type { Project } from "@/content/project";
 import { ProjectImageView } from "./project-image";
 
-const motion = {
-  expand: 820,
-  revealDelay: 520,
-  reveal: 360,
-  close: 620,
-};
+type GalleryAnchor = { panel: HTMLElement; fraction: number; viewportTop: number };
+
+function captureAnchor(media: HTMLElement): GalleryAnchor {
+  const panels = Array.from(media.children) as HTMLElement[];
+  const panel = panels.find(item => item.getBoundingClientRect().bottom > 0) ?? panels.at(-1) ?? media;
+  const rect = panel.getBoundingClientRect();
+  return { panel, fraction: Math.max(0, -rect.top) / Math.max(1, rect.height), viewportTop: Math.max(0, rect.top) };
+}
+
+function restoreAnchor(anchor: GalleryAnchor) {
+  const rect = anchor.panel.getBoundingClientRect();
+  window.scrollTo({ top: window.scrollY + rect.top + anchor.fraction * rect.height - anchor.viewportTop, behavior: "instant" });
+}
+
 const easing = "cubic-bezier(.32, .72, 0, 1)";
 const focusable = 'button, a[href], video[controls], [tabindex="0"]';
 
@@ -20,8 +28,9 @@ export function ProjectDetails({ project, children }: { project: Project; childr
   const copy = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
-  const origin = useRef({ button: { left: 0, top: 0, width: 0, height: 0 }, media: { left: 0, top: 0, width: 0, height: 0 }, documentTop: 0, scrollY: 0 });
+  const origin = useRef({ scrollY: 0 });
   const animations = useRef<Animation[]>([]);
+  const desktopTransition = useRef<{ from: DOMRect; anchor: GalleryAnchor } | null>(null);
   const busy = useRef(false);
   const [mobileDrawer, setMobileDrawer] = useState(false);
   const scrim = useRef<HTMLButtonElement>(null);
@@ -58,7 +67,6 @@ export function ProjectDetails({ project, children }: { project: Project; childr
     const media = gallery.current!;
     const panel = surface.current!;
     const content = copy.current!;
-    const old = origin.current;
     const previousOverflow = document.body.style.overflow;
     if (mobileDrawer) document.body.style.overflow = "hidden";
     const hero = document.querySelector<HTMLElement>(".project-hero");
@@ -80,15 +88,19 @@ export function ProjectDetails({ project, children }: { project: Project; childr
         if (hero) hero.inert = previousInert || false;
       };
     }
+    const transition = desktopTransition.current;
+    if (transition) restoreAnchor(transition.anchor);
     const target = media.getBoundingClientRect();
-    const scale = target.width / old.media.width;
-    window.scrollTo({ top: target.top + window.scrollY + Math.max(0, -old.media.top) * scale, behavior: "instant" });
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const animation = content.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduced ? 0 : 360, easing });
-    animations.current = [animation];
+    const reveal = content.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduced ? 0 : 360, easing });
+    const expand = transition ? media.animate([
+      { transform: `translate(${transition.from.left - target.left}px, ${transition.from.top - target.top}px) scale(${transition.from.width / target.width})` },
+      { transform: "none" },
+    ], { duration: reduced ? 0 : 600, easing }) : reveal;
+    animations.current = expand === reveal ? [reveal] : [expand, reveal];
     content.inert = false;
     workspace.current?.focus({ preventScroll: true });
-    animation.finished.then(() => {
+    Promise.all(animations.current.map(animation => animation.finished)).then(() => {
       busy.current = false;
       closeButton.current?.focus({ preventScroll: true });
     }).catch(() => {});
@@ -103,9 +115,11 @@ export function ProjectDetails({ project, children }: { project: Project; childr
     if (busy.current || !gallery.current || !trigger.current) return;
     busy.current = true;
     setClosingButton(null);
-    setMobileDrawer(window.matchMedia("(max-width: 767px)").matches);
+    const mobile = window.matchMedia("(max-width: 767px)").matches;
+    setMobileDrawer(mobile);
+    desktopTransition.current = mobile ? null : { from: gallery.current.getBoundingClientRect(), anchor: captureAnchor(gallery.current) };
     const media = gallery.current.getBoundingClientRect();
-    origin.current = { button: trigger.current.getBoundingClientRect(), media, documentTop: media.top + window.scrollY, scrollY: window.scrollY };
+    origin.current = { scrollY: window.scrollY };
     setPlaceholderHeight(media.height);
     setOpen(true);
   };
@@ -135,57 +149,55 @@ export function ProjectDetails({ project, children }: { project: Project; childr
       setSettling(true); setOpen(false);
       return;
     }
-    const media = gallery.current!;
-    const target = media.getBoundingClientRect();
-    const panelRect = surface.current!.getBoundingClientRect();
-    const old = origin.current;
-    const fullWidth = shell.current!.getBoundingClientRect().width;
-    const scale = fullWidth / target.width;
-    const scrollY = old.documentTop + Math.max(0, -target.top) * scale;
-    const button = trigger.current!.getBoundingClientRect();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const contentOpacity = getComputedStyle(copy.current!).opacity;
     animations.current.forEach(animation => animation.cancel());
     copy.current!.inert = true;
     workspace.current?.focus({ preventScroll: true });
-    const options = { duration: reduced ? 0 : motion.close, easing, fill: "forwards" as FillMode };
-    animations.current = [
-      media.animate([{ transform: "none" }, { transform: `translate(${-target.left}px, ${Math.max(0, old.documentTop - scrollY) - target.top}px) scale(${scale})` }], options),
-      surface.current!.animate([
-        { left: "0px", top: "0px", width: `${panelRect.width}px`, height: `${panelRect.height}px`, boxShadow: "0px 0px 0px #0000" },
-        { left: `${button.left - panelRect.left}px`, top: `${button.top - panelRect.top}px`, width: `${button.width}px`, height: `${button.height}px`, boxShadow: "15px 15px 15px #0004" },
-      ], options),
-      copy.current!.animate([{ opacity: contentOpacity }, { opacity: 0 }], { ...options, duration: reduced ? 0 : 160 }),
-    ];
-    try { await Promise.all(animations.current.map(animation => animation.finished)); } catch { return; }
-    // Restore normal document geometry before the next paint, preserving gallery progress.
-    origin.current.scrollY = scrollY;
-    // Keep transitions disabled while the animated panel hands its final frame
-    // back to the fixed trigger. Re-enabling them in the same commit can make
-    // the browser briefly replay the trigger's entrance transition.
+    const fade = copy.current!.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduced ? 0 : 140, fill: "forwards" });
+    animations.current = [fade];
+    try { await fade.finished; } catch { busy.current = false; return; }
+    // Read the current panel after the fade, so any intervening scroll is retained.
+    desktopTransition.current = { from: gallery.current!.getBoundingClientRect(), anchor: captureAnchor(gallery.current!) };
     setSettling(true);
     setOpen(false);
   };
 
   useLayoutEffect(() => {
-    if (!open && origin.current.media.width) {
-      window.scrollTo({ top: origin.current.scrollY, behavior: "instant" });
+    if (open || !settling) return;
+    if (!mobileDrawer && desktopTransition.current && gallery.current) {
+      const { from, anchor } = desktopTransition.current;
+      restoreAnchor(anchor);
+      const media = gallery.current;
+      const target = media.getBoundingClientRect();
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const animation = media.animate([
+        { transform: `translate(${from.left - target.left}px, ${from.top - target.top}px) scale(${from.width / target.width})` },
+        { transform: "none" },
+      ], { duration: reduced ? 0 : 500, easing });
+      animations.current = [animation];
       trigger.current?.focus({ preventScroll: true });
+      animation.finished.then(() => {
+        desktopTransition.current = null;
+        busy.current = false;
+        setSettling(false);
+      }).catch(() => {});
+      return () => animation.cancel();
     }
-    if (!open && settling) {
-      let secondFrame = 0;
-      const firstFrame = requestAnimationFrame(() => {
-        secondFrame = requestAnimationFrame(() => {
-          setSettling(false);
-          busy.current = false;
-        });
+    // Mobile keeps its drawer morph and restores the unchanged underlying page.
+    window.scrollTo({ top: origin.current.scrollY, behavior: "instant" });
+    trigger.current?.focus({ preventScroll: true });
+    let secondFrame = 0;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        setSettling(false);
+        busy.current = false;
       });
-      return () => {
-        cancelAnimationFrame(firstFrame);
-        cancelAnimationFrame(secondFrame);
-      };
-    }
-  }, [open, settling]);
+    });
+    return () => {
+      cancelAnimationFrame(firstFrame);
+      cancelAnimationFrame(secondFrame);
+    };
+  }, [open, settling, mobileDrawer]);
 
   return <>
     <div ref={shell} className={`project-details-shell${open ? " is-open" : ""}`} style={open && mobileDrawer ? { height: placeholderHeight } : undefined}>
