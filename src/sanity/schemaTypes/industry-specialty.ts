@@ -50,7 +50,7 @@ export const industrySpecialty = defineType({
     defineField({ name: "outcome", title: "The Outcome", type: "object", fields: [
       text("summary", "Summary"), text("benefit", "Benefit"), text("why", "What you take away"),
     ] }),
-    defineField({ name: "whyUs", title: "Why Us", type: "object", fields: [
+    defineField({ name: "whyUs", title: "How we work", type: "object", fields: [
       string("heading", "Heading"), text("intro", "Introduction"), copyItems("reasons", "Reasons"),
     ] }),
     defineField({ name: "faqs", title: "FAQ", type: "array", of: [defineArrayMember({

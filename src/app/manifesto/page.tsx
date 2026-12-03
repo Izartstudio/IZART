@@ -25,7 +25,7 @@ export default async function ManifestoPage() {
           <h1>{copy.heading}</h1>
           <Image src="/assets/manifesto/izart-wordmark.svg" alt="Izart Studio" width={195} height={36} unoptimized />
         </header>
-        <div className={styles.body}>
+        <div className={styles.body} data-site-depth-copy>
           {content.paragraphs.map((paragraph, index) => <p key={index}>{entries[`paragraph${index + 1}`] || paragraph}</p>)}
         </div>
         <FaqSection id="manifesto-faq-title" embedded heading={copy.faqHeading} items={getSharedFaq(services)} />

@@ -1,14 +1,12 @@
 "use client";
 
 import { SectionLabel } from "@/components/site/section-label";
-import { useSiteCopy } from "@/components/site/site-copy-provider.client";
+import { defaultSiteCopy } from "@/content/site-copy";
 import { useEffect, useRef } from "react";
 import styles from "./why-us.module.css";
 
-type Reason = { title: string; description: string };
-
-export function WhyUs({ content }: { content?: { heading?: string; intro?: string; reasons?: Reason[] } } = {}) {
-  const { whyUs: copy } = useSiteCopy();
+export function WhyUs() {
+  const copy = defaultSiteCopy.whyUs;
   const reasons = [
     { title: copy.firstTitle, description: copy.firstDescription },
     { title: copy.secondTitle, description: copy.secondDescription },
@@ -33,10 +31,10 @@ export function WhyUs({ content }: { content?: { heading?: string; intro?: strin
   }, []);
 
   return <section ref={sectionRef} className={styles.section} aria-labelledby="industries-why-us">
-    <SectionLabel id="industries-why-us" title={content?.heading || copy.heading} />
-    <p className={styles.intro}>{content?.intro || copy.introduction}</p>
+    <SectionLabel id="industries-why-us" title={copy.heading} />
+    <p className={styles.intro}>{copy.introduction}</p>
     <ol className={styles.reasons} role="list">
-      {(content?.reasons?.length ? content.reasons : reasons).map((reason, index) => <li key={reason.title}>
+      {reasons.map((reason, index) => <li key={reason.title}>
         <h3>{reason.title}</h3>
         <p>{reason.description}</p>
         <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>

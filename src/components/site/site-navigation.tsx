@@ -156,7 +156,7 @@ export function SiteNavigation({ project }: { project: MenuProject | null }) {
           {compact && <Link className="menu-overlay__mobile-cta menu-overlay__mobile-quote" href="/contact" onClick={close}>{copy.quote}<ArrowIcon /></Link>}
         </div>
         {project && <article className={`menu-overlay__project${section ? "" : " is-visible"}`} aria-hidden={Boolean(section)} inert={section ? true : undefined}>
-          <div className="menu-overlay__project-media"><Image src={project.image.url} alt={`${project.name} project artwork`} width={project.image.width} height={project.image.height} priority /></div>
+          <div className="menu-overlay__project-media"><Image src={project.image.url} alt={`${project.name} project artwork`} width={project.image.width} height={project.image.height} sizes="(max-width: 991px) 85vw, 46vw" /></div>
           <div className="menu-overlay__project-copy">
             <p>{copy.latestProject}{project.industry && ` · ${project.industry}`}{compact && project.year && ` · ${project.year}`}</p>
             <h2>{project.name.toUpperCase()}</h2>

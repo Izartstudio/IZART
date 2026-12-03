@@ -3,8 +3,11 @@ import { SiteCopyProvider } from "@/components/site/site-copy-provider.client";
 import { getMenuProject } from "@/sanity/projects";
 import type { Metadata } from "next";
 import { SiteNavigation } from "@/components/site/site-navigation";
+import { SiteMotion } from "@/components/site/site-motion.client";
+import { LocalWebVitals } from "@/components/site/local-web-vitals.client";
 import { site } from "@/lib/site";
 import "./globals.css";
+import "lenis/dist/lenis.css";
 export const metadata: Metadata = {
   metadataBase: site.url,
   title: { default: site.name, template: `%s | ${site.name}` },
@@ -20,5 +23,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <a className="skip-link" href="#main">{copy.utility.skipLink}</a>
     <SiteNavigation project={project} />
     {children}
+    <SiteMotion />
+    <LocalWebVitals />
   </SiteCopyProvider></body></html>;
 }

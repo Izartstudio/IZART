@@ -1,8 +1,7 @@
 "use client";
 
 import type { HomeHeroArtwork } from "@/content/home-hero-artwork";
-import { useEffect, useLayoutEffect, useRef } from "react";
-import { preload } from "react-dom";
+import { useEffect, useRef } from "react";
 import { getImageProps } from "next/image";
 import type { Mesh, MeshBasicMaterial, PlaneGeometry, Texture } from "three";
 import { heroLeftImages, heroRightImages } from "@/content/hero-images";
@@ -32,23 +31,6 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
   const revision = useHomeNavigationRevision();
 
   const isHome = Boolean(artwork?.length);
-  if (artwork) {
-    for (const { url: src } of artwork.slice(0, 2)) {
-      preload(textureSource(src), { as: "image", crossOrigin: "anonymous", fetchPriority: "high" });
-    }
-  }
-  useLayoutEffect(() => {
-    if (!isHome) return;
-    const section = frameRef.current?.parentElement;
-    if (homeCamera?.revision === revision) {
-      section?.style.setProperty("--hero-intro", String(cameraTravel(introProgress(homeCamera.elapsed))));
-      frameRef.current?.setAttribute("data-returning", "");
-    } else {
-      section?.style.removeProperty("--hero-intro");
-      frameRef.current?.removeAttribute("data-returning");
-    }
-  }, [isHome, revision]);
-
   useEffect(() => {
     const frame = frameRef.current;
     const section = frame?.parentElement;
@@ -57,7 +39,9 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
     let disposed = false;
     let cleanup = () => { disposed = true; };
     const artworkByUrl = new Map(artwork?.map(image => [image.url, image]));
-    const urls = artwork ? [...artworkByUrl.keys()] : [...new Set([...leftImages, ...rightImages])];
+    const compact = window.matchMedia("(max-width: 1024px), (pointer: coarse)").matches;
+    // Decorative textures must not monopolize startup downloads or GPU memory.
+    const urls = (artwork ? [...artworkByUrl.keys()] : [...new Set([...leftImages, ...rightImages])]).slice(0, compact ? 24 : 48);
     if (!urls.length) return;
 
     void Promise.all([
@@ -235,7 +219,6 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
         if (presented) introElapsed += delta;
         const progress = motion.matches ? 1 : introProgress(introElapsed);
         const entrance = cameraTravel(progress);
-        if (presented && !introFinished) section.style.setProperty("--hero-intro", String(entrance));
 
         const blend = 1 - Math.exp(-6 * delta);
         const interactionWeight = motion.matches ? 0 : entrance;
@@ -254,7 +237,6 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
         if (!introFinished) camera.position.z += 16 * (1 - entrance);
         if (!introFinished && progress === 1) {
           introFinished = true;
-          section.style.setProperty("--hero-intro", "1");
           frame.dataset.intro = "complete";
         }
         let imagesFading = false;
@@ -389,7 +371,7 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
       motion.addEventListener("change", onMotion);
       touchLayout.addEventListener("change", onLayoutChange);
       resize();
-      for (let index = 0; index < 6; index++) loadNextImage();
+      for (let index = 0; index < 3; index++) loadNextImage();
       cleanup = () => {
         disposed = true;
         cancelAnimationFrame(raf);

@@ -29,7 +29,7 @@ export function ServicesHero({ images, title, description, subpage = false, indu
   description?: string;
 }) {
   return <section className={industry ? `${styles.hero} ${styles.industry}` : subpage ? `${styles.hero} ${styles.child}` : styles.hero} aria-labelledby="services-hero-title">
-    <div className={styles.copy}>
+    <div className={styles.copy} data-site-depth-copy>
       <h1 id="services-hero-title">{title}</h1>
       {description && <p>{description}</p>}
     </div>

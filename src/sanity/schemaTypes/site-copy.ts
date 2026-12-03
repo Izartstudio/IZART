@@ -12,7 +12,7 @@ const titles: Record<keyof typeof defaultSiteCopy, string> = {
   portfolio: "Portfolio",
   industries: "Industries",
   manifesto: "Manifesto",
-  whyUs: "Why Us",
+  whyUs: "How we work",
   process: "Our Process",
   utility: "Utility pages",
 };

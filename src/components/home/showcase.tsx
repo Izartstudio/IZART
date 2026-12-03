@@ -10,9 +10,13 @@ export async function Showcase({ projects, latestWork, introduction, variant = "
   if (!projects.length) return null;
 
   const { services: copy } = await getSiteCopy();
+  const currentIntroduction = latestWork?.introduction || introduction || (latestWork ? copy.latestWorkIntroduction : copy.showcaseIntroduction);
+  const showcaseIntroduction = /^Brand identities, digital products, and websites built to perform\s*[-–—]\s*explore Izart['’]s work\.?$/i.test(currentIntroduction.trim())
+    ? "Inside selected Izart projects, from the first brief to the final design."
+    : currentIntroduction;
   const intro = <header className="showcase__intro">
       <h2 id="showcase-title" className={latestWork ? "showcase__heading" : "sr-only"}>{latestWork?.heading || copy.showcaseHeading}</h2>
-      <p>{latestWork?.introduction || introduction || (latestWork ? copy.latestWorkIntroduction : copy.showcaseIntroduction)}</p>
+      <p>{showcaseIntroduction}</p>
       <SiteButton custom className="site-button showcase__all" href="/projects">{copy.showcaseAction} <span aria-hidden="true">→</span></SiteButton>
     </header>;
 
@@ -23,7 +27,7 @@ export async function Showcase({ projects, latestWork, introduction, variant = "
         <Link className={`showcase-card${project.homepageHoverVideo ? " showcase-card--has-hover-video" : ""}`} href={`/projects/${project.slug}`} aria-label={latestWork ? undefined : `View ${project.name} case study`}>
           <span className="showcase-card__media" data-artwork={project.homepageImage.url}>
             <Image src={project.homepageImage.url} width={project.homepageImage.width} height={project.homepageImage.height} sizes="(max-width: 767px) 74vw, 30vw" alt={`${project.name} project artwork`} />
-            {project.homepageHoverVideo ? <video muted loop playsInline preload="auto" aria-hidden="true"><source src={project.homepageHoverVideo} /></video> : null}
+            {project.homepageHoverVideo ? <video muted loop playsInline preload="none" aria-hidden="true"><source src={project.homepageHoverVideo} /></video> : null}
           </span>
           {latestWork ? <span className="showcase-card__overlay">
             <strong>{project.name}</strong>

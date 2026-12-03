@@ -35,7 +35,12 @@ export default async function ServicesPage() {
       rightImages: artwork.filter((_, index) => index % 2 === 1),
     }} />
     <div id="our-services"><HomeServices content={services} /></div>
-    <OutcomeSection />
+    <OutcomeSection content={{
+      summary: "Sometimes the brief is the brand itself. Sometimes it’s what the brand does next.",
+      benefit: "If you’re building a brand from scratch, we can shape its positioning, name and identity, then carry that thinking into packaging, web and launch. If your brand is already established, we start with what people recognise about it and build from there. The brief could be a new store, a digital flagship or a campaign for your next release.",
+      takeawayHeading: "An ongoing creative partner",
+      why: "We also work alongside in-house teams over time. That might mean art directing the next campaign, extending a packaging range or developing an original series together.",
+    }} />
     <Showcase variant="industries" projects={projects} />
     <WhyUs />
     <ProcessFaq />

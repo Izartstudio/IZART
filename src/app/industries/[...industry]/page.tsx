@@ -52,7 +52,7 @@ export default async function IndustryPage({ params }: Props) {
     <IndustrySpecialtySections content={content} />
     <OutcomeSection content={content.outcome} showStats={false} />
     <Showcase variant="industries" projects={projects} />
-    <WhyUs content={content.whyUs} />
+    <WhyUs />
     {Boolean(content.faqs?.length) && <ProcessFaq />}
     <ContactForm />
   </main><SiteFooter /></>;
