@@ -2,17 +2,17 @@ import { ButtonPixels } from "./button-pixels.client";
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-type Appearance = { children: ReactNode; icon?: ReactNode; custom?: boolean };
+type Appearance = { children: ReactNode; icon?: ReactNode; custom?: boolean; variant?: "pixel" | "solid" };
 type SiteButtonProps = Appearance & (
   | (ComponentProps<typeof Link> & { as?: never })
   | (ComponentProps<"button"> & { as: "button" })
   | (ComponentProps<"a"> & { as: "a" })
 );
 
-export function SiteButton({ children, className, icon, custom, ...props }: SiteButtonProps) {
-  const classes = [custom ? undefined : "site-button", className, "site-button--pixel"].filter(Boolean).join(" ");
+export function SiteButton({ children, className, icon, custom, variant = "pixel", ...props }: SiteButtonProps) {
+  const classes = [custom ? undefined : "site-button", className, `site-button--${variant}`].filter(Boolean).join(" ");
   const contents = <>
-    <ButtonPixels />
+    {variant === "pixel" && <ButtonPixels />}
     <span className="site-button__label">
       {children}
       {icon && <span className="site-button__icon" aria-hidden="true">{icon}</span>}

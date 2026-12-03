@@ -229,7 +229,7 @@
 
 .mobileLearn, .mobileScrollCue { display: none; }
 
-@media (max-width: 991px) {
+@media (max-width: 991px), (max-height: 520px), (hover: none) {
   .section { --gutter: clamp(20px, 7.63vw, 48px); }
   .stage { grid-template-rows: clamp(58px, 8.45svh, 76px) minmax(0, 1fr); }
   .tabs { justify-content: flex-start; gap: 0; padding-top: 25px; }
@@ -251,8 +251,7 @@
     min-height: 45px;
     margin-top: 24px;
     padding: 8px 23px;
-    background: #fff;
-    color: #000;
+    width: max-content;
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;

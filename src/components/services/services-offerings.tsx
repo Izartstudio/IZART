@@ -1,3 +1,4 @@
+import { SectionLabel } from "@/components/site/section-label";
 import Link from "next/link";
 import { useId } from "react";
 import styles from "./services-offerings.module.css";
@@ -13,10 +14,7 @@ export function ServicesOfferings({ heading = "Services", introduction, offering
 
   return <section className={styles.section} aria-labelledby={headingId}>
     <header className={styles.intro}>
-      <h2 id={headingId} className="section-selection">
-        <span className="section-selection__text">{heading}</span>
-        {["top", "right", "bottom", "left"].map(edge => <i key={edge} className={`selection-border selection-border--${edge}`} aria-hidden="true" />)}
-      </h2>
+      <SectionLabel id={headingId} title={heading} />
       <p>{introduction}</p>
     </header>
     <ol className={styles.list}>

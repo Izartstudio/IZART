@@ -43,6 +43,26 @@ export function ShowcaseMotion({ children, projectCount, bridge, header, latestW
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let cards = Array.from(track.querySelectorAll<HTMLElement>(".showcase-card"));
+    const detailsQuery = window.matchMedia("(max-width: 991px), (max-height: 520px), (hover: none)");
+    const updateScrollDetails = () => {
+      const bounds = sticky?.getBoundingClientRect();
+      const center = bounds ? bounds.left + bounds.width / 2 : window.innerWidth / 2;
+      let activeCard: HTMLElement | undefined;
+      let closest = Infinity;
+      if (detailsQuery.matches) {
+        for (const card of cards) {
+          const rect = card.getBoundingClientRect();
+          const distance = Math.abs(rect.left + rect.width / 2 - center);
+          if (distance < closest) { closest = distance; activeCard = card; }
+        }
+      }
+      cards.forEach(card => card.toggleAttribute("data-scroll-active", card === activeCard));
+    };
+    // Native horizontal scrolling is used on short screens and with reduced motion.
+    sticky?.addEventListener("scroll", updateScrollDetails, { passive: true });
+    window.addEventListener("resize", updateScrollDetails, { passive: true });
+    detailsQuery.addEventListener("change", updateScrollDetails);
+    updateScrollDetails();
     const playVideo = (event: Event) => {
       const video = (event.currentTarget as HTMLElement).querySelector("video");
       if (video) void video.play().catch(() => undefined);
@@ -59,7 +79,11 @@ export function ShowcaseMotion({ children, projectCount, bridge, header, latestW
       card.addEventListener("blur", pauseVideo);
     });
     const removeVideoListeners = () => {
+      sticky?.removeEventListener("scroll", updateScrollDetails);
+      window.removeEventListener("resize", updateScrollDetails);
+      detailsQuery.removeEventListener("change", updateScrollDetails);
       cards.forEach((card) => {
+        card.removeAttribute("data-scroll-active");
         card.removeEventListener("pointerenter", playVideo);
         card.removeEventListener("pointerleave", pauseVideo);
         card.removeEventListener("focus", playVideo);
@@ -115,6 +139,7 @@ export function ShowcaseMotion({ children, projectCount, bridge, header, latestW
       }
       const progress = projectOffsets.length > 1 ? projectPosition / (projectOffsets.length - 1) : .5;
       track.style.transform = `translate3d(${-currentOffset}px,0,0)`;
+      updateScrollDetails();
       // The flex rail positions the end ticks half a tick-width inside its edges.
       indicator.style.left = projectProgressLeft(progress);
 

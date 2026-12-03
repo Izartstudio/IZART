@@ -1,3 +1,5 @@
+import { getSharedFaq } from "@/content/site-copy";
+import { FaqSection } from "@/components/site/faq-section.client";
 import { getSiteCopy } from "@/sanity/site-copy";
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export const revalidate = 60;
 export default async function BlogArticle({ params }: Props) {
   const post = await getBlog((await params).slug); if (!post) notFound();
-  const { blog: copy } = await getSiteCopy();
+  const { blog: copy, services } = await getSiteCopy();
   const headings = post.body.flatMap((block, index) => block.kind === 'heading' && block.text ? [{ text: block.text, id: blogHeadingId(block.text, index), level: block.level || 2 }] : []);
   const authorPath = post.author === 'Akash Kalra' ? '/authors/akash-kalra' : post.author === 'Nipun Kondal' ? '/authors/nipun-kondal' : undefined;
   const articleSchema = {
@@ -40,5 +42,5 @@ export default async function BlogArticle({ params }: Props) {
       if (block.kind === 'list') return <ul key={index}>{block.items?.map((item, i) => <li key={i}>{item}</li>)}</ul>;
       if (block.kind === 'image' && block.url) return <figure key={index}><Image src={block.url} alt={block.text || ''} width={1000} height={700} sizes="(max-width: 700px) 100vw, 55vw" style={{ width: '100%', height: 'auto' }} /></figure>;
       return <p key={index}>{block.text}</p>;
-    })}{post.faqs?.length > 0 && <section id="article-faqs" className="article-faqs"><h2>{copy.faqHeading}</h2>{post.faqs.map((faq, i) => <details key={faq.question} open={i === 0}><summary>{faq.question}<span aria-hidden="true">+</span></summary><p>{faq.answer}</p></details>)}</section>}<nav className="article-related" aria-label="Related articles"><h2>More from Izart Studio</h2><ul>{(await getBlogs()).filter(item => item.slug !== post.slug && item.author === post.author).slice(0, 3).map(item => <li key={item.slug}><Link href={`/blogs/${item.slug}`}>{item.title}</Link></li>)}</ul><Link href="/blogs">All articles →</Link></nav></article></div></main><SiteFooter /></>;
+    })}{post.faqs?.length > 0 && <FaqSection id="article-faqs" embedded heading={copy.faqHeading} items={getSharedFaq(services)} />}<nav className="article-related" aria-label="Related articles"><h2>More from Izart Studio</h2><ul>{(await getBlogs()).filter(item => item.slug !== post.slug && item.author === post.author).slice(0, 3).map(item => <li key={item.slug}><Link href={`/blogs/${item.slug}`}>{item.title}</Link></li>)}</ul><Link href="/blogs">All articles →</Link></nav></article></div></main><SiteFooter /></>;
 }

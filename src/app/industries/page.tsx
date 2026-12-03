@@ -24,7 +24,7 @@ export default async function IndustriesPage() {
     getIndustriesHero(), getIndustriesProjects(), getIndustryDirectory(), getSiteCopy(),
   ]);
   return <><main id="main">
-    <TunnelHero content={{ ...hero, description: copy.industries.heroDescription }} id="industries-title" showAction={false} />
+    <TunnelHero mobileVerticalGallery content={{ ...hero, title: "STRATEGY, DESIGN & CAMPAIGNS\nTHROUGH THE LENS OF YOUR INDUSTRY", mobileTitle: "STRATEGY, DESIGN & CAMPAIGNS\nTHROUGH THE LENS OF YOUR INDUSTRY", description: copy.industries.heroDescription }} id="industries-title" showAction={false} />
     <IndustryDirectory content={directory} />
     <OutcomeSection />
     <BrandProcess id="industry-work" variant="industries" />

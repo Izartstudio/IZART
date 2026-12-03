@@ -1,4 +1,3 @@
-import { isServicesHref } from "@/content/home-services";
 import { getSiteCopy } from "@/sanity/site-copy";
 import type { HomeHeroArtwork } from "@/content/home-hero-artwork";
 import { heroImages as fallbackArtwork } from "@/content/hero-images";
@@ -29,13 +28,11 @@ export async function Homepage({ projects, services, heroImages }: { projects: H
     "content-ips": { title: copy.contentIpsTitle, description: copy.contentIpsDescription },
     "brand-launch": { title: copy.brandLaunchTitle, description: copy.brandLaunchDescription },
   };
-  const heroDestination = copy.heroActionDestination;
-  const heroHref = heroDestination === "#Get-Quote" || isServicesHref(heroDestination) ? heroDestination : "#Get-Quote";
   return <><main id="main" className="home">
     <HomeScrollRestoration />
     <BrandHero
       showAction
-      content={{ title: copy.heroTitle, mobileTitle: copy.heroMobileTitle, description: copy.heroDescription, buttonLabel: copy.heroAction, mobileButtonLabel: copy.heroMobileAction, buttonHref: heroHref }}
+      content={{ title: copy.heroTitle, mobileTitle: copy.heroMobileTitle, description: copy.heroDescription, buttonLabel: copy.heroAction, mobileButtonLabel: copy.heroMobileAction, buttonHref: "/contact" }}
       artwork={heroImages.length ? heroImages : [...projects.slice(0, 6).map(project => project.homepageImage.url), ...fallbackArtwork].map(url => ({ url }))}
       scrollTarget={projects.length ? "#selected-work" : "#home-services"}
     />

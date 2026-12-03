@@ -69,7 +69,7 @@ function frameArtwork(image: HTMLImageElement, mark: HTMLImageElement | null, as
   return card;
 }
 
-export function HeroTunnel({ leftImages, rightImages, originalArtwork = false }: { leftImages?: string[]; rightImages?: string[]; originalArtwork?: boolean }) {
+export function HeroTunnel({ leftImages, rightImages, originalArtwork = false, mobileVertical = false }: { leftImages?: string[]; rightImages?: string[]; originalArtwork?: boolean; mobileVertical?: boolean }) {
   const frameRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -205,10 +205,19 @@ export function HeroTunnel({ leftImages, rightImages, originalArtwork = false }:
         else if (width <= 767) { wallX = 0.62; fov = 56; }
         else if (width <= 991) { wallX = 0.92; fov = 49; }
         if (width <= 991) wallX *= THREE.MathUtils.clamp(aspect / 0.75, 0.82, 1.08);
+        const verticalMobile = mobileVertical && window.matchMedia("(max-width: 767px), (max-width: 1023px) and (max-height: 500px) and (pointer: coarse)").matches;
+        if (verticalMobile) {
+          const phoneScale = THREE.MathUtils.clamp((window.innerWidth - 320) / (767 - 320), 0, 1);
+          wallX = THREE.MathUtils.lerp(0.5, 0.76, phoneScale);
+          fov = THREE.MathUtils.lerp(60, 52, phoneScale);
+          wallX *= THREE.MathUtils.clamp(aspect / 0.6, 0.85, 1.25);
+        }
         segments.forEach((segment) => {
           segment.userData.leftCards.forEach((card) => { card.position.x = -wallX; });
           segment.userData.rightCards.forEach((card) => { card.position.x = wallX; });
         });
+        // Roll the tunnel so its image walls frame the mobile heading above and below.
+        camera.rotation.z = verticalMobile ? Math.PI / 2 : 0;
         camera.aspect = aspect;
         camera.fov = fov;
         camera.updateProjectionMatrix();
@@ -276,7 +285,7 @@ export function HeroTunnel({ leftImages, rightImages, originalArtwork = false }:
     });
 
     return () => cleanup();
-  }, [leftImages, rightImages, originalArtwork]);
+  }, [leftImages, rightImages, originalArtwork, mobileVertical]);
 
   return <div ref={frameRef} className="home-hero__tunnel" aria-hidden="true" />;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionLabel } from "@/components/site/section-label";
 import { useSiteCopy } from "@/components/site/site-copy-provider.client";
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
@@ -116,7 +117,7 @@ export function BrandProcess({ steps, heading, variant = "default", id }: Proces
           </div>)}
         </div>)}
       </div>
-      <h2 id={headingId} className="brand-process__label">{heading ?? (styled ? process.styledHeading : services.processHeading)}</h2>
+      <SectionLabel id={headingId} className="brand-process__label" title={heading ?? (styled ? process.styledHeading : services.processHeading)} />
       <article className="brand-process__card">
         <div className="brand-process__card-copy" key={step.number}>
           <div className="brand-process__weeks">

@@ -1,16 +1,10 @@
+import { SectionLabel } from "@/components/site/section-label";
 import { getSiteCopy } from "@/sanity/site-copy";
 import { Fragment } from "react";
 import { ArrowIcon, SiteButton } from "@/components/site/site-button";
 import type { IndustrySpecialtyContent } from "@/content/industry-specialty";
 import { IndustryFindings } from "./industry-findings.client";
 import styles from "./industry-specialty.module.css";
-
-function SectionLabel({ id, title }: { id: string; title: string }) {
-  return <h2 id={id} className="section-selection">
-    <span className="section-selection__text">{title}</span>
-    {["top", "right", "bottom", "left"].map(edge => <i key={edge} className={`selection-border selection-border--${edge}`} aria-hidden="true" />)}
-  </h2>;
-}
 
 function Highlights({ text }: { text: string }) {
   return text.split("\n").map((line, index) => <Fragment key={index}>
@@ -27,7 +21,7 @@ export async function IndustrySpecialtySections({ content }: { content: Industry
     <section className={`${styles.section} ${styles.problem}`} aria-labelledby="industry-problem-title">
       <SectionLabel id="industry-problem-title" title={problem?.heading || copy.problemHeading} />
       {problem?.statement && <p className={styles.statement}><Highlights text={problem.statement} /></p>}
-      <SiteButton className={styles.contact} href="#Get-Quote" icon={<ArrowIcon />}>{problem?.actionLabel || copy.contactAction}</SiteButton>
+      <SiteButton variant="solid" className={styles.contact} href="/contact" icon={<ArrowIcon />}>{problem?.actionLabel || copy.contactAction}</SiteButton>
       {Boolean(problem?.points?.length) && <ol className={styles.points}>
         {problem?.points?.map((point, index) => <li key={index}>
           <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>

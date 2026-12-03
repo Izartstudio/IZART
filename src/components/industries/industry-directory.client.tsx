@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionLabel } from "@/components/site/section-label";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
@@ -14,7 +15,6 @@ export function IndustryDirectory({ content }: { content: IndustryDirectoryConte
   const [active, setActive] = useState(0);
   const destination = useRef<{ top: number; reached: boolean } | null>(null);
   const featured = groups[active]?.artwork?.url ? active : groups.findIndex(group => group.artwork?.url);
-  const preview = groups[featured];
 
   function navigate(index: number) {
     if (window.matchMedia("(max-width: 767px)").matches) {
@@ -76,10 +76,7 @@ export function IndustryDirectory({ content }: { content: IndustryDirectoryConte
   }
 
   return <section id="industry-directory" className={styles.section} aria-labelledby="industry-directory-title">
-    <h2 id="industry-directory-title" className={`section-selection ${styles.label}`}>
-      <span className="section-selection__text">{content.heading}</span>
-      {["top", "right", "bottom", "left"].map(edge => <i key={edge} className={`selection-border selection-border--${edge}`} aria-hidden="true" />)}
-    </h2>
+    <SectionLabel id="industry-directory-title" className={styles.label} title={content.heading} />
     <p className={styles.intro}>{content.intro}</p>
 
     <nav ref={navigatorRef} className={styles.navigator} aria-label="Industry groups">
@@ -101,21 +98,23 @@ export function IndustryDirectory({ content }: { content: IndustryDirectoryConte
         </section>)}
       </div>
     </div>
-    {preview?.artwork?.url && <figure className={styles.preview}>
+    <div className={styles.previewStack}>
+    {groups.map((item, index) => item.artwork?.url && <figure className={styles.preview} data-active={index === featured} aria-hidden={index !== featured} key={item.slug}>
       <div className={styles.frame}>
         <ArtworkStrip />
-        <span className={styles.frameNumber} aria-hidden="true">{String(featured + 1).padStart(2, "0")}</span>
+        <span className={styles.frameNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
         <div className={styles.artwork}>
-          <Image src={preview.artwork.url} fill
-            sizes="(max-width: 767px) 90vw, (max-width: 1050px) 40vw, 34vw" alt={preview.artwork.alt || ""} />
+          <Image src={item.artwork.url} fill
+            sizes="(max-width: 767px) 90vw, (max-width: 1050px) 40vw, 34vw" alt={item.artwork.alt || ""} />
         </div>
         <ArtworkStrip edge="bottom" />
       </div>
       <figcaption>
-        <strong>{preview.caption || preview.title}</strong>
-        {preview.description && <p>{preview.description}</p>}
+        <strong>{item.caption || item.title}</strong>
+        {item.description && <p>{item.description}</p>}
       </figcaption>
-    </figure>}
+    </figure>)}
+    </div>
     {groups.length > 1 && <div className={styles.controls}>
       <button type="button" aria-label="Previous industry" onClick={() => navigate((active - 1 + groups.length) % groups.length)}>←</button>
       <button type="button" aria-label="Next industry" onClick={() => navigate((active + 1) % groups.length)}>→</button>

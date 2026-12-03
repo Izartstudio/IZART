@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionLabel } from "@/components/site/section-label";
 import { useSiteCopy } from "@/components/site/site-copy-provider.client";
 import { useEffect, useRef } from "react";
 import styles from "./why-us.module.css";
@@ -32,10 +33,7 @@ export function WhyUs({ content }: { content?: { heading?: string; intro?: strin
   }, []);
 
   return <section ref={sectionRef} className={styles.section} aria-labelledby="industries-why-us">
-    <h2 id="industries-why-us" className="section-selection">
-      <span className="section-selection__text">{content?.heading || copy.heading}</span>
-      {["top", "right", "bottom", "left"].map(edge => <i key={edge} className={`selection-border selection-border--${edge}`} aria-hidden="true" />)}
-    </h2>
+    <SectionLabel id="industries-why-us" title={content?.heading || copy.heading} />
     <p className={styles.intro}>{content?.intro || copy.introduction}</p>
     <ol className={styles.reasons} role="list">
       {(content?.reasons?.length ? content.reasons : reasons).map((reason, index) => <li key={reason.title}>

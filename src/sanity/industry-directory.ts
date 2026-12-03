@@ -21,7 +21,15 @@ export const getIndustryDirectory = cache(async (): Promise<IndustryDirectoryCon
     );
     return content?.groups?.length ? {
       ...content,
-      groups: content.groups.map(group => group.artwork?.url ? group : { ...group, artwork: getDirectoryArtwork(group.slug) }),
+      groups: defaultIndustryDirectory.groups.map(group => {
+        const saved = content.groups.find(item => item.slug === group.slug);
+        return {
+          ...group,
+          caption: saved?.caption || group.caption,
+          description: saved?.description || group.description,
+          artwork: saved?.artwork?.url ? saved.artwork : group.artwork || getDirectoryArtwork(group.slug),
+        };
+      }),
     } : defaultIndustryDirectory;
   } catch (error) {
     console.error("Unable to load the Industries directory.", error);

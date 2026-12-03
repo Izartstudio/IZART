@@ -138,7 +138,6 @@ export function SiteNavigation({ project }: { project: MenuProject | null }) {
         {compact && section && <div className="menu-overlay__mobile-heading">
           <p>{copy.back} / {labels[section]}</p>
           <h2>{labels[section]}</h2>
-          {sectionPages[section] && <Link className="menu-overlay__mobile-cta" href={sectionPages[section]} onClick={close}>{copy.viewAll} {labels[section]}<ArrowIcon /></Link>}
         </div>}
         <div className="menu-overlay__primary">
           <div className="menu-overlay__main-links">
@@ -154,7 +153,7 @@ export function SiteNavigation({ project }: { project: MenuProject | null }) {
             <Link href="/projects" onClick={close} onPointerEnter={() => { if (!compact) showDefault(); }} onFocus={() => { if (!compact) showDefault(); }}>{copy.portfolio}</Link>
           </div>
           <div className="menu-overlay__utility">{utilities.map(([label, href]) => <Link href={href} key={label} className={label === "Playground" ? "menu-overlay__utility-extra" : undefined} onClick={close} onPointerEnter={() => { if (!compact) showDefault(); }} onFocus={() => { if (!compact) showDefault(); }}>{labels[label] || label}</Link>)}</div>
-          {compact && <Link className="menu-overlay__mobile-cta menu-overlay__mobile-quote" href="/#Get-Quote" onClick={close}>{copy.quote}<ArrowIcon /></Link>}
+          {compact && <Link className="menu-overlay__mobile-cta menu-overlay__mobile-quote" href="/contact" onClick={close}>{copy.quote}<ArrowIcon /></Link>}
         </div>
         {project && <article className={`menu-overlay__project${section ? "" : " is-visible"}`} aria-hidden={Boolean(section)} inert={section ? true : undefined}>
           <div className="menu-overlay__project-media"><Image src={project.image.url} alt={`${project.name} project artwork`} width={project.image.width} height={project.image.height} priority /></div>
@@ -182,6 +181,7 @@ export function SiteNavigation({ project }: { project: MenuProject | null }) {
               </div>
             </div>}
           </div> : <Link href={item.href} className={child === item.label ? "is-active" : ""} key={item.label} onClick={event => followSecondaryLink(event, item)} onPointerEnter={() => activateChild(item)} onFocus={() => activateChild(item)} aria-expanded={item.children ? child === item.label : undefined}><span>{itemLabel(item.label)}</span>{item.children && <ArrowIcon />}</Link>)}
+          {compact && sectionPages[sectionName] && <Link className="menu-overlay__mobile-cta menu-overlay__mobile-view-all" href={sectionPages[sectionName]} onClick={close}>{copy.viewAll} {labels[sectionName]}<ArrowIcon /></Link>}
         </nav>)}
         {!compact && Object.entries(sections).flatMap(([sectionName, sectionItems]) => sectionItems.filter(item => item.children).map(item => <nav className={`menu-overlay__tertiary${section === sectionName && child === item.label ? " is-visible" : ""}`} aria-label={`${item.label} pages`} aria-hidden={section !== sectionName || child !== item.label} inert={section !== sectionName || child !== item.label ? true : undefined} key={`${sectionName}-${item.label}`}>
           {item.children!.map(page => <Link href={page.href} key={page.label} onClick={close}>{itemLabel(page.label)}</Link>)}
@@ -196,7 +196,7 @@ export function SiteNavigation({ project }: { project: MenuProject | null }) {
       <nav className="site-nav__links" aria-label="Primary navigation">
         {primaryLinks.map(([label, href]) => <Link key={href} href={href} aria-current={currentPage(href)} onClick={close}>{labels[label] || label}</Link>)}
       </nav>
-      <div className="site-nav__actions"><SiteButton className="site-nav__quote" href="/#Get-Quote" icon={<ArrowIcon />}>{copy.quote}</SiteButton><button ref={toggleRef} className="site-nav__menu" type="button" aria-expanded={open} aria-controls="open-menu-navigation" aria-label={open ? copy.menuClose : copy.menuOpen} onClick={() => { if (open) close(); else { setHidden(false); setPresent(true); setOpen(true); } }}><span /><span /><span /></button></div>
+      <div className="site-nav__actions"><SiteButton className="site-nav__quote" href="/contact" icon={<ArrowIcon />}>{copy.quote}</SiteButton><button ref={toggleRef} className="site-nav__menu" type="button" aria-expanded={open} aria-controls="open-menu-navigation" aria-label={open ? copy.menuClose : copy.menuOpen} onClick={() => { if (open) close(); else { setHidden(false); setPresent(true); setOpen(true); } }}><span /><span /><span /></button></div>
     </div>
     </header>
   </>;

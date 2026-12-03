@@ -4,7 +4,7 @@ import { useSectionCursor } from "@/hooks/use-section-cursor";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { ArrowIcon, SiteButtonBadge } from "@/components/site/site-button";
+import { ArrowIcon, SiteButton, SiteButtonBadge } from "@/components/site/site-button";
 import { ScrollIndicator } from "@/components/site/scroll-indicator";
 import type { HomeService, HomeServicesContent } from "@/content/home-services";
 import styles from "./home-services.module.css";
@@ -195,7 +195,7 @@ function ServiceDetails({ service, learnMoreLabel }: { service: HomeService; lea
       <Link className={`${styles.learn} service-learn-target`} href={service.href} aria-label={`${learnMoreLabel} about ${service.title}`}>
         <SiteButtonBadge className={styles.learnText}>{learnMoreLabel} <span aria-hidden="true">→</span></SiteButtonBadge>
       </Link>
-      <Link className={styles.mobileLearn} href={service.href}>{learnMoreLabel}<ArrowIcon /></Link>
+      <SiteButton variant="pixel" className={styles.mobileLearn} href={service.href} icon={<ArrowIcon />}>{learnMoreLabel}</SiteButton>
     </div>
   );
 }

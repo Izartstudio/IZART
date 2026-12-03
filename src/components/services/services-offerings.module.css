@@ -13,11 +13,6 @@
   padding: var(--gutter) var(--gutter) clamp(64px, 10.4vw, 150px);
 }
 
-.intro :global(.section-selection) {
-  width: max-content;
-  min-width: 150px;
-  padding-inline: 22px;
-}
 
 .intro p {
   width: min(36%, 480px);

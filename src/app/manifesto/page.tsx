@@ -1,3 +1,4 @@
+import { getSharedFaq } from "@/content/site-copy";
 import { getSiteCopy } from "@/sanity/site-copy";
 import Image from "next/image";
 import { ContactForm } from "@/components/home/contact-form.client";
@@ -5,7 +6,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbData, pageMetadata } from "@/lib/seo";
 import content from "@/content/manifesto.json";
-import { ManifestoFaqItem } from "./manifesto-faq-item.client";
+import { FaqSection } from "@/components/site/faq-section.client";
 import styles from "./manifesto.module.css";
 
 export const metadata = pageMetadata("/manifesto", {
@@ -14,7 +15,7 @@ export const metadata = pageMetadata("/manifesto", {
 });
 
 export default async function ManifestoPage() {
-  const { manifesto: copy } = await getSiteCopy();
+  const { manifesto: copy, services } = await getSiteCopy();
   const entries: Record<string, string> = copy;
   return <>
     <main id="main" className={styles.page}>
@@ -27,14 +28,7 @@ export default async function ManifestoPage() {
         <div className={styles.body}>
           {content.paragraphs.map((paragraph, index) => <p key={index}>{entries[`paragraph${index + 1}`] || paragraph}</p>)}
         </div>
-        <section className={styles.faq} aria-labelledby="manifesto-faq-title">
-          <h2 id="manifesto-faq-title">{copy.faqHeading}</h2>
-          <div className={styles.questions}>
-            {content.faq.map((item, index) => <ManifestoFaqItem key={item.question}
-              question={entries[`question${index + 1}`] || item.question}
-              paragraphs={item.paragraphs.map((paragraph, part) => entries[`answer${index + 1}Paragraph${part + 1}`] || paragraph)} />)}
-          </div>
-        </section>
+        <FaqSection id="manifesto-faq-title" embedded heading={copy.faqHeading} items={getSharedFaq(services)} />
       </article>
       <ContactForm />
     </main>

@@ -26,8 +26,8 @@ export default async function ServicesPage() {
     ...heroImages,
   ])];
   return <><main id="main">
-    <TunnelHero id="services-hero-title" showAction={false} content={{
-      title: copy.services.heroTitle,
+    <TunnelHero mobileVerticalGallery id="services-hero-title" showAction={false} content={{
+      title: "WE DESIGN BRANDS AND THE WORLDS THEY LIVE IN.",
       description: copy.services.heroDescription,
       buttonLabel: copy.services.heroAction,
       buttonHref: "#our-services",
@@ -38,10 +38,7 @@ export default async function ServicesPage() {
     <OutcomeSection />
     <Showcase variant="industries" projects={projects} />
     <WhyUs />
-    <ProcessFaq entries={([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const).map(number => ({
-      question: copy.services[`landingFaqQuestion${number}`],
-      answer: copy.services[`landingFaqAnswer${number}`],
-    }))} />
+    <ProcessFaq />
     <ContactForm />
   </main><SiteFooter /></>;
 }

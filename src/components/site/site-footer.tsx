@@ -29,9 +29,9 @@ export async function SiteFooter() {
       <div className="site-footer__studio">
         <h2 className="site-footer__heading">{copy.studioHeading}</h2>
         <address className="site-footer__contact">
-        <p><strong>M:</strong> <a href={`tel:${copy.phone.replace(/[^+\d]/g, "")}`}>{copy.phone}</a></p>
-        <p><strong>E:</strong> <a href={`mailto:${copy.email}`}>{copy.email}</a></p>
-        <p><strong>A:</strong> <span style={{ whiteSpace: "pre-line" }}>{copy.address}</span></p>
+        <p className="site-footer__contact-line"><strong>M:</strong> <a href={`tel:${copy.phone.replace(/[^+\d]/g, "")}`}>{copy.phone}</a></p>
+        <p className="site-footer__contact-line"><strong>E:</strong> <a href={`mailto:${copy.email}`}>{copy.email}</a></p>
+        <p><strong>A:</strong> <span style={{ whiteSpace: "pre-line" }}>{copy.address.replace(/sector\s+d/gi, match => match.replace(/\s+/, "\u00a0"))}</span></p>
         </address>
       </div>
 

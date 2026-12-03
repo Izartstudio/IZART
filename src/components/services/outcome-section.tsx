@@ -1,3 +1,4 @@
+import { SectionLabel } from "@/components/site/section-label";
 import { getSiteCopy } from "@/sanity/site-copy";
 import { getOutcomeStats } from "@/sanity/outcome-stats";
 import { OutcomeStats } from "./outcome-stats.client";
@@ -9,10 +10,7 @@ export async function OutcomeSection({ content = {}, showStats = true }: { conte
   return <section className="outcome-section" aria-labelledby="outcome-title">
     {showStats && <OutcomeStats stats={await getOutcomeStats()} />}
     <div className="outcome-section__body">
-      <h2 id="outcome-title" className="section-selection outcome-section__label">
-        <span className="section-selection__text">{copy.outcomeHeading}</span>
-        {["top", "right", "bottom", "left"].map(edge => <i key={edge} className={`selection-border selection-border--${edge}`} aria-hidden="true" />)}
-      </h2>
+      <SectionLabel id="outcome-title" title={copy.outcomeHeading} />
       <div className="outcome-section__copy">
         <p>{content.summary || copy.outcomeSummary}</p>
         <p>{content.benefit || copy.outcomeBenefit}</p>

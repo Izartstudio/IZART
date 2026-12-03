@@ -10,7 +10,7 @@ export const defaultSiteCopy = {
     heroDescription: "From strategy to identity. Across spaces, screens and campaigns.",
     heroAction: "Get in Touch",
     heroMobileAction: "Get in Touch",
-    heroActionDestination: "#Get-Quote",
+    heroActionDestination: "/contact",
     showcaseIntroduction: "A closer look at a few recent projects, handpicked by the team at Izart Studio.",
     aboutHeading: "About Izart",
     aboutIntroduction: "At Izart Studio, brand strategy shapes the visual identities, packaging and retail spaces we design. Our completely in-house team in New Delhi designs and develops websites and e-commerce stores, creates launch campaigns, and produces original content series.",
@@ -270,3 +270,10 @@ export const defaultSiteCopy = {
 };
 
 export type SiteCopy = typeof defaultSiteCopy;
+
+export function getSharedFaq(copy: SiteCopy["services"]) {
+  return ([1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const).map(number => ({
+    question: copy[`landingFaqQuestion${number}`],
+    answer: copy[`landingFaqAnswer${number}`],
+  }));
+}

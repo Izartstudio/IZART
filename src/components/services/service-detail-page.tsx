@@ -49,7 +49,7 @@ export async function ServiceDetailPage({ slug, title, description, subpage = fa
     <OutcomeSection content={content.outcome} showStats={!subpage && !isBranding} />
     <Showcase variant="industries" projects={projects} />
     {(isBranding || subpage) && <WhyUs />}
-    <ProcessFaq entries={content.faqs} />
+    <ProcessFaq />
     {!isBranding && <ContactForm />}
   </main><SiteFooter /></>;
 }
