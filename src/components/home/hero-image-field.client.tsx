@@ -216,7 +216,9 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
         const delta = previousTime ? Math.min((now - previousTime) / 1000, .064) : 1 / 60;
         previousTime = now;
         if (!textures.size) { previousTime = 0; return; }
-        if (presented) introElapsed += delta;
+        // Start moving as soon as a texture loads. At some viewport ratios the
+        // opening camera cannot see artwork until it has moved into the field.
+        introElapsed += delta;
         const progress = motion.matches ? 1 : introProgress(introElapsed);
         const entrance = cameraTravel(progress);
 
@@ -273,7 +275,7 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
         if (!presented && hasVisibleArtwork) {
           presented = true;
           frame.dataset.ready = "true";
-        } else if (!presented && !imagesFading && textures.size + failed === urls.length) {
+        } else if (!presented && introFinished && !imagesFading && textures.size + failed === urls.length) {
           frame.dataset.renderer = "fallback";
           previousTime = 0;
           return;
@@ -342,7 +344,7 @@ export function HeroImageField({ leftImages = heroLeftImages, rightImages = hero
         requestFrame();
       };
       const onVisibility = () => { previousTime = 0; if (canRender()) requestFrame(); };
-      const onMotion = () => { introFinished = false; introElapsed = introDuration; targetYaw = 0; targetHeight = 0; requestFrame(); };
+      const onMotion = () => { introFinished = false; introElapsed = motion.matches ? introDuration : 0; targetYaw = 0; targetHeight = 0; requestFrame(); };
       const onContextLost = (event: Event) => {
         event.preventDefault();
         contextLost = true;

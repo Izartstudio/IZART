@@ -4,22 +4,22 @@
   font-family: "Izart Grid Text", Arial, sans-serif;
 }
 .column {
-  width: min(750px, calc(100% - 100px));
+  width: min(46.875rem, calc(100% - 6.25rem));
   margin-inline: auto;
-  padding-block: 200px 150px;
+  padding-block: 12.5rem 9.375rem;
 }
 .heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 32px;
-  margin-bottom: 50px;
+  gap: 2rem;
+  margin-bottom: 3.125rem;
 }
 .heading h1 {
   margin: 0;
   color: #fff;
   font-family: "Izart Grid Display", Arial, sans-serif;
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 400;
   line-height: 1.2;
   text-transform: uppercase;
@@ -27,23 +27,23 @@
 .heading img {
   display: block;
   flex: 0 0 auto;
-  width: 183px;
+  width: 11.4375rem;
   height: auto;
 }
 .body {
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   overflow-wrap: break-word;
 }
 .body p { margin: 0; }
-.body p + p { margin-top: 24px; }
+.body p + p { margin-top: 1.5rem; }
 @media (max-width: 991px) {
-  .column { width: min(750px, calc(100% - 48px)); padding-block: 140px 100px; }
+  .column { width: min(46.875rem, calc(100% - 3rem)); padding-block: 8.75rem 6.25rem; }
 }
 @media (max-width: 479px) {
-  .column { width: calc(100% - 40px); }
-  .heading { gap: 20px; margin-bottom: 40px; }
-  .heading h1 { font-size: 20px; }
-  .heading img { width: 140px; max-width: 46%; }
-  .body { font-size: 14px; }
+  .column { width: calc(100% - 2.5rem); }
+  .heading { gap: 1.25rem; margin-bottom: 2.5rem; }
+  .heading h1 { font-size: 1.25rem; }
+  .heading img { width: 8.75rem; max-width: 46%; }
+  .body { font-size: 0.875rem; }
 }

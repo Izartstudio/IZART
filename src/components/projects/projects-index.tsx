@@ -1,6 +1,6 @@
 "use client";
 import { useSiteCopy } from "@/components/site/site-copy-provider.client";
-import { useLayoutEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type CSSProperties } from "react";
 import { ProjectFilter } from "./project-filter";
 import { ProjectBackdrop } from "./gallery/project-backdrop";
 import { ProjectsGallery } from "./gallery/projects-gallery";
@@ -10,6 +10,15 @@ import { ProjectNavigationTheme } from "./project-navigation-theme.client";
 import { createProjectTheme } from "@/lib/project-theme";
 import type { PortfolioSettings } from "@/content/portfolio-page";
 import type { ListingProject, ProjectsView } from "./project-types";
+import { MOBILE_QUERY } from "./gallery/constants";
+
+const subscribeMobile = (callback: () => void) => {
+  const query = window.matchMedia(MOBILE_QUERY);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+};
+const getMobile = () => window.matchMedia(MOBILE_QUERY).matches;
+const getServerMobile = () => false;
 
 const industriesBySlug: Record<string, string[]> = {
     "10x10": ["Exhibitions & Events"], benicio: ["Real Estate"], loupe: ["Jewellery"], ritva: ["Fashion"],
@@ -21,6 +30,7 @@ const industryLabels = (project: ListingProject) => project.industries?.length ?
 export function ProjectsIndex({ projects, settings }: { projects: ListingProject[]; settings: PortfolioSettings }) {
   const { portfolio: copy } = useSiteCopy();
   const [view, setView] = useState<ProjectsView>(settings.defaultView);
+  const mobile = useSyncExternalStore(subscribeMobile, getMobile, getServerMobile);
   const [service, setService] = useState("");
   const [industry, setIndustry] = useState("");
   const serviceMatches = (project: ListingProject) => !service || project.services.includes(service);
@@ -38,7 +48,7 @@ export function ProjectsIndex({ projects, settings }: { projects: ListingProject
     {(service || industry) && <button type="button" onClick={() => { setService(""); setIndustry(""); }}>{copy.clear}</button>}
     <span className="sr-only" role="status">{filtered.length} projects found</span>
   </div>;
-  return <ProjectsResults key={filtered.map(project => project.slug).join("|")} projects={filtered} settings={settings} view={view} setView={setView} filters={filters} />;
+  return <ProjectsResults key={filtered.map(project => project.slug).join("|")} projects={filtered} settings={settings} view={mobile ? "grid" : view} setView={setView} filters={filters} />;
 }
 
 function ProjectsResults({ projects, settings, view, setView, filters }: { projects: ListingProject[]; settings: PortfolioSettings; view: ProjectsView; setView: (view: ProjectsView) => void; filters: ReactNode }) {

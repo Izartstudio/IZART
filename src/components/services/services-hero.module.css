@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   min-height: 100svh;
-  padding-block: max(126px, 20.67svh) clamp(48px, 10.67svh, 120px);
+  padding-block: max(7.875rem, 20.67svh) clamp(3rem, 10.67svh, 7.5rem);
   overflow: clip;
   background:
     linear-gradient(to bottom, transparent 67%, #000 90%),
@@ -14,24 +14,24 @@
   position: relative;
   z-index: 1;
   margin-inline: auto;
-  padding-inline: 20px;
+  padding-inline: 1.25rem;
   text-align: center;
   font-family: "Izart Grid Text", Arial, sans-serif;
 }
 
 .copy h1 {
   margin: 0;
-  font-size: clamp(30px, 3.34vw, 64px);
+  font-size: clamp(1.875rem, 3.34vw, 4rem);
   line-height: 1.14;
   font-weight: 400;
   text-wrap: balance;
 }
 
 .copy p {
-  max-width: 340px;
-  margin: 16px auto 0;
+  max-width: 21.25rem;
+  margin: 1rem auto 0;
   color: #d0d0d0;
-  font-size: clamp(14px, 1.12vw, 16px);
+  font-size: clamp(0.875rem, 1.12vw, 1rem);
   line-height: 1.5;
   text-wrap: pretty;
 }
@@ -42,7 +42,7 @@
   translate: -50% 0;
   width: 100%;
   aspect-ratio: 1440 / 380;
-  margin-top: clamp(54px, 10.9svh, 120px);
+  margin-top: clamp(3.375rem, 10.9svh, 7.5rem);
   mask-image: linear-gradient(to right, transparent, #000 18% 82%, transparent);
 }
 
@@ -54,7 +54,7 @@
 
 .gallery :global(.artwork-strip) {
   flex: 0 0 8.5%;
-  font-size: clamp(6px, .56vw, 11px);
+  font-size: clamp(0.375rem, .56vw, 0.6875rem);
 }
 
 .gallery :global(.services-fan__media) { position: relative; flex: 1; }
@@ -70,27 +70,27 @@
 
 @media (max-width: 720px) {
   .gallery { width: 172%; }
-  .copy h1 { font-size: clamp(28px, 6.5vw, 46px); }
+  .copy h1 { font-size: clamp(1.75rem, 6.5vw, 2.875rem); }
 }
 
 .child .gallery {
   aspect-ratio: 1440 / 323;
-  margin-top: clamp(45px, 6.9svh, 70px);
+  margin-top: clamp(2.8125rem, 6.9svh, 4.375rem);
   mask-image: linear-gradient(to right, transparent, #000 8% 94%, transparent);
 }
 
 .child .gallery::after { content: none; }
 
 .child .copy h1 {
-  font-size: clamp(30px, 3.89vw, 68px);
+  font-size: clamp(1.875rem, 3.89vw, 4.25rem);
   text-transform: uppercase;
 }
 
-.child .copy p { max-width: 365px; }
+.child .copy p { max-width: 22.8125rem; }
 
 @media (max-width: 720px) {
   .child .gallery { width: 210%; }
-  .child .copy h1 { font-size: clamp(28px, 6.5vw, 46px); }
+  .child .copy h1 { font-size: clamp(1.75rem, 6.5vw, 2.875rem); }
 }
 
 .industry .copy h1 {
@@ -100,7 +100,7 @@
 
 .industry .gallery {
   aspect-ratio: 1440 / 387;
-  margin-top: clamp(46px, 7.5svh, 100px);
+  margin-top: clamp(2.875rem, 7.5svh, 6.25rem);
   mask-image: linear-gradient(to right, transparent, #000 10% 90%, transparent);
 }
 

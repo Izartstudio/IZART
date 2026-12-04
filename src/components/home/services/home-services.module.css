@@ -1,5 +1,5 @@
 .section {
-  --gutter: clamp(24px, 3.4722vw, 72px);
+  --gutter: clamp(1.5rem, 3.4722vw, 4.5rem);
   --accent: #35de12;
   --divider: rgb(255 255 255 / 21%);
   color: #fff;
@@ -9,10 +9,10 @@
 
 .section .intro {
   margin: 0;
-  padding: 32px var(--gutter) 36px;
-  max-width: calc(615px + var(--gutter) * 2);
-  min-height: clamp(125px, 16.45svh, 160px);
-  font-size: clamp(16px, 1.25vw, 18px);
+  padding: 2rem var(--gutter) 2.25rem;
+  max-width: calc(38.4375rem + var(--gutter) * 2);
+  min-height: clamp(7.8125rem, 16.45svh, 10rem);
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
   line-height: 1.5;
 }
 
@@ -25,7 +25,7 @@
   top: 0;
   isolation: isolate;
   display: grid;
-  grid-template-rows: clamp(80px, 13.222svh, 119px) minmax(0, 1fr);
+  grid-template-rows: clamp(5rem, 13.222svh, 7.4375rem) minmax(0, 1fr);
   height: 100svh;
   overflow: clip;
   background: #000;
@@ -65,7 +65,7 @@
   display: flex;
   align-items: stretch;
   justify-content: space-between;
-  gap: 28px;
+  gap: 1.75rem;
   overflow-x: auto;
   scrollbar-width: none;
   padding-inline: var(--gutter);
@@ -79,7 +79,7 @@
   border: 0;
   padding: 0;
   font: inherit;
-  font-size: clamp(14px, 1.11vw, 16px);
+  font-size: clamp(0.875rem, 1.11vw, 1rem);
   white-space: nowrap;
 }
 
@@ -112,16 +112,16 @@
 }
 
 .details h3 {
-  margin: 0 0 14px;
-  font-size: clamp(26px, 2.2222vw, 36px);
+  margin: 0 0 0.875rem;
+  font-size: clamp(1.625rem, 2.2222vw, 2.25rem);
   font-weight: 500;
   line-height: 1.15;
 }
 
 .details p {
-  max-width: 355px;
+  max-width: 22.1875rem;
   margin: 0;
-  font-size: clamp(14px, 1.1111vw, 16px);
+  font-size: clamp(0.875rem, 1.1111vw, 1rem);
   line-height: 1.5;
 }
 
@@ -132,17 +132,17 @@
 }
 
 .learn:focus-visible {
-  outline-offset: -4px;
+  outline-offset: -0.25rem;
 }
 
 .learnText {
   position: absolute;
-  top: clamp(170px, 27.8svh, 250px);
+  top: clamp(10.625rem, 27.8svh, 15.625rem);
   left: var(--gutter);
-  padding: 8px 12px;
+  padding: 0.5rem 0.75rem;
   background: rgb(0 0 0 / 55%);
   border: 1px solid var(--divider);
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 
 .cursor {
@@ -169,7 +169,7 @@
     transition: opacity .12s ease;
     display: grid;
     place-items: center;
-    width: 100px;
+    width: 6.25rem;
     aspect-ratio: 1;
     border-radius: 50%;
     background: rgb(41 95 18 / 34%);
@@ -182,7 +182,7 @@
   .cursor::before {
     content: "";
     position: absolute;
-    inset: 4px;
+    inset: 0.25rem;
     border: 1px dashed rgb(53 222 18 / 48%);
     border-radius: inherit;
   }
@@ -191,7 +191,7 @@
     width: 62%;
     text-align: center;
     text-transform: uppercase;
-    font-size: 12px;
+    font-size: 0.75rem;
     line-height: 1.15;
   }
 }
@@ -202,7 +202,7 @@
   left: var(--gutter);
   display: flex;
   flex-direction: column;
-  gap: clamp(4px, 1.33svh, 12px);
+  gap: clamp(0.25rem, 1.33svh, 0.75rem);
   max-height: 22%;
   overflow: hidden;
   pointer-events: none;
@@ -210,14 +210,14 @@
 
 .steps i {
   width: 1px;
-  min-height: 4px;
-  height: 12px;
+  min-height: 0.25rem;
+  height: 0.75rem;
   background: #fff;
   transition: height .3s ease;
 }
 
 .steps i[data-active="true"] {
-  height: 48px;
+  height: 3rem;
   background: var(--accent);
 }
 
@@ -230,15 +230,15 @@
 .mobileLearn, .mobileScrollCue { display: none; }
 
 @media (max-width: 991px), (max-height: 520px), (hover: none) {
-  .section { --gutter: clamp(20px, 7.63vw, 48px); }
-  .stage { grid-template-rows: clamp(58px, 8.45svh, 76px) minmax(0, 1fr); }
-  .tabs { justify-content: flex-start; gap: 0; padding-top: 25px; }
-  .tabs button { padding-inline: clamp(16px, 5vw, 28px); border-bottom: 1px solid transparent; }
+  .section { --gutter: clamp(1.25rem, 7.63vw, 3rem); }
+  .stage { grid-template-rows: clamp(3.625rem, 8.45svh, 4.75rem) minmax(0, 1fr); }
+  .tabs { justify-content: flex-start; gap: 0; padding-top: 1.5625rem; }
+  .tabs button { padding-inline: clamp(1rem, 5vw, 1.75rem); border-bottom: 1px solid transparent; }
   .tabs button:first-child { padding-left: 0; }
   .tabs button[aria-selected="true"] { color: #fff; border-bottom-color: var(--accent); }
-  .details { padding: clamp(32px, 5.8svh, 54px) calc(var(--gutter) + 20px) 0 var(--gutter); }
-  .details h3 { font-size: clamp(18px, 3vw, 26px); margin-bottom: 16px; }
-  .details p { max-width: clamp(220px, 65vw, 355px); }
+  .details { padding: clamp(2rem, 5.8svh, 3.375rem) calc(var(--gutter) + 1.25rem) 0 var(--gutter); }
+  .details h3 { font-size: clamp(1.125rem, 3vw, 1.625rem); margin-bottom: 1rem; }
+  .details p { max-width: clamp(13.75rem, 65vw, 22.1875rem); }
   .overlay {
     background: linear-gradient(to bottom, #000 0%, #000 12%, rgb(0 0 0 / 56%) 29%, transparent 54%, transparent 82%, rgb(0 0 0 / 25%));
   }
@@ -247,30 +247,30 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    min-height: 45px;
-    margin-top: 24px;
-    padding: 8px 23px;
+    gap: 0.3125rem;
+    min-height: 2.8125rem;
+    margin-top: 1.5rem;
+    padding: 0.5rem 1.4375rem;
     width: max-content;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 600;
     text-decoration: none;
   }
   .steps {
-    top: calc(clamp(58px, 8.45svh, 76px) + clamp(32px, 5.8svh, 54px));
+    top: calc(clamp(3.625rem, 8.45svh, 4.75rem) + clamp(2rem, 5.8svh, 3.375rem));
     bottom: auto;
     right: var(--gutter);
     left: auto;
   }
   .mobileScrollCue {
     position: absolute;
-    bottom: max(20px, 4.45svh, env(safe-area-inset-bottom));
+    bottom: max(1.25rem, 4.45svh, env(safe-area-inset-bottom));
     left: 50%;
     translate: -50% 0;
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
+    width: 2.75rem;
+    height: 2.75rem;
     padding: 0;
     border: 0;
     background: transparent;
@@ -295,10 +295,10 @@
 
 @media (max-height: 500px) {
   .track { height: auto; }
-  .stage { position: relative; height: auto; grid-template-rows: minmax(52px, auto) auto; }
+  .stage { position: relative; height: auto; grid-template-rows: minmax(3.25rem, auto) auto; }
   .panel:not([hidden]) { position: relative; }
-  .details { padding-bottom: 48px; }
-  .learnText { top: auto; bottom: 16px; }
+  .details { padding-bottom: 3rem; }
+  .learnText { top: auto; bottom: 1rem; }
   .background + .background { clip-path: none; }
   .background[data-active="false"] { visibility: hidden; }
   .steps, .scrollCue, .mobileScrollCue { display: none; }

@@ -95,9 +95,9 @@ export function createPaperRenderer(canvas: HTMLCanvasElement, imageSources: str
     // The desktop stage is the card rectangle. The canvas extends above and below
     // it so the neighboring cards can still curl outside that rectangle.
     const frontHeight = mobile
-      ? Math.min(layout.width * .92 / (3 / 4) / layout.height, .86)
+      ? Math.min(layout.width * .92 / (7 / 5) / layout.height, .86)
       : Math.min(1, (stage?.clientHeight || layout.height) / layout.height);
-    const cardWidth = mobile ? Math.min(.92, frontHeight * layout.height * (3 / 4) / layout.width) : 1;
+    const cardWidth = mobile ? Math.min(.92, frontHeight * layout.height * (7 / 5) / layout.width) : 1;
     const nextSignature = `${mobile}:${cardWidth.toFixed(5)}:${frontHeight.toFixed(5)}`;
     if (signature !== nextSignature) {
       signature = nextSignature;
