@@ -1,0 +1,6053 @@
+[
+  {
+    "fields": [
+      {
+        "initialValue": {
+          "heroTitle": "An independent, culture-led design studio",
+          "heroMobileTitle": "An independent, culture-led design studio",
+          "heroDescription": "From strategy to identity. Across spaces, screens and campaigns.",
+          "heroAction": "Get in Touch",
+          "heroMobileAction": "Get in Touch",
+          "heroActionDestination": "/contact",
+          "showcaseIntroduction": "A closer look at a few recent projects, handpicked by the team at Izart Studio.",
+          "aboutHeading": "About Izart",
+          "aboutIntroduction": "At Izart Studio, brand strategy shapes the visual identities, packaging and retail spaces we design. Our completely in-house team in New Delhi designs and develops websites and e-commerce stores, creates launch campaigns, and produces original content series.",
+          "brandIdentityTitle": "Brand Identity",
+          "brandIdentityDescription": "We turn brand strategy into a visual identity and tone of voice, from the shape of your logo to the colours, typography and language on your packaging.",
+          "spatialDesignTitle": "Spatial Design",
+          "spatialDesignDescription": "We bring brand identities into retail spaces and exhibitions through signage, wayfinding and environmental graphics that guide what visitors see and where they go next.",
+          "digitalEcosystemTitle": "Digital Ecosystem",
+          "digitalEcosystemDescription": "We design and develop websites, Shopify stores and digital product interfaces around what people come to do, whether they’re exploring a portfolio or choosing a product.",
+          "contentIpsTitle": "Content IPs",
+          "contentIpsDescription": "We create original content series with a format people recognise from one episode to the next. That includes the concept, casting, scripts and production style.",
+          "brandLaunchTitle": "Brand Launch & Campaigns",
+          "brandLaunchDescription": "We build launch campaigns around one idea and plan how it unfolds, from the first teaser and brand film to social content and on-ground activations.",
+          "studioStatement": "We started Izart to bring brand strategy and design into the same room. The people who study a brand’s audience and its place in culture work alongside the people who shape its identity, packaging and digital presence. That relationship continues after launch, whether we’re directing the next campaign or training an in-house team to carry the brand forward.",
+          "bridgeFrom": "From",
+          "bridgePoint": "Point",
+          "bridgeTo": "To",
+          "bridgePixel": "Pixel",
+          "scrollDown": "Scroll down",
+          "projectsLabel": "Projects",
+          "projectsValue": "140+",
+          "clientsLabel": "Clients",
+          "clientsValue": "80+",
+          "partnershipsLabel": "Partnerships",
+          "partnershipsValue": "15+",
+          "experienceLabel": "Years of Experience",
+          "experienceValue": "5+"
+        },
+        "fields": [
+          {
+            "rows": 2,
+            "name": "heroTitle",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "heroMobileTitle",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "heroDescription",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "heroAction",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "heroMobileAction",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "heroActionDestination",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "showcaseIntroduction",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "aboutHeading",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "aboutIntroduction",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "brandIdentityTitle",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "brandIdentityDescription",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "spatialDesignTitle",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "spatialDesignDescription",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "digitalEcosystemTitle",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "digitalEcosystemDescription",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "contentIpsTitle",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "contentIpsDescription",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "brandLaunchTitle",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "brandLaunchDescription",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "studioStatement",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "bridgeFrom",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "bridgePoint",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "bridgeTo",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "bridgePixel",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "scrollDown",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "projectsLabel",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "projectsValue",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "clientsLabel",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "clientsValue",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "partnershipsLabel",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "partnershipsValue",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "experienceLabel",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "experienceValue",
+            "type": "text"
+          }
+        ],
+        "name": "home",
+        "type": "object",
+        "title": "Homepage"
+      },
+      {
+        "initialValue": {
+          "heroTitle": "Brand & digital,\nbuilt to perform",
+          "heroAction": "Explore services",
+          "heroDescription": "From brand strategy and identity to websites, spaces, content and campaigns.",
+          "offeringsHeading": "Services",
+          "offeringsIntroduction": "Branding and digital design that drives impact. We create cohesive identities and optimized interfaces that help businesses stand out and grow.",
+          "processHeading": "Our Process",
+          "outcomeHeading": "Where we come in",
+          "outcomeSummary": "We specialize in crafting unique brands and delivering seamless experiences that empower businesses to effectively differentiate themselves. Our goal is to help them engage meaningfully with their audiences while successfully expanding across diverse markets.",
+          "outcomeBenefit": "We create unique brands and seamless experiences that empower businesses to differentiate themselves, engage meaningfully with their audiences, and expand successfully across various markets.",
+          "outcomeTakeawayHeading": "What you take away",
+          "outcomeTakeaway": "A clearly defined brand position, along with a distinctive identity system, creates a cohesive experience across both digital and physical touchpoints. Additionally, adaptable brand assets are essential, ensuring that they are prepared for whatever comes next.",
+          "faqHeading": "Frequently Asked\nQuestions",
+          "landingFaqQuestion1": "What branding services does Izart Studio offer?",
+          "landingFaqAnswer1": "Izart works across brand strategy, naming, visual identity, packaging, spatial design, website design and development, branded content and campaigns. You can bring us a focused brief, such as a new website for an established brand, or work with us from the first positioning decision through to launch.",
+          "landingFaqQuestion2": "Can you work with our existing brand identity?",
+          "landingFaqAnswer2": "Yes. We start by looking at what customers already recognise and where the current identity is falling short. Sometimes the right brief is a website, a packaging refresh or a campaign built around the identity you have. When the business itself has changed, we can help you reposition the brand and decide which parts of its identity should carry forward.",
+          "landingFaqQuestion3": "Which branding services does a startup need before launch?",
+          "landingFaqAnswer3": "The essentials depend on how your first customers will find you. A consumer product may need a name, packaging and a Shopify store ready on day one. A B2B company may need clear positioning, a visual identity, a website and a sales deck. We help founders decide what deserves investment before launch and what can wait until the business has learned more from its customers.",
+          "landingFaqQuestion4": "Can Izart handle branding and website design together?",
+          "landingFaqAnswer4": "Yes. We develop the brand strategy, identity, website copy, UX and build as one project. Decisions about what the brand stands for guide what visitors see first, how products or services are organised and what the site asks people to do. You can also commission website design and development on its own.",
+          "landingFaqQuestion5": "Can you carry the same brand identity into packaging and retail spaces?",
+          "landingFaqAnswer5": "Yes. On a pack, a shopper needs to recognise the brand, understand the product and distinguish one variant from another. In a store or exhibition space, scale, distance and movement change how people read that same identity. We design the packaging, signage, displays and wayfinding around those different conditions.",
+          "landingFaqQuestion6": "What does a brand launch campaign include?",
+          "landingFaqAnswer6": "We define who needs to hear about the launch, what they should understand and the idea that will introduce it. That shapes the messaging, the choice of channels and the order in which the work goes live. Depending on the brief, we can develop the campaign film, social content, launch website or on-ground activation and direct the rollout alongside your team.",
+          "landingFaqQuestion7": "What is a content IP, and can Izart produce one for an existing brand?",
+          "landingFaqAnswer7": "A content IP is an original format a brand can publish repeatedly. It might be an interview series with a recurring question, a short film format or a social series with a recognisable cast. We develop the premise, scripts, visual treatment and production approach so each instalment feels familiar and gives people a fresh reason to watch.",
+          "landingFaqQuestion8": "How much does a branding project with Izart cost?",
+          "landingFaqAnswer8": "Our typical engagements start at **US$5,000**. The scope of the brief determines the final fee. For a brand identity project, that may include research, positioning, naming and visual identity. If you also need packaging, a website or a launch campaign, we price each part separately in the proposal so you can decide what to commission now and what to phase in later.",
+          "landingFaqQuestion9": "How long does a branding or rebranding project take?",
+          "landingFaqAnswer9": "A full engagement covering brand strategy, identity, website and launch typically takes three to six months. A focused brief has a shorter schedule. If you have a fixed launch date, we plan backwards from it, allowing for decisions and dependencies such as naming approval, packaging print deadlines or website testing.",
+          "landingFaqQuestion10": "Can Izart work with our in-house team on an ongoing creative retainer?",
+          "landingFaqAnswer10": "Yes. We can stay involved after launch as a creative partner, directing campaigns, developing content, extending packaging ranges or building new pages as the business grows. If your team handles day-to-day execution, the retainer can focus on creative direction and reviews, with Izart involved in the decisions where a studio perspective is most useful.",
+          "showcaseHeading": "Selected work",
+          "showcaseAction": "View All Work",
+          "showcaseIntroduction": "Inside selected Izart projects, from the first brief to the final design.",
+          "latestWorkIntroduction": "Every project is a chance to try something new. Look at something with a fresh perspective. Do something for the first time.",
+          "websiteDesignTitle": "Website Design",
+          "websiteDesignDescription": "Define a distinct visual and verbal system that makes your brand instantly recognizable.",
+          "websiteDevelopmentTitle": "Website Development",
+          "websiteDevelopmentDescription": "Design high-conversion digital experiences that are intuitive, fast, and visually compelling.",
+          "appDevelopmentTitle": "App Development",
+          "appDevelopmentDescription": "Strategize and execute launches that create momentum, visibility, and measurable impact.",
+          "defaultFaqQuestion1": "Do I need years of experience to apply?",
+          "defaultFaqAnswer1": "The foundation of every brand system. We design logos and visual marks that are distinctive, scalable, and built to hold equity over time - not just look good in a pitch deck.",
+          "defaultFaqQuestion2": "What kind of people usually do well here?",
+          "defaultFaqQuestion3": "Is the work fully remote?",
+          "defaultFaqQuestion4": "What kind of projects would I work on?",
+          "defaultFaqQuestion5": "What do you look for in portfolios?",
+          "defaultFaqAnswer2": "Details for this question are coming soon.",
+          "defaultFaqAnswer3": "Details for this question are coming soon.",
+          "defaultFaqAnswer4": "Details for this question are coming soon.",
+          "defaultFaqAnswer5": "Details for this question are coming soon."
+        },
+        "fields": [
+          {
+            "rows": 2,
+            "name": "heroTitle",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "heroAction",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "heroDescription",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "offeringsHeading",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "offeringsIntroduction",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "processHeading",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "outcomeHeading",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "outcomeSummary",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "outcomeBenefit",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "outcomeTakeawayHeading",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "outcomeTakeaway",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "faqHeading",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "landingFaqQuestion1",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "landingFaqAnswer1",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "landingFaqQuestion2",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "landingFaqAnswer2",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "landingFaqQuestion3",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "landingFaqAnswer3",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "landingFaqQuestion4",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "landingFaqAnswer4",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "landingFaqQuestion5",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "landingFaqAnswer5",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "landingFaqQuestion6",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "landingFaqAnswer6",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "landingFaqQuestion7",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "landingFaqAnswer7",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "landingFaqQuestion8",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "landingFaqAnswer8",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "landingFaqQuestion9",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "landingFaqAnswer9",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "landingFaqQuestion10",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "landingFaqAnswer10",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "showcaseHeading",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "showcaseAction",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "showcaseIntroduction",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "latestWorkIntroduction",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "websiteDesignTitle",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "websiteDesignDescription",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "websiteDevelopmentTitle",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "websiteDevelopmentDescription",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "appDevelopmentTitle",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "appDevelopmentDescription",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "defaultFaqQuestion1",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "defaultFaqAnswer1",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "defaultFaqQuestion2",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "defaultFaqQuestion3",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "defaultFaqQuestion4",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "defaultFaqQuestion5",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "defaultFaqAnswer2",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "defaultFaqAnswer3",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "defaultFaqAnswer4",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "defaultFaqAnswer5",
+            "type": "text"
+          }
+        ],
+        "name": "services",
+        "type": "object",
+        "title": "Services and shared sections"
+      },
+      {
+        "initialValue": {
+          "pageTitle": "Send us your",
+          "pageTitleAccent": "blueprint",
+          "pageIntroduction": "A rough idea, a half-finished deck or a full brief: all of it is a good place to start. Tell us what you’re building and we’ll take it from there.",
+          "sectionTitle": "Have a cool idea?",
+          "sectionTitleSecondLine": "Let’s collaborate",
+          "namePlaceholder": "What’s your name?",
+          "emailPlaceholder": "What’s your email address?",
+          "phonePlaceholder": "Phone number",
+          "websitePlaceholder": "Current website URL",
+          "briefPlaceholder": "What’s your brief?",
+          "servicesQuestion": "What services do you need?",
+          "budgetQuestion": "What’s your budget?",
+          "referralQuestion": "Where did you hear about us?",
+          "submit": "Submit Form →",
+          "sending": "Sending…",
+          "success": "Thank you — we’ll be in touch soon.",
+          "error": "Unable to send your enquiry.",
+          "brandingOption": "Branding & Strategy",
+          "uiUxOption": "UI UX Design",
+          "webOption": "Web Design & Development",
+          "commerceOption": "E-Commerce",
+          "campaignOption": "Campaign Planning",
+          "budgetOne": "0 - $2,000",
+          "budgetTwo": "$2,000 - $6,000",
+          "budgetThree": "$6,000 - $8,000",
+          "budgetFour": "$8,000+",
+          "behanceOption": "Behance",
+          "linkedinOption": "LinkedIn",
+          "instagramOption": "Instagram",
+          "googleOption": "Google Search",
+          "twitterOption": "X / Twitter"
+        },
+        "fields": [
+          {
+            "rows": 2,
+            "name": "pageTitle",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "pageTitleAccent",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "pageIntroduction",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "sectionTitle",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "sectionTitleSecondLine",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "namePlaceholder",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "emailPlaceholder",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "phonePlaceholder",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "websitePlaceholder",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "briefPlaceholder",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "servicesQuestion",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "budgetQuestion",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "referralQuestion",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "submit",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "sending",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "success",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "error",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "brandingOption",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "uiUxOption",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "webOption",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "commerceOption",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "campaignOption",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "budgetOne",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "budgetTwo",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "budgetThree",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "budgetFour",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "behanceOption",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "linkedinOption",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "instagramOption",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "googleOption",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "twitterOption",
+            "type": "text"
+          }
+        ],
+        "name": "contact",
+        "type": "object",
+        "title": "Contact page and form"
+      },
+      {
+        "initialValue": {
+          "tableOfContents": "Table of Contents",
+          "about": "About Us",
+          "team": "The Team",
+          "responsibilities": "What You’ll Do",
+          "requirements": "Job Requirements",
+          "apply": "Apply Now",
+          "back": "Back to careers",
+          "openings": "Open roles",
+          "role": "Role",
+          "workType": "Work type",
+          "experience": "Experience",
+          "location": "Location",
+          "applicationIntroBeforeEmail": "If this sounds like the kind of place you want to be, send us your portfolio at",
+          "applicationIntroAfterEmail": "along with a short note on how you think about your work. The note matters as much as the portfolio. We look at how you approach problems more than anything else, and tools and formats matter less than clarity of intent.",
+          "applicationPortfolio": "*Portfolio link",
+          "applicationMotivation": "Why do you want to work with us?",
+          "applicationSubmit": "Submit Application",
+          "applicationSubmitting": "Submitting…",
+          "applicationSuccess": "Thank you! Your application has been submitted.",
+          "applicationError": "Unable to submit your application. Please try again."
+        },
+        "fields": [
+          {
+            "rows": 2,
+            "name": "tableOfContents",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "about",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "team",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "responsibilities",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "requirements",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "apply",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "back",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "openings",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "role",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "workType",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "experience",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "location",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "applicationIntroBeforeEmail",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "applicationIntroAfterEmail",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "applicationPortfolio",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "applicationMotivation",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "applicationSubmit",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "applicationSubmitting",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "applicationSuccess",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "applicationError",
+            "type": "text"
+          }
+        ],
+        "name": "careers",
+        "type": "object",
+        "title": "Careers and application form"
+      },
+      {
+        "initialValue": {
+          "services": "Services",
+          "industries": "Industries",
+          "resources": "Resources",
+          "portfolio": "Portfolio",
+          "careers": "Careers",
+          "manifesto": "Manifesto",
+          "playground": "Playground",
+          "quote": "Get Quote",
+          "back": "Menu",
+          "viewAll": "View All",
+          "latestProject": "Latest Project",
+          "viewProject": "View Project",
+          "menuOpen": "Open menu",
+          "menuClose": "Close menu",
+          "overview": "Overview",
+          "branding": "Branding",
+          "digitalEcosystem": "Digital Ecosystem",
+          "websiteDesign": "Website Design",
+          "webflowDevelopment": "Webflow Development",
+          "mobileWebsiteDevelopment": "Website Development",
+          "appDevelopment": "App Development",
+          "brandGrowth": "Brand Growth",
+          "campaignStrategy": "Campaign Strategy",
+          "socialMedia": "Social Media",
+          "contentSystems": "Content Systems",
+          "brandLaunch": "Brand Launch & Campaign Planning",
+          "launchStrategy": "Launch Strategy",
+          "creativeCampaigns": "Creative Campaigns",
+          "spatialDesign": "Spatial Design",
+          "retailDesign": "Retail Design",
+          "exhibitionDesign": "Exhibition Design",
+          "consumerBrands": "Consumer Brands",
+          "technology": "Technology",
+          "realEstate": "Real Estate",
+          "hospitality": "Hospitality",
+          "insights": "Insights",
+          "caseStudies": "Case Studies",
+          "authors": "Authors"
+        },
+        "fields": [
+          {
+            "rows": 2,
+            "name": "services",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "industries",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "resources",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "portfolio",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "careers",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "manifesto",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "playground",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "quote",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "back",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "viewAll",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "latestProject",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "viewProject",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "menuOpen",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "menuClose",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "overview",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "branding",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "digitalEcosystem",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "websiteDesign",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "webflowDevelopment",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "mobileWebsiteDevelopment",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "appDevelopment",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "brandGrowth",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "campaignStrategy",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "socialMedia",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "contentSystems",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "brandLaunch",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "launchStrategy",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "creativeCampaigns",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "spatialDesign",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "retailDesign",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "exhibitionDesign",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "consumerBrands",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "technology",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "realEstate",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "hospitality",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "insights",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "caseStudies",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "authors",
+            "type": "text"
+          }
+        ],
+        "name": "navigation",
+        "type": "object"
+      },
+      {
+        "initialValue": {
+          "phone": "+91-97111 06474",
+          "email": "operations@izart.in",
+          "address": "B-40, Vasant Kunj, Sector D,\nNew Delhi 110070",
+          "quickLinks": "Quick Links",
+          "studioHeading": "Studio / 01",
+          "exploreHeading": "Explore / 02",
+          "discoverHeading": "Discover / 03",
+          "connectHeading": "Connect / 04",
+          "about": "About",
+          "services": "Services",
+          "industries": "Industries",
+          "work": "Work",
+          "contact": "Contact",
+          "authors": "Authors",
+          "careers": "Careers",
+          "blog": "Blog",
+          "legal": "© Izart Content PVT LTD.",
+          "privacy": "Privacy",
+          "terms": "Terms"
+        },
+        "fields": [
+          {
+            "rows": 2,
+            "name": "phone",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "email",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "address",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "quickLinks",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "studioHeading",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "exploreHeading",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "discoverHeading",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "connectHeading",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "about",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "services",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "industries",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "work",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "contact",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "authors",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "careers",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "blog",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "legal",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "privacy",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "terms",
+            "type": "text"
+          }
+        ],
+        "name": "footer",
+        "type": "object"
+      },
+      {
+        "initialValue": {
+          "services": "Services",
+          "allServices": "All Services",
+          "industry": "Industry",
+          "allIndustries": "All Industries",
+          "clear": "Clear ×",
+          "empty": "No projects match these filters."
+        },
+        "fields": [
+          {
+            "rows": 2,
+            "name": "services",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "allServices",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "industry",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "allIndustries",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "clear",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "empty",
+            "type": "text"
+          }
+        ],
+        "name": "portfolio",
+        "type": "object"
+      },
+      {
+        "initialValue": {
+          "heroDescription": "We design identities, websites and experiences for brands across eight industries.",
+          "problemHeading": "The Problem",
+          "contactAction": "Make Yours Stand Out",
+          "findingsHeading": "What We Found",
+          "findingsSource": "Source"
+        },
+        "fields": [
+          {
+            "rows": 2,
+            "name": "heroDescription",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "problemHeading",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "contactAction",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "findingsHeading",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "findingsSource",
+            "type": "text"
+          }
+        ],
+        "name": "industries",
+        "type": "object"
+      },
+      {
+        "initialValue": {
+          "heading": "BLOG",
+          "introduction": "At our design agency, we believe in the power of storytelling through design.\nFluid animations enhance the user experience, while our sleek, minimal\ndesign ensures that the products take center stage.",
+          "readMore": "Read More",
+          "previous": "Previous Blogs",
+          "loadMore": "Load More Blogs",
+          "writtenBy": "Written by /",
+          "faqHeading": "Frequently Asked Questions"
+        },
+        "fields": [
+          {
+            "rows": 2,
+            "name": "heading",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "introduction",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "readMore",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "previous",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "loadMore",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "writtenBy",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "faqHeading",
+            "type": "text"
+          }
+        ],
+        "name": "blog",
+        "type": "object"
+      },
+      {
+        "initialValue": {
+          "heading": "Manifesto",
+          "faqHeading": "Frequently asked questions",
+          "paragraph1": "We began Izart Studio with a simple observation. Over the last few decades, brand building had quietly split into two halves. On one side, strategy houses emerged, where the thinking lived: articulate, rigorous, data-backed. On the other, design studios, where the craft lived: visual, tactile, immersive. But these two halves rarely sat in the same room. This meant moving thinking into form without losing either, lived in the space that was rarely occupied.",
+          "paragraph2": "We started Izart to make that space the studio. To bring cultural intelligence and structural craft into the same body of work, designed and engineered together rather than handed across departments. The premise underneath all of it is that a brand that thrives in a longer time horizon is one that reads culture and builds the system to scale in the same breath.",
+          "paragraph3": "We’ve purposely built the studio around talent density rather than headcount. Every person in the room can hold a strategy conversation, an identity decision, and a digital build with equal authority, and every decision of consequence is made by someone who can see the whole picture.",
+          "paragraph4": "Underneath the studio sits a system we keep refining. Every engagement moves through three connected stages. The first is anthropology, where we read what a brand is allowed to mean inside the culture it wants to enter. The second is architecture, where we build the identity, language, and digital systems that hold the meaning at scale. The third is custodianship, where we tend the brand as it begins to operate in the world, through marketing systems, creative governance, cultural signals, and the small daily decisions that keep it behaving like itself. The system was built so the work would be repeatable without becoming formulaic, and to ensure that the depth of thinking survives the demands of production.",
+          "paragraph5": "The brands we like to work with come with their own point of view. They are usually founders and teams who are passionate about what they have built and protective of it in the right ways. They push us. They show up across every stage of the work rather than handing it over and waiting for the file. They have opinions, sometimes inconvenient ones, and they are willing to put those opinions into the room. What we share with them is the conviction that brand-building is the most important conversation a company has about itself, and worth giving the time it asks for.",
+          "paragraph6": "If this feels like a fit for you, we would love to have a conversation with you and structure an architecture that makes success inevitable.",
+          "question1": "Where is Izart based?",
+          "answer1Paragraph1": "Our office is based in Delhi. Our entire team works from the same office to maintain a consistency of output across different streams of operations. We work with clients from all parts of the world with projects completed for ventures across 50+ geographies. Typical engagements run remotely, however we can be on-ground where the work calls for it.",
+          "question2": "What services does Izart Studio Offer?",
+          "answer2Paragraph1": "Izart operates as a full-system studio across the following disciplines.S",
+          "answer2Paragraph2": "trategy and brand: positioning, category framing, naming and narrative, cultural and competitive landscape research.",
+          "answer2Paragraph3": "Design: visual identity systems, packaging, motion, art direction, photography direction.",
+          "answer2Paragraph4": "Digital: web design and build, app interfaces, content systems, and the platforms a brand lives inside.",
+          "answer2Paragraph5": "Marketing systems: launch planning, content strategy, performance creative direction, CXontent IP development and production and the operating systems that keep a brand consistent across teams and channels.",
+          "answer2Paragraph6": "Custodianship: ongoing strategic and creative execution/oversight after launch.",
+          "question3": "How does Izart work with brands on an ongoing basis?",
+          "answer3Paragraph1": "Custodianship is the second half of an Izart engagement, after the brand is live. It is the work of keeping the brand intact as it begins to operate in the world. Custodianship takes one of two shapes, depending on how the client wants to run the brand day to day. The first is direct custodianship. We stay alongside the brand as its ongoing strategic and creative partner, and the relationship runs across both execution and oversight. On the execution side, we continue to design, write, and produce the work as the brand grows: campaign creative, content systems, new touchpoints, launch material, packaging extensions, anything the brand needs in life after launch. On the oversight side, we govern how the brand is operating in the world: marketing systems and rollout, creative direction across internal and partner teams, regular reviews of how the brand is behaving in the market, and the small decisions that compound into either coherence or drift over time. This continues for as long as the brand needs the structure, and ends when the internal team can carry it forward without us. The second is staffing and training. In many cases, brands work with us to develop strategy and visual identity, and prefer to keep the daily execution in-house. Where that is the model, we step in earlier and build the team that will run the brand inside the company. We hire creatives aligned to the role and to the commercial expectations of the company, train them with our own team for two weeks so they internalise the brand system as it was built, and deploy them into the client's workstreams. Monthly check-ins continue for six months afterwards to make sure the handoff settles cleanly. In both shapes, the intent is the same: the brand should behave like itself long after launch, regardless of whose hands are running it day to day.",
+          "question4": "How long does an engagement run?",
+          "answer4Paragraph1": "Engagement lengths depend on the scope. A full brand build, from strategy through identity, digital, and launch, typically runs three to six months. Custodianship, where it follows, runs longer and varies with the pace at which the internal team takes ownership. Many relationships sit at twelve to eighteen months. Some have continued for longer.",
+          "question5": "What kind of ventures does Izart Studio work with?",
+          "answer5Paragraph1": "We work with two kinds of partners. Founders building from an idea, who need a creative and strategic partner from the ground up: to set the meaning, build the identity, and stand up the systems that will carry the brand into its first years.",
+          "answer5Paragraph2": "Established businesses at an inflection point, where what got the brand here will no longer carry it forward. A repositioning, a new sub-brand, a new chapter. The equity already exists; the work is to build on it without losing what made it work in the first place. Across both, the brands we like to work with share a posture. They treat brand as a long-term asset, they are passionate about what they have built, and they show up across every stage of the work rather than handing it off. They have a point of view, and they push us with it.",
+          "question6": "How does Izart charge?",
+          "answer6Paragraph1": "We work on retainers and fixed-scope project fees, depending on the shape of the engagement. We are explicit about scope at the start, and we structure the work in phases so each one delivers something complete rather than partial. Fees are sized to the work, the timeline, and the seniority of the team running it.",
+          "question7": "Do you work for equity?",
+          "answer7Paragraph1": "In select cases, yes. Where the founder profile aligns with our internal investment thesis, we deploy creative capital in exchange for equity rather than fees, in whole or in part. These arrangements are reviewed against the same criteria we would apply to any early-stage bet: the strength of the founder, the shape of the category, and the long-term commercial logic of the brand we would build alongside them."
+        },
+        "fields": [
+          {
+            "rows": 2,
+            "name": "heading",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "faqHeading",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "paragraph1",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "paragraph2",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "paragraph3",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "paragraph4",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "paragraph5",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "paragraph6",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "question1",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "answer1Paragraph1",
+            "type": "text",
+            "title": "Answer 1Paragraph 1"
+          },
+          {
+            "rows": 2,
+            "name": "question2",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "answer2Paragraph1",
+            "type": "text",
+            "title": "Answer 2Paragraph 1"
+          },
+          {
+            "rows": 2,
+            "name": "answer2Paragraph2",
+            "type": "text",
+            "title": "Answer 2Paragraph 2"
+          },
+          {
+            "rows": 2,
+            "name": "answer2Paragraph3",
+            "type": "text",
+            "title": "Answer 2Paragraph 3"
+          },
+          {
+            "rows": 2,
+            "name": "answer2Paragraph4",
+            "type": "text",
+            "title": "Answer 2Paragraph 4"
+          },
+          {
+            "rows": 4,
+            "name": "answer2Paragraph5",
+            "type": "text",
+            "title": "Answer 2Paragraph 5"
+          },
+          {
+            "rows": 2,
+            "name": "answer2Paragraph6",
+            "type": "text",
+            "title": "Answer 2Paragraph 6"
+          },
+          {
+            "rows": 2,
+            "name": "question3",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "answer3Paragraph1",
+            "type": "text",
+            "title": "Answer 3Paragraph 1"
+          },
+          {
+            "rows": 2,
+            "name": "question4",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "answer4Paragraph1",
+            "type": "text",
+            "title": "Answer 4Paragraph 1"
+          },
+          {
+            "rows": 2,
+            "name": "question5",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "answer5Paragraph1",
+            "type": "text",
+            "title": "Answer 5Paragraph 1"
+          },
+          {
+            "rows": 4,
+            "name": "answer5Paragraph2",
+            "type": "text",
+            "title": "Answer 5Paragraph 2"
+          },
+          {
+            "rows": 2,
+            "name": "question6",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "answer6Paragraph1",
+            "type": "text",
+            "title": "Answer 6Paragraph 1"
+          },
+          {
+            "rows": 2,
+            "name": "question7",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "answer7Paragraph1",
+            "type": "text",
+            "title": "Answer 7Paragraph 1"
+          }
+        ],
+        "name": "manifesto",
+        "type": "object"
+      },
+      {
+        "initialValue": {
+          "styledHeading": "The Process",
+          "industryFirstDescription": "Understanding your market, competitors, and positioning gaps.",
+          "step1Title": "Brand Workshop",
+          "step1Description": "Deep alignment with founders on business, audience, and ambition. We surface what the brand needs to mean.",
+          "step1WeekStart": "Week 01",
+          "step1WeekEnd": "Week 02",
+          "step2Title": "Cultural Listening",
+          "step2Description": "Reading the cultural and competitive terrain to find where the brand can stand alone.",
+          "step2WeekStart": "Week 02",
+          "step2WeekEnd": "Week 03",
+          "step3Title": "Brand Strategy",
+          "step3Description": "Locking the brand's positioning, narrative, audience, and the strategic foundation that everything visual will sit on.",
+          "step3WeekStart": "Week 03",
+          "step3WeekEnd": "Week 04",
+          "step4Title": "Visual Directions",
+          "step4Description": "Exploring two to three creative directions in parallel. Each one a distinct, complete answer to the strategy.",
+          "step4WeekStart": "Week 04",
+          "step4WeekEnd": "Week 05",
+          "step5Title": "Identity System",
+          "step5Description": "Building the chosen direction into a full identity: logo suite, type system, colour, visual language, verbal voice.",
+          "step5WeekStart": "Week 05",
+          "step5WeekEnd": "Week 07",
+          "step6Title": "Brand Guidelines + Handoff",
+          "step6Description": "Documentation, brand guidelines, and a design system handover ready for deployment across digital and physical surfaces.",
+          "step6WeekStart": "Week 07",
+          "step6WeekEnd": "Week 08"
+        },
+        "fields": [
+          {
+            "rows": 2,
+            "name": "styledHeading",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "industryFirstDescription",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "step1Title",
+            "type": "text",
+            "title": "Step 1Title"
+          },
+          {
+            "rows": 2,
+            "name": "step1Description",
+            "type": "text",
+            "title": "Step 1Description"
+          },
+          {
+            "rows": 2,
+            "name": "step1WeekStart",
+            "type": "text",
+            "title": "Step 1Week Start"
+          },
+          {
+            "rows": 2,
+            "name": "step1WeekEnd",
+            "type": "text",
+            "title": "Step 1Week End"
+          },
+          {
+            "rows": 2,
+            "name": "step2Title",
+            "type": "text",
+            "title": "Step 2Title"
+          },
+          {
+            "rows": 2,
+            "name": "step2Description",
+            "type": "text",
+            "title": "Step 2Description"
+          },
+          {
+            "rows": 2,
+            "name": "step2WeekStart",
+            "type": "text",
+            "title": "Step 2Week Start"
+          },
+          {
+            "rows": 2,
+            "name": "step2WeekEnd",
+            "type": "text",
+            "title": "Step 2Week End"
+          },
+          {
+            "rows": 2,
+            "name": "step3Title",
+            "type": "text",
+            "title": "Step 3Title"
+          },
+          {
+            "rows": 2,
+            "name": "step3Description",
+            "type": "text",
+            "title": "Step 3Description"
+          },
+          {
+            "rows": 2,
+            "name": "step3WeekStart",
+            "type": "text",
+            "title": "Step 3Week Start"
+          },
+          {
+            "rows": 2,
+            "name": "step3WeekEnd",
+            "type": "text",
+            "title": "Step 3Week End"
+          },
+          {
+            "rows": 2,
+            "name": "step4Title",
+            "type": "text",
+            "title": "Step 4Title"
+          },
+          {
+            "rows": 2,
+            "name": "step4Description",
+            "type": "text",
+            "title": "Step 4Description"
+          },
+          {
+            "rows": 2,
+            "name": "step4WeekStart",
+            "type": "text",
+            "title": "Step 4Week Start"
+          },
+          {
+            "rows": 2,
+            "name": "step4WeekEnd",
+            "type": "text",
+            "title": "Step 4Week End"
+          },
+          {
+            "rows": 2,
+            "name": "step5Title",
+            "type": "text",
+            "title": "Step 5Title"
+          },
+          {
+            "rows": 2,
+            "name": "step5Description",
+            "type": "text",
+            "title": "Step 5Description"
+          },
+          {
+            "rows": 2,
+            "name": "step5WeekStart",
+            "type": "text",
+            "title": "Step 5Week Start"
+          },
+          {
+            "rows": 2,
+            "name": "step5WeekEnd",
+            "type": "text",
+            "title": "Step 5Week End"
+          },
+          {
+            "rows": 2,
+            "name": "step6Title",
+            "type": "text",
+            "title": "Step 6Title"
+          },
+          {
+            "rows": 2,
+            "name": "step6Description",
+            "type": "text",
+            "title": "Step 6Description"
+          },
+          {
+            "rows": 2,
+            "name": "step6WeekStart",
+            "type": "text",
+            "title": "Step 6Week Start"
+          },
+          {
+            "rows": 2,
+            "name": "step6WeekEnd",
+            "type": "text",
+            "title": "Step 6Week End"
+          }
+        ],
+        "name": "process",
+        "type": "object",
+        "title": "Our Process"
+      },
+      {
+        "initialValue": {
+          "heading": "How we work",
+          "introduction": "At Izart, the people who help shape the brief stay close to the work. You’ll hear directly from the team making it, with a clear view of what we recommend and why.",
+          "firstTitle": "Shaping the brief",
+          "firstDescription": "We start with what you know about your business, then look at how people discover, choose and use brands in your category. Together, we decide what the work needs to change and what’s worth keeping.",
+          "secondTitle": "Choosing a direction",
+          "secondDescription": "We show you how a recommendation would work in practice. For a brand identity, that could mean seeing it on the pack and the shelf. For a campaign, it could mean hearing the idea as a script. You have something concrete to judge before committing to a direction.",
+          "thirdTitle": "Launch and beyond",
+          "thirdDescription": "We agree early on who will carry the work forward. If it’s your in-house team, we build the tools and train the people who’ll use them. If you need an ongoing creative partner, we can stay involved in the campaigns, content and releases that follow."
+        },
+        "fields": [
+          {
+            "rows": 2,
+            "name": "heading",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "introduction",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "firstTitle",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "firstDescription",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "secondTitle",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "secondDescription",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "thirdTitle",
+            "type": "text"
+          },
+          {
+            "rows": 4,
+            "name": "thirdDescription",
+            "type": "text"
+          }
+        ],
+        "name": "whyUs",
+        "type": "object",
+        "title": "How we work"
+      },
+      {
+        "initialValue": {
+          "skipLink": "Skip to content",
+          "notFound": "Page not found",
+          "returnHome": "Return home"
+        },
+        "fields": [
+          {
+            "rows": 2,
+            "name": "skipLink",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "notFound",
+            "type": "text"
+          },
+          {
+            "rows": 2,
+            "name": "returnHome",
+            "type": "text"
+          }
+        ],
+        "name": "utility",
+        "type": "object",
+        "title": "Utility pages"
+      }
+    ],
+    "name": "siteCopy",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "max",
+                "constraint": 15
+              }
+            ]
+          }
+        ],
+        "description": "Drag to order the opening composition. Up to 15 cards are placed near the starting angle. Visible cards vary by screen.",
+        "of": [
+          {
+            "initialValue": {
+              "ratio": "original"
+            },
+            "fields": [
+              {
+                "options": {
+                  "list": [
+                    {
+                      "title": "Original ratio",
+                      "value": "original"
+                    },
+                    {
+                      "title": "1:1",
+                      "value": "1:1"
+                    },
+                    {
+                      "title": "4:5",
+                      "value": "4:5"
+                    },
+                    {
+                      "title": "3:4",
+                      "value": "3:4"
+                    },
+                    {
+                      "title": "2:3",
+                      "value": "2:3"
+                    },
+                    {
+                      "title": "5:4",
+                      "value": "5:4"
+                    },
+                    {
+                      "title": "4:3",
+                      "value": "4:3"
+                    },
+                    {
+                      "title": "3:2",
+                      "value": "3:2"
+                    },
+                    {
+                      "title": "16:9",
+                      "value": "16:9"
+                    }
+                  ]
+                },
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "valid",
+                        "constraint": [
+                          "original",
+                          "1:1",
+                          "4:5",
+                          "3:4",
+                          "2:3",
+                          "5:4",
+                          "4:3",
+                          "3:2",
+                          "16:9"
+                        ]
+                      },
+                      {
+                        "flag": "custom"
+                      }
+                    ]
+                  }
+                ],
+                "description": "Original ratio preserves the uploaded proportions. For a preset, upload a file exported at that ratio.",
+                "name": "ratio",
+                "type": "string",
+                "title": "Upload aspect ratio"
+              }
+            ],
+            "type": "image"
+          }
+        ],
+        "name": "openingImages",
+        "type": "array",
+        "title": "Opening view artwork"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 1
+              }
+            ]
+          }
+        ],
+        "description": "Artwork for the rest of the scene. If opening slots are empty, the first images here fill them.",
+        "of": [
+          {
+            "initialValue": {
+              "ratio": "original"
+            },
+            "fields": [
+              {
+                "options": {
+                  "list": [
+                    {
+                      "title": "Original ratio",
+                      "value": "original"
+                    },
+                    {
+                      "title": "1:1",
+                      "value": "1:1"
+                    },
+                    {
+                      "title": "4:5",
+                      "value": "4:5"
+                    },
+                    {
+                      "title": "3:4",
+                      "value": "3:4"
+                    },
+                    {
+                      "title": "2:3",
+                      "value": "2:3"
+                    },
+                    {
+                      "title": "5:4",
+                      "value": "5:4"
+                    },
+                    {
+                      "title": "4:3",
+                      "value": "4:3"
+                    },
+                    {
+                      "title": "3:2",
+                      "value": "3:2"
+                    },
+                    {
+                      "title": "16:9",
+                      "value": "16:9"
+                    }
+                  ]
+                },
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "valid",
+                        "constraint": [
+                          "original",
+                          "1:1",
+                          "4:5",
+                          "3:4",
+                          "2:3",
+                          "5:4",
+                          "4:3",
+                          "3:2",
+                          "16:9"
+                        ]
+                      },
+                      {
+                        "flag": "custom"
+                      }
+                    ]
+                  }
+                ],
+                "description": "Original ratio preserves the uploaded proportions. For a preset, upload a file exported at that ratio.",
+                "name": "ratio",
+                "type": "string",
+                "title": "Upload aspect ratio"
+              }
+            ],
+            "type": "image"
+          }
+        ],
+        "name": "images",
+        "type": "array",
+        "title": "Scene artwork"
+      }
+    ],
+    "name": "homepageHero",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "initialValue": [
+          {
+            "_key": "projects",
+            "label": "Projects",
+            "value": 76,
+            "suffix": "+"
+          },
+          {
+            "_key": "brands",
+            "label": "Brands",
+            "value": 32,
+            "suffix": "+"
+          },
+          {
+            "_key": "industries",
+            "label": "Industries",
+            "value": 18,
+            "suffix": "+"
+          }
+        ],
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "length",
+                "constraint": 3
+              }
+            ]
+          }
+        ],
+        "of": [
+          {
+            "fields": [
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "label",
+                "type": "string"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "min",
+                        "constraint": 0
+                      }
+                    ]
+                  }
+                ],
+                "name": "value",
+                "type": "number"
+              },
+              {
+                "name": "suffix",
+                "type": "string"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "name": "stats",
+        "type": "array"
+      }
+    ],
+    "name": "outcomeStats",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "rows": 3,
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "title",
+        "type": "text",
+        "title": "Desktop heading"
+      },
+      {
+        "rows": 3,
+        "name": "mobileTitle",
+        "type": "text",
+        "title": "Mobile heading"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "buttonLabel",
+        "type": "string"
+      },
+      {
+        "name": "mobileButtonLabel",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "custom"
+              }
+            ]
+          }
+        ],
+        "name": "buttonHref",
+        "type": "string",
+        "title": "Button link"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "min",
+                "constraint": 1
+              }
+            ]
+          }
+        ],
+        "of": [
+          {
+            "options": {
+              "hotspot": true
+            },
+            "type": "image"
+          }
+        ],
+        "name": "leftImages",
+        "type": "array",
+        "title": "Hero images — first set"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "min",
+                "constraint": 1
+              }
+            ]
+          }
+        ],
+        "of": [
+          {
+            "options": {
+              "hotspot": true
+            },
+            "type": "image"
+          }
+        ],
+        "name": "rightImages",
+        "type": "array",
+        "title": "Hero images — second set"
+      }
+    ],
+    "name": "industriesHero",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "heading",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "intro",
+        "type": "text",
+        "title": "Introduction"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 1
+              },
+              {
+                "flag": "custom"
+              }
+            ]
+          }
+        ],
+        "of": [
+          {
+            "fields": [
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "title",
+                "type": "string"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "regex",
+                        "constraint": {
+                          "pattern": "/^[a-z0-9]+(?:-[a-z0-9]+)*$/",
+                          "invert": false
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "description": "Keep existing values to preserve links.",
+                "name": "slug",
+                "type": "string",
+                "title": "URL segment"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "custom"
+                      }
+                    ]
+                  }
+                ],
+                "of": [
+                  {
+                    "fields": [
+                      {
+                        "validation": [
+                          {
+                            "level": "error",
+                            "rules": [
+                              {
+                                "flag": "presence",
+                                "constraint": "required"
+                              }
+                            ]
+                          }
+                        ],
+                        "name": "title",
+                        "type": "string"
+                      },
+                      {
+                        "validation": [
+                          {
+                            "level": "error",
+                            "rules": [
+                              {
+                                "flag": "presence",
+                                "constraint": "required"
+                              },
+                              {
+                                "flag": "regex",
+                                "constraint": {
+                                  "pattern": "/^[a-z0-9]+(?:-[a-z0-9]+)*$/",
+                                  "invert": false
+                                }
+                              }
+                            ]
+                          }
+                        ],
+                        "description": "Keep existing values to preserve links.",
+                        "name": "slug",
+                        "type": "string",
+                        "title": "URL segment"
+                      }
+                    ],
+                    "type": "object"
+                  }
+                ],
+                "name": "specialties",
+                "type": "array"
+              },
+              {
+                "description": "Upload unframed artwork. The site renders the frame and grid.",
+                "fields": [
+                  {
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "presence",
+                            "constraint": "required"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "alt",
+                    "type": "string",
+                    "title": "Alternative text"
+                  }
+                ],
+                "name": "image",
+                "type": "image",
+                "title": "Right-side artwork"
+              },
+              {
+                "name": "caption",
+                "type": "string",
+                "title": "Artwork heading"
+              },
+              {
+                "name": "description",
+                "type": "text",
+                "title": "Artwork caption"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "name": "groups",
+        "type": "array",
+        "title": "Industry groups — drag to reorder"
+      }
+    ],
+    "name": "industryDirectory",
+    "type": "document",
+    "title": "Industries Directory"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "regex",
+                "constraint": {
+                  "pattern": "/^[a-z0-9]+(?:-[a-z0-9]+)*$/",
+                  "invert": false
+                }
+              },
+              {
+                "flag": "custom"
+              }
+            ]
+          }
+        ],
+        "description": "Use the same URL segment as the specialty in Industries Directory.",
+        "name": "specialty",
+        "type": "string",
+        "title": "Specialty URL slug"
+      },
+      {
+        "description": "Defaults to the industry name. Automatically fits on one line.",
+        "name": "heroIndustryLabel",
+        "type": "string",
+        "title": "Large bottom heading",
+        "fieldset": "hero"
+      },
+      {
+        "rows": 3,
+        "name": "heroTitle",
+        "type": "text",
+        "title": "Small specialty statement",
+        "fieldset": "hero"
+      },
+      {
+        "rows": 3,
+        "initialValue": "Izart Studio\nIndustry expertise",
+        "description": "Each new line is shown as a separate line in the hero.",
+        "name": "heroIndex",
+        "type": "text",
+        "title": "Studio / expertise text",
+        "fieldset": "hero"
+      },
+      {
+        "rows": 3,
+        "initialValue": "Brand strategy\nVisual identity",
+        "description": "Each new line is shown as a separate line in the hero.",
+        "name": "heroDiscipline",
+        "type": "text",
+        "title": "Strategy / identity text",
+        "fieldset": "hero"
+      },
+      {
+        "rows": 3,
+        "initialValue": "Packaging design\nDigital experiences\nBuilt to stand out",
+        "description": "Each new line is shown as a separate line in the hero.",
+        "name": "heroServices",
+        "type": "text",
+        "title": "Services text",
+        "fieldset": "hero"
+      },
+      {
+        "rows": 4,
+        "name": "heroDescription",
+        "type": "text",
+        "title": "Hero description",
+        "fieldset": "hero"
+      },
+      {
+        "initialValue": "Explore this industry",
+        "name": "heroScrollLabel",
+        "type": "string",
+        "title": "Explore label",
+        "fieldset": "hero"
+      },
+      {
+        "initialValue": true,
+        "name": "heroShowFrame",
+        "type": "boolean",
+        "title": "Show white frame",
+        "fieldset": "hero"
+      },
+      {
+        "initialValue": true,
+        "name": "heroShowGrid",
+        "type": "boolean",
+        "title": "Show background grid",
+        "fieldset": "hero"
+      },
+      {
+        "initialValue": true,
+        "name": "heroAnimateBlobs",
+        "type": "boolean",
+        "title": "Animate blobs",
+        "fieldset": "hero"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "max",
+                "constraint": 6
+              }
+            ]
+          }
+        ],
+        "description": "Customize this page’s colors and movement. Positions use percentages of the hero: 0 is left/top, 100 is right/bottom. Each blob drifts to its end position and back. Leave empty to automatically generate 2–4 blobs with flowing irregular shapes, occasional soft connections, dark gaps between groups, and varied colors, sizes, positions, directions and speeds for this page. The arrangement stays consistent on refresh. Skincare keeps the red palette from the reference. Add blobs here to override the generated design.",
+        "of": [
+          {
+            "initialValue": {
+              "color": "#ed0800",
+              "x": 18,
+              "y": 22,
+              "endX": 43,
+              "endY": 40,
+              "size": 60,
+              "stretch": 0.6,
+              "rotation": 25,
+              "blur": 80,
+              "opacity": 0.9,
+              "duration": 16
+            },
+            "fields": [
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "regex",
+                        "constraint": {
+                          "pattern": "/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/",
+                          "name": "hex color",
+                          "invert": false
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "name": "color",
+                "type": "string",
+                "title": "Color (hex)"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "min",
+                        "constraint": -25
+                      },
+                      {
+                        "flag": "max",
+                        "constraint": 125
+                      }
+                    ]
+                  }
+                ],
+                "name": "x",
+                "type": "number",
+                "title": "Start horizontal (%)"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "min",
+                        "constraint": -25
+                      },
+                      {
+                        "flag": "max",
+                        "constraint": 125
+                      }
+                    ]
+                  }
+                ],
+                "name": "y",
+                "type": "number",
+                "title": "Start vertical (%)"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "min",
+                        "constraint": -25
+                      },
+                      {
+                        "flag": "max",
+                        "constraint": 125
+                      }
+                    ]
+                  }
+                ],
+                "name": "endX",
+                "type": "number",
+                "title": "End horizontal (%)"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "min",
+                        "constraint": -25
+                      },
+                      {
+                        "flag": "max",
+                        "constraint": 125
+                      }
+                    ]
+                  }
+                ],
+                "name": "endY",
+                "type": "number",
+                "title": "End vertical (%)"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "min",
+                        "constraint": 10
+                      },
+                      {
+                        "flag": "max",
+                        "constraint": 150
+                      }
+                    ]
+                  }
+                ],
+                "name": "size",
+                "type": "number",
+                "title": "Size (% of longest hero edge)"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "min",
+                        "constraint": 0.35
+                      },
+                      {
+                        "flag": "max",
+                        "constraint": 0.85
+                      }
+                    ]
+                  }
+                ],
+                "description": "Lower values create longer, flowing shapes. Empty uses an elongated default.",
+                "name": "stretch",
+                "type": "number",
+                "title": "Height relative to width"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "min",
+                        "constraint": -180
+                      },
+                      {
+                        "flag": "max",
+                        "constraint": 180
+                      }
+                    ]
+                  }
+                ],
+                "name": "rotation",
+                "type": "number",
+                "title": "Rotation (degrees)"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "min",
+                        "constraint": 0
+                      },
+                      {
+                        "flag": "max",
+                        "constraint": 160
+                      }
+                    ]
+                  }
+                ],
+                "name": "blur",
+                "type": "number",
+                "title": "Blur (px)"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "min",
+                        "constraint": 0
+                      },
+                      {
+                        "flag": "max",
+                        "constraint": 1
+                      }
+                    ]
+                  }
+                ],
+                "name": "opacity",
+                "type": "number",
+                "title": "Opacity (0–1)"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "min",
+                        "constraint": -240
+                      },
+                      {
+                        "flag": "max",
+                        "constraint": 120
+                      }
+                    ]
+                  }
+                ],
+                "description": "Use the same duration and delay on blobs that should move together. Negative values start partway through the motion.",
+                "name": "delay",
+                "type": "number",
+                "title": "Animation delay (seconds)"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "min",
+                        "constraint": 10
+                      },
+                      {
+                        "flag": "max",
+                        "constraint": 120
+                      }
+                    ]
+                  }
+                ],
+                "name": "duration",
+                "type": "number",
+                "title": "Travel time (seconds, one way)"
+              }
+            ],
+            "type": "object",
+            "title": "Blob"
+          }
+        ],
+        "name": "heroBlobs",
+        "type": "array",
+        "title": "Hero background blobs",
+        "fieldset": "hero"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              }
+            ]
+          }
+        ],
+        "description": "Add seven images. The fourth starts in the center card.",
+        "of": [
+          {
+            "options": {
+              "hotspot": true
+            },
+            "fields": [
+              {
+                "name": "alt",
+                "type": "string",
+                "title": "Alternative text"
+              }
+            ],
+            "type": "image"
+          }
+        ],
+        "hidden": true,
+        "name": "heroImages",
+        "type": "array",
+        "title": "Legacy hero images"
+      },
+      {
+        "fields": [
+          {
+            "name": "heading",
+            "type": "string",
+            "title": "Section heading"
+          },
+          {
+            "rows": 4,
+            "description": "Wrap text in **double asterisks** to emphasize it.",
+            "name": "statement",
+            "type": "text",
+            "title": "Main statement"
+          },
+          {
+            "name": "actionLabel",
+            "type": "string",
+            "title": "Contact button label"
+          },
+          {
+            "of": [
+              {
+                "fields": [
+                  {
+                    "name": "title",
+                    "type": "string"
+                  },
+                  {
+                    "rows": 3,
+                    "name": "description",
+                    "type": "text"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "name": "points",
+            "type": "array",
+            "title": "Problem points"
+          }
+        ],
+        "name": "problem",
+        "type": "object",
+        "title": "The Problem"
+      },
+      {
+        "fields": [
+          {
+            "name": "heading",
+            "type": "string",
+            "title": "Section heading"
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "title": "Lead statement"
+          },
+          {
+            "rows": 3,
+            "name": "intro",
+            "type": "text",
+            "title": "Introduction"
+          },
+          {
+            "of": [
+              {
+                "fields": [
+                  {
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "presence",
+                            "constraint": "required"
+                          },
+                          {
+                            "flag": "min",
+                            "constraint": 0
+                          },
+                          {
+                            "flag": "max",
+                            "constraint": 100
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "value",
+                    "type": "number",
+                    "title": "Percentage"
+                  },
+                  {
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "presence",
+                            "constraint": "required"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "description",
+                    "type": "text"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "name": "metrics",
+            "type": "array",
+            "title": "Graph values"
+          },
+          {
+            "rows": 4,
+            "description": "Wrap text in **double asterisks** to emphasize it.",
+            "name": "takeaway",
+            "type": "text"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          }
+        ],
+        "name": "findings",
+        "type": "object",
+        "title": "What We Found"
+      },
+      {
+        "fields": [
+          {
+            "rows": 3,
+            "name": "summary",
+            "type": "text"
+          },
+          {
+            "rows": 3,
+            "name": "benefit",
+            "type": "text"
+          },
+          {
+            "rows": 3,
+            "name": "why",
+            "type": "text",
+            "title": "What you take away"
+          }
+        ],
+        "name": "outcome",
+        "type": "object",
+        "title": "The Outcome"
+      },
+      {
+        "fields": [
+          {
+            "name": "heading",
+            "type": "string"
+          },
+          {
+            "rows": 3,
+            "name": "intro",
+            "type": "text",
+            "title": "Introduction"
+          },
+          {
+            "of": [
+              {
+                "fields": [
+                  {
+                    "name": "title",
+                    "type": "string"
+                  },
+                  {
+                    "rows": 3,
+                    "name": "description",
+                    "type": "text"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "name": "reasons",
+            "type": "array"
+          }
+        ],
+        "name": "whyUs",
+        "type": "object",
+        "title": "How we work"
+      },
+      {
+        "of": [
+          {
+            "fields": [
+              {
+                "name": "question",
+                "type": "string"
+              },
+              {
+                "rows": 3,
+                "name": "answer",
+                "type": "text"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "name": "faqs",
+        "type": "array",
+        "title": "FAQ"
+      }
+    ],
+    "fieldsets": [
+      {
+        "name": "hero",
+        "options": {
+          "collapsible": true,
+          "collapsed": false
+        }
+      }
+    ],
+    "name": "industrySpecialty",
+    "type": "document",
+    "title": "Industry Specialty Pages"
+  },
+  {
+    "fields": [
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Branding",
+              "value": "brand-identity"
+            },
+            {
+              "title": "Digital Ecosystem",
+              "value": "digital-ecosystem"
+            },
+            {
+              "title": "Brand Growth",
+              "value": "brand-growth"
+            },
+            {
+              "title": "Brand Launch & Campaign Planning",
+              "value": "brand-launch"
+            },
+            {
+              "title": "Spatial Design",
+              "value": "spatial-design"
+            },
+            {
+              "title": "Website Design",
+              "value": "website-design"
+            },
+            {
+              "title": "Webflow Development",
+              "value": "webflow-development"
+            },
+            {
+              "title": "App Development",
+              "value": "app-development"
+            },
+            {
+              "title": "Campaign Strategy",
+              "value": "campaign-strategy"
+            },
+            {
+              "title": "Social Media",
+              "value": "social-media"
+            },
+            {
+              "title": "Content Systems",
+              "value": "content-systems"
+            },
+            {
+              "title": "Launch Strategy",
+              "value": "launch-strategy"
+            },
+            {
+              "title": "Creative Campaigns",
+              "value": "creative-campaigns"
+            },
+            {
+              "title": "Retail Design",
+              "value": "retail-design"
+            },
+            {
+              "title": "Exhibition Design",
+              "value": "exhibition-design"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "brand-identity",
+                  "digital-ecosystem",
+                  "brand-growth",
+                  "brand-launch",
+                  "spatial-design",
+                  "website-design",
+                  "webflow-development",
+                  "app-development",
+                  "campaign-strategy",
+                  "social-media",
+                  "content-systems",
+                  "launch-strategy",
+                  "creative-campaigns",
+                  "retail-design",
+                  "exhibition-design"
+                ]
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "custom"
+              }
+            ]
+          }
+        ],
+        "name": "service",
+        "type": "string"
+      },
+      {
+        "name": "title",
+        "type": "string",
+        "title": "Hero heading"
+      },
+      {
+        "rows": 3,
+        "name": "description",
+        "type": "text",
+        "title": "Hero description"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              }
+            ]
+          }
+        ],
+        "description": "Add five images for parent pages or nine for child pages. The middle image appears in the center.",
+        "of": [
+          {
+            "options": {
+              "hotspot": true
+            },
+            "fields": [
+              {
+                "name": "alt",
+                "type": "string",
+                "title": "Alternative text"
+              }
+            ],
+            "type": "image"
+          }
+        ],
+        "name": "heroImages",
+        "type": "array",
+        "title": "Hero images — left to right"
+      },
+      {
+        "description": "Independent content for Digital Ecosystem or Spatial Design. Empty fields use the homepage defaults.",
+        "fields": [
+          {
+            "name": "heading",
+            "type": "string",
+            "title": "Section heading"
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "title": "Introduction"
+          },
+          {
+            "of": [
+              {
+                "fields": [
+                  {
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "presence",
+                            "constraint": "required"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "title",
+                    "type": "string"
+                  },
+                  {
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "presence",
+                            "constraint": "required"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "description",
+                    "type": "text"
+                  },
+                  {
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "presence",
+                            "constraint": "required"
+                          },
+                          {
+                            "flag": "custom"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "href",
+                    "type": "string",
+                    "title": "Learn more destination"
+                  },
+                  {
+                    "options": {
+                      "hotspot": true
+                    },
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "presence",
+                            "constraint": "required"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "image",
+                    "type": "image",
+                    "title": "Desktop poster / fallback"
+                  },
+                  {
+                    "options": {
+                      "hotspot": true
+                    },
+                    "name": "mobileImage",
+                    "type": "image",
+                    "title": "Mobile poster / fallback"
+                  },
+                  {
+                    "options": {
+                      "accept": "video/mp4,video/webm"
+                    },
+                    "name": "video",
+                    "type": "file",
+                    "title": "Desktop video"
+                  },
+                  {
+                    "options": {
+                      "accept": "video/mp4,video/webm"
+                    },
+                    "name": "mobileVideo",
+                    "type": "file",
+                    "title": "Mobile video"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "name": "states",
+            "type": "array",
+            "title": "Service states — drag to reorder"
+          }
+        ],
+        "hidden": "conditional",
+        "name": "showcase",
+        "type": "object",
+        "title": "Our Services showcase"
+      },
+      {
+        "of": [
+          {
+            "fields": [
+              {
+                "name": "weekStart",
+                "type": "string"
+              },
+              {
+                "name": "weekEnd",
+                "type": "string"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "title",
+                "type": "string"
+              },
+              {
+                "rows": 3,
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "max",
+                        "constraint": 9
+                      }
+                    ]
+                  }
+                ],
+                "of": [
+                  {
+                    "options": {
+                      "hotspot": true
+                    },
+                    "fields": [
+                      {
+                        "name": "alt",
+                        "type": "string",
+                        "title": "Alternative text"
+                      }
+                    ],
+                    "type": "image"
+                  }
+                ],
+                "name": "images",
+                "type": "array"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "name": "processSteps",
+        "type": "array",
+        "title": "Our Process"
+      },
+      {
+        "fields": [
+          {
+            "name": "summary",
+            "type": "text"
+          },
+          {
+            "name": "benefit",
+            "type": "text"
+          },
+          {
+            "name": "why",
+            "type": "text",
+            "title": "Why Izart"
+          }
+        ],
+        "name": "outcome",
+        "type": "object",
+        "title": "The Outcome"
+      },
+      {
+        "of": [
+          {
+            "fields": [
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "question",
+                "type": "string"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "answer",
+                "type": "text"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "name": "faqs",
+        "type": "array",
+        "title": "Frequently Asked Questions"
+      }
+    ],
+    "name": "serviceDetailPage",
+    "type": "document",
+    "title": "Service detail pages"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "options": {
+          "source": "name"
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "slug",
+        "type": "slug"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "client",
+        "type": "string"
+      },
+      {
+        "description": "Optional. For example: 2025-26. Leave blank when the year is unknown.",
+        "name": "year",
+        "type": "string"
+      },
+      {
+        "rows": 4,
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "introduction",
+        "type": "text"
+      },
+      {
+        "description": "Transparent logo on the right side of the hero. No automatic crop.",
+        "name": "logo",
+        "type": "image",
+        "title": "Hero logo image"
+      },
+      {
+        "description": "Leave empty to sample the cover automatically. Text is corrected when needed to maintain at least 4.5:1 contrast. Blob colors may be toned down for readability.",
+        "fields": [
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "regex",
+                    "constraint": {
+                      "pattern": "/^#[\\da-fA-F]{6}$/",
+                      "invert": false
+                    }
+                  }
+                ]
+              }
+            ],
+            "description": "Optional hex color, for example #182817. Clear to return to automatic colors.",
+            "name": "portfolioBackground",
+            "type": "string",
+            "title": "Portfolio background"
+          },
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "regex",
+                    "constraint": {
+                      "pattern": "/^#[\\da-fA-F]{6}$/",
+                      "invert": false
+                    }
+                  }
+                ]
+              }
+            ],
+            "description": "Optional hex color, for example #182817. Clear to return to automatic colors.",
+            "name": "blobOne",
+            "type": "string",
+            "title": "First blob color"
+          },
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "regex",
+                    "constraint": {
+                      "pattern": "/^#[\\da-fA-F]{6}$/",
+                      "invert": false
+                    }
+                  }
+                ]
+              }
+            ],
+            "description": "Optional hex color, for example #182817. Clear to return to automatic colors.",
+            "name": "blobTwo",
+            "type": "string",
+            "title": "Second blob color"
+          },
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "regex",
+                    "constraint": {
+                      "pattern": "/^#[\\da-fA-F]{6}$/",
+                      "invert": false
+                    }
+                  }
+                ]
+              }
+            ],
+            "description": "Optional hex color, for example #182817. Clear to return to automatic colors.",
+            "name": "heroBackground",
+            "type": "string",
+            "title": "Inner-page background"
+          },
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "regex",
+                    "constraint": {
+                      "pattern": "/^#[\\da-fA-F]{6}$/",
+                      "invert": false
+                    }
+                  }
+                ]
+              }
+            ],
+            "description": "Optional hex color, for example #182817. Clear to return to automatic colors.",
+            "name": "foreground",
+            "type": "string",
+            "title": "Preferred text color"
+          }
+        ],
+        "name": "colorOverrides",
+        "type": "object",
+        "title": "Cover colors - optional overrides"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 1
+              },
+              {
+                "flag": "max",
+                "constraint": 8
+              }
+            ]
+          }
+        ],
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "services",
+        "type": "array"
+      },
+      {
+        "initialValue": true,
+        "name": "showInProjects",
+        "type": "boolean",
+        "title": "Show in Portfolio (Gallery and Grid)"
+      },
+      {
+        "initialValue": 999,
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "min",
+                "constraint": 0
+              }
+            ]
+          }
+        ],
+        "name": "listingOrder",
+        "type": "number",
+        "title": "Projects page order"
+      },
+      {
+        "options": {
+          "hotspot": true,
+          "metadata": [
+            "palette",
+            "lqip"
+          ]
+        },
+        "description": "Optional cover for Gallery and Grid views. The first case-study image is used when empty.",
+        "name": "listingImage",
+        "type": "image",
+        "title": "Projects page image"
+      },
+      {
+        "fields": [
+          {
+            "name": "alt",
+            "type": "string",
+            "title": "Alternative text"
+          }
+        ],
+        "name": "portfolioGalleryImage",
+        "type": "image",
+        "title": "Portfolio Gallery thumbnail (7:5)"
+      },
+      {
+        "fields": [
+          {
+            "name": "alt",
+            "type": "string",
+            "title": "Alternative text"
+          }
+        ],
+        "name": "portfolioCoverImage",
+        "type": "image",
+        "title": "Portfolio Grid cover (4:5)"
+      },
+      {
+        "description": "Describe the cover artwork for accessibility.",
+        "name": "listingAlt",
+        "type": "string",
+        "title": "Cover image description"
+      },
+      {
+        "rows": 3,
+        "description": "Optional short gallery summary. The project introduction is used when empty.",
+        "name": "listingDescription",
+        "type": "text",
+        "title": "Projects page summary"
+      },
+      {
+        "options": {
+          "layout": "tags"
+        },
+        "description": "Portfolio Industry filter labels, for example Real Estate, Food & Beverage, or Beauty & Wellness.",
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "industries",
+        "type": "array"
+      },
+      {
+        "initialValue": false,
+        "name": "featuredOnHomepage",
+        "type": "boolean",
+        "title": "Show in Homepage showcase"
+      },
+      {
+        "initialValue": false,
+        "description": "Existing projects with this field unset retain their previous visibility.",
+        "name": "featuredOnIndustries",
+        "type": "boolean",
+        "title": "Show in Industries showcase"
+      },
+      {
+        "initialValue": false,
+        "description": "When unset, uses the Industries showcase selection.",
+        "name": "featuredOnIndustrySpecialties",
+        "type": "boolean",
+        "title": "Show in industry specialty showcases"
+      },
+      {
+        "initialValue": false,
+        "description": "When unset, uses the Industries showcase selection.",
+        "name": "featuredOnServices",
+        "type": "boolean",
+        "title": "Show in Services landing showcase"
+      },
+      {
+        "initialValue": false,
+        "description": "When unset, uses the Industries showcase selection.",
+        "name": "featuredOnServiceParents",
+        "type": "boolean",
+        "title": "Show in parent service page showcases"
+      },
+      {
+        "initialValue": false,
+        "description": "When unset, uses the Industries showcase selection.",
+        "name": "featuredOnServiceChildren",
+        "type": "boolean",
+        "title": "Show in child service page showcases"
+      },
+      {
+        "initialValue": true,
+        "description": "Allows this project to appear in recommendations. When unset, follows Portfolio visibility.",
+        "name": "featuredInLatestWork",
+        "type": "boolean",
+        "title": "Show in Latest Work on case study pages"
+      },
+      {
+        "initialValue": false,
+        "description": "The menu shows one project. If multiple projects are enabled, Projects page order determines which one appears. Benicio remains the fallback while its toggle is unset.",
+        "name": "featuredInMenu",
+        "type": "boolean",
+        "title": "Show as featured project in open menu"
+      },
+      {
+        "initialValue": 999,
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "min",
+                "constraint": 0
+              }
+            ]
+          }
+        ],
+        "name": "homepageOrder",
+        "type": "number",
+        "title": "Showcase order"
+      },
+      {
+        "description": "Optional 4:5 portrait for Latest Work cards. Uses the Showcase image when empty.",
+        "name": "latestWorkImage",
+        "type": "image",
+        "title": "Latest Work image"
+      },
+      {
+        "description": "Portrait artwork for the showcase card. The portfolio image is used when empty.",
+        "name": "homepageImage",
+        "type": "image",
+        "title": "Showcase image"
+      },
+      {
+        "options": {
+          "accept": "video/mp4,video/webm"
+        },
+        "description": "Optional muted video displayed while the showcase card is hovered or keyboard-focused.",
+        "name": "homepageHoverVideo",
+        "type": "file",
+        "title": "Showcase hover video"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 1
+              },
+              {
+                "flag": "max",
+                "constraint": 60
+              }
+            ]
+          }
+        ],
+        "description": "Drag to reorder. One full-width image or video per item, up to 60 combined.",
+        "of": [
+          {
+            "type": "imagePanel",
+            "title": "Image"
+          },
+          {
+            "type": "videoPanel",
+            "title": "Video"
+          }
+        ],
+        "name": "media",
+        "type": "array",
+        "title": "Case-study media"
+      },
+      {
+        "fields": [
+          {
+            "initialValue": "Latest Work",
+            "name": "heading",
+            "type": "string"
+          },
+          {
+            "rows": 3,
+            "name": "introduction",
+            "type": "text"
+          },
+          {
+            "description": "Drag to reorder. Leave empty to automatically show the next projects in portfolio order, excluding this project.",
+            "of": [
+              {
+                "to": [
+                  {
+                    "type": "project"
+                  }
+                ],
+                "type": "reference",
+                "title": "Reference to case study"
+              }
+            ],
+            "name": "projects",
+            "type": "array",
+            "title": "Next case studies"
+          }
+        ],
+        "name": "latestWork",
+        "type": "object",
+        "title": "Latest Work after this case study"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "max",
+                "constraint": 12
+              }
+            ]
+          }
+        ],
+        "description": "Editorial content for the slide-up project details view. Drag to reorder.",
+        "of": [
+          {
+            "fields": [
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "title",
+                "type": "string"
+              },
+              {
+                "rows": 6,
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "body",
+                "type": "text"
+              }
+            ],
+            "type": "object",
+            "name": "projectDetail",
+            "title": "Accordion item"
+          }
+        ],
+        "name": "details",
+        "type": "array",
+        "title": "Project details accordion"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "seoTitle",
+        "type": "string"
+      },
+      {
+        "rows": 3,
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "description",
+        "type": "text",
+        "title": "SEO description"
+      },
+      {
+        "name": "socialImage",
+        "type": "image"
+      },
+      {
+        "description": "Accurate description of the sharing image. No visible design changes.",
+        "name": "socialImageAlt",
+        "type": "string",
+        "title": "Social preview image description"
+      },
+      {
+        "description": "Optional actual publication date. Leave empty if unknown; never substitute the import date.",
+        "name": "publishedAt",
+        "type": "datetime",
+        "title": "Case-study first publication date"
+      },
+      {
+        "initialValue": false,
+        "description": "Enable after copy, alt text, assets, and SEO review. The deployment must also allow indexing.",
+        "name": "indexable",
+        "type": "boolean",
+        "title": "Ready for search indexing"
+      }
+    ],
+    "name": "project",
+    "type": "document",
+    "title": "Case study"
+  },
+  {
+    "fields": [
+      {
+        "name": "label",
+        "type": "string",
+        "title": "Editor label"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "description": "Complete composition. Displayed in full, without cropping.",
+        "name": "image",
+        "type": "image"
+      },
+      {
+        "name": "mobileImage",
+        "type": "image",
+        "title": "Optional mobile composition"
+      },
+      {
+        "initialValue": false,
+        "name": "decorative",
+        "type": "boolean"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              }
+            ]
+          }
+        ],
+        "name": "alt",
+        "type": "string",
+        "title": "Image description"
+      },
+      {
+        "description": "Short, accurate name for this visual. Does not add a heading to the design.",
+        "name": "imageTitle",
+        "type": "string",
+        "title": "Image title (metadata)"
+      },
+      {
+        "description": "Describe what the artwork depicts or says. Not displayed as an extra caption; do not add unrelated keywords.",
+        "name": "caption",
+        "type": "string",
+        "title": "Artwork caption (metadata)"
+      },
+      {
+        "description": "Only supply an accurate, approved credit.",
+        "name": "creditText",
+        "type": "string",
+        "title": "Image credit"
+      },
+      {
+        "description": "Actual creator's name; leave blank when unknown.",
+        "name": "creatorName",
+        "type": "string",
+        "title": "Image creator"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "uri",
+                "constraint": {
+                  "options": {
+                    "scheme": [
+                      "/^https$/"
+                    ],
+                    "allowRelative": false,
+                    "relativeOnly": false,
+                    "allowCredentials": false
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "description": "Optional real license page for this image. Do not use the project URL as a placeholder.",
+        "name": "licenseUrl",
+        "type": "url",
+        "title": "License information URL"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "uri",
+                "constraint": {
+                  "options": {
+                    "scheme": [
+                      "/^https$/"
+                    ],
+                    "allowRelative": false,
+                    "relativeOnly": false,
+                    "allowCredentials": false
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "name": "rightsUrl",
+        "type": "url",
+        "title": "Licensing enquiry URL"
+      }
+    ],
+    "name": "imagePanel",
+    "type": "object",
+    "title": "Image"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "options": {
+          "accept": "video/mp4,video/webm"
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              }
+            ]
+          }
+        ],
+        "description": "Use compressed MP4 or WebM for uploaded videos.",
+        "name": "video",
+        "type": "file"
+      },
+      {
+        "rows": 4,
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              }
+            ]
+          }
+        ],
+        "description": "Paste Vimeo’s Share → Embed code or player URL. Vimeo takes precedence over an uploaded file. Set Vimeo playback and captions in Vimeo.",
+        "name": "vimeoEmbed",
+        "type": "text",
+        "title": "Vimeo embed code"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "description": "Match the video's aspect ratio.",
+        "name": "poster",
+        "type": "image"
+      },
+      {
+        "initialValue": "controls",
+        "options": {
+          "list": [
+            {
+              "title": "Play on click",
+              "value": "controls"
+            },
+            {
+              "title": "Muted loop when visible",
+              "value": "loop"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "controls",
+                  "loop"
+                ]
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "mode",
+        "type": "string"
+      },
+      {
+        "options": {
+          "accept": ".vtt"
+        },
+        "description": "English WebVTT captions for speech or meaningful audio.",
+        "name": "captions",
+        "type": "file"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              }
+            ]
+          }
+        ],
+        "description": "Only enable for a prominent project film, not a decorative loop. These fields add metadata without changing the video design.",
+        "fields": [
+          {
+            "initialValue": false,
+            "name": "enabled",
+            "type": "boolean",
+            "title": "Include VideoObject structured data"
+          },
+          {
+            "rows": 3,
+            "name": "description",
+            "type": "text"
+          },
+          {
+            "name": "uploadDate",
+            "type": "datetime",
+            "title": "Actual first publication date"
+          },
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "min",
+                    "constraint": 0
+                  }
+                ]
+              }
+            ],
+            "name": "durationSeconds",
+            "type": "number",
+            "title": "Duration in seconds"
+          }
+        ],
+        "name": "seo",
+        "type": "object",
+        "title": "Video search metadata"
+      }
+    ],
+    "name": "videoPanel",
+    "type": "object",
+    "title": "Video"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 32
+              }
+            ]
+          }
+        ],
+        "description": "Add at least 32 product images for the full perspective sequence. Every image is used; order controls its place around the rotating globe.",
+        "of": [
+          {
+            "fields": [
+              {
+                "options": {
+                  "hotspot": true
+                },
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "image",
+                "type": "image"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "alt",
+                "type": "string"
+              }
+            ],
+            "type": "object",
+            "name": "heroImage"
+          }
+        ],
+        "name": "heroImages",
+        "type": "array",
+        "title": "Hero images"
+      },
+      {
+        "initialValue": [
+          "Beauty & Personal Care",
+          "Food & Beverage",
+          "Fashion & Lifestyle",
+          "Property & Living",
+          "Technology & Education"
+        ],
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "length",
+                "constraint": 5
+              }
+            ]
+          }
+        ],
+        "description": "Five floating industry labels shown between the images. They disappear as the globe forms.",
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "heroLabels",
+        "type": "array",
+        "title": "Hero category labels"
+      }
+    ],
+    "name": "servicesPage",
+    "type": "document",
+    "title": "Services page"
+  },
+  {
+    "fields": [
+      {
+        "rows": 2,
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "heroTitle",
+        "type": "text",
+        "title": "Hero title"
+      },
+      {
+        "rows": 2,
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "heroIntroduction",
+        "type": "text",
+        "title": "Hero introduction"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 5
+              },
+              {
+                "flag": "max",
+                "constraint": 5
+              }
+            ]
+          }
+        ],
+        "description": "The first five images fill the fixed staggered composition. Hotspots control responsive crops.",
+        "of": [
+          {
+            "fields": [
+              {
+                "options": {
+                  "hotspot": true
+                },
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "image",
+                "type": "image"
+              },
+              {
+                "description": "Leave empty only when the image is decorative.",
+                "name": "alt",
+                "type": "string"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "label",
+                "type": "string"
+              }
+            ],
+            "type": "object",
+            "name": "archiveImage"
+          }
+        ],
+        "name": "archiveImages",
+        "type": "array",
+        "title": "Archive images"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "workTitle",
+        "type": "string",
+        "title": "Work heading"
+      },
+      {
+        "rows": 9,
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "workCopy",
+        "type": "text",
+        "title": "Work copy"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "disciplineTitle",
+        "type": "string",
+        "title": "Discipline heading"
+      },
+      {
+        "rows": 6,
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "disciplineCopy",
+        "type": "text",
+        "title": "Discipline copy"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "fields": [
+          {
+            "options": {
+              "hotspot": true
+            },
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              }
+            ],
+            "name": "image",
+            "type": "image"
+          },
+          {
+            "name": "alt",
+            "type": "string"
+          }
+        ],
+        "name": "teamImage",
+        "type": "object",
+        "title": "We are image"
+      },
+      {
+        "description": "Add, remove, and reorder roles. The careers table expands automatically.",
+        "of": [
+          {
+            "fields": [
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "role",
+                "type": "string"
+              },
+              {
+                "options": {
+                  "source": "role"
+                },
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "custom"
+                      },
+                      {
+                        "flag": "custom"
+                      },
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "slug",
+                "type": "slug"
+              },
+              {
+                "description": "Defaults visually to the role, but can be written separately for the inner page.",
+                "name": "heroTitle",
+                "type": "string",
+                "title": "Hero title"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "workType",
+                "type": "string",
+                "title": "Work type"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "experience",
+                "type": "string"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "location",
+                "type": "string"
+              },
+              {
+                "rows": 3,
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "summary",
+                "type": "text"
+              },
+              {
+                "initialValue": "Apply Now",
+                "name": "applyLabel",
+                "type": "string",
+                "title": "Apply button label"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "uri",
+                        "constraint": {
+                          "options": {
+                            "scheme": [
+                              "/^http$/",
+                              "/^https$/",
+                              "/^mailto$/"
+                            ],
+                            "allowRelative": true,
+                            "relativeOnly": false,
+                            "allowCredentials": false
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "name": "applyUrl",
+                "type": "url",
+                "title": "Application URL"
+              },
+              {
+                "initialValue": "ABOUT US",
+                "name": "aboutTitle",
+                "type": "string",
+                "title": "About heading"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "min",
+                        "constraint": 1
+                      }
+                    ]
+                  }
+                ],
+                "of": [
+                  {
+                    "rows": 3,
+                    "type": "text"
+                  }
+                ],
+                "name": "aboutCopy",
+                "type": "array",
+                "title": "About paragraphs"
+              },
+              {
+                "initialValue": "THE TEAM",
+                "name": "teamTitle",
+                "type": "string",
+                "title": "Team heading"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "min",
+                        "constraint": 1
+                      }
+                    ]
+                  }
+                ],
+                "of": [
+                  {
+                    "rows": 3,
+                    "type": "text"
+                  }
+                ],
+                "name": "teamCopy",
+                "type": "array",
+                "title": "Team paragraphs"
+              },
+              {
+                "initialValue": "WHAT YOU’LL DO",
+                "name": "responsibilitiesTitle",
+                "type": "string",
+                "title": "Responsibilities heading"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "min",
+                        "constraint": 1
+                      }
+                    ]
+                  }
+                ],
+                "of": [
+                  {
+                    "type": "string"
+                  }
+                ],
+                "name": "responsibilities",
+                "type": "array"
+              },
+              {
+                "initialValue": "JOB REQUIREMENTS",
+                "name": "requirementsTitle",
+                "type": "string",
+                "title": "Requirements heading"
+              },
+              {
+                "of": [
+                  {
+                    "type": "string"
+                  }
+                ],
+                "name": "requirements",
+                "type": "array"
+              }
+            ],
+            "type": "object",
+            "name": "job"
+          }
+        ],
+        "name": "jobs",
+        "type": "array",
+        "title": "Job postings"
+      }
+    ],
+    "name": "careersPage",
+    "type": "document",
+    "title": "Careers page"
+  },
+  {
+    "fields": [
+      {
+        "initialValue": "Playground",
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 1
+              }
+            ]
+          }
+        ],
+        "description": "Drag to set scroll order. Each genre can have its own looping soundtrack.",
+        "of": [
+          {
+            "fields": [
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "name",
+                "type": "string"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "custom"
+                      },
+                      {
+                        "flag": "custom"
+                      },
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "slug",
+                "type": "slug"
+              },
+              {
+                "initialValue": "#a61b0b",
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "regex",
+                        "constraint": {
+                          "pattern": "/^#[\\da-fA-F]{6}$/",
+                          "invert": false
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "name": "accent",
+                "type": "string",
+                "title": "Scene glow"
+              },
+              {
+                "fields": [
+                  {
+                    "options": {
+                      "accept": "audio/mpeg,.mp3"
+                    },
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "presence",
+                            "constraint": "required"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "audio",
+                    "type": "file",
+                    "title": "MP3 file"
+                  },
+                  {
+                    "name": "title",
+                    "type": "string",
+                    "title": "Track title"
+                  },
+                  {
+                    "name": "artist",
+                    "type": "string",
+                    "title": "Artist credit"
+                  }
+                ],
+                "name": "track",
+                "type": "object",
+                "title": "Soundtrack"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "min",
+                        "constraint": 8
+                      },
+                      {
+                        "flag": "max",
+                        "constraint": 10
+                      }
+                    ]
+                  }
+                ],
+                "description": "Eight to ten cards. Drag to change their place in the cyclic scene.",
+                "of": [
+                  {
+                    "fields": [
+                      {
+                        "validation": [
+                          {
+                            "level": "error",
+                            "rules": [
+                              {
+                                "flag": "presence",
+                                "constraint": "required"
+                              }
+                            ]
+                          }
+                        ],
+                        "name": "title",
+                        "type": "string"
+                      },
+                      {
+                        "initialValue": "2026",
+                        "validation": [
+                          {
+                            "level": "error",
+                            "rules": [
+                              {
+                                "flag": "regex",
+                                "constraint": {
+                                  "pattern": "/^\\d{4}$/",
+                                  "invert": false
+                                }
+                              }
+                            ]
+                          }
+                        ],
+                        "name": "year",
+                        "type": "string"
+                      },
+                      {
+                        "initialValue": "Case study",
+                        "name": "eyebrow",
+                        "type": "string",
+                        "title": "Small label"
+                      },
+                      {
+                        "description": "Optional. Clicking the arrow in the active card opens this project.",
+                        "to": [
+                          {
+                            "type": "project"
+                          }
+                        ],
+                        "name": "project",
+                        "type": "reference",
+                        "title": "Case-study link"
+                      },
+                      {
+                        "options": {
+                          "hotspot": true
+                        },
+                        "validation": [
+                          {
+                            "level": "error",
+                            "rules": [
+                              {
+                                "flag": "presence",
+                                "constraint": "required"
+                              }
+                            ]
+                          }
+                        ],
+                        "name": "image",
+                        "type": "image"
+                      },
+                      {
+                        "validation": [
+                          {
+                            "level": "error",
+                            "rules": [
+                              {
+                                "flag": "presence",
+                                "constraint": "required"
+                              }
+                            ]
+                          }
+                        ],
+                        "name": "alt",
+                        "type": "string",
+                        "title": "Image description"
+                      }
+                    ],
+                    "type": "object",
+                    "name": "playgroundCard",
+                    "title": "Project card"
+                  }
+                ],
+                "name": "cards",
+                "type": "array"
+              }
+            ],
+            "type": "object",
+            "name": "playgroundGenre",
+            "title": "Genre"
+          }
+        ],
+        "name": "genres",
+        "type": "array"
+      },
+      {
+        "initialValue": "Playground — Experimental Work",
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "seoTitle",
+        "type": "string"
+      },
+      {
+        "rows": 3,
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "description",
+        "type": "text",
+        "title": "SEO description"
+      },
+      {
+        "initialValue": false,
+        "name": "indexable",
+        "type": "boolean",
+        "title": "Ready for search indexing"
+      }
+    ],
+    "name": "playgroundPage",
+    "type": "document",
+    "title": "Playground page"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "options": {
+          "source": "title"
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "slug",
+        "type": "slug"
+      },
+      {
+        "description": "Optional. Preserve the established title when updating an existing article.",
+        "name": "seoTitle",
+        "type": "string",
+        "title": "SEO title override"
+      },
+      {
+        "rows": 3,
+        "name": "seoDescription",
+        "type": "text",
+        "title": "SEO description override"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "author",
+        "type": "string"
+      },
+      {
+        "options": {
+          "list": [
+            "News",
+            "Op-Ed"
+          ]
+        },
+        "initialValue": "Op-Ed",
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "News",
+                  "Op-Ed"
+                ]
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "category",
+        "type": "string"
+      },
+      {
+        "name": "topic",
+        "type": "string"
+      },
+      {
+        "rows": 4,
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "excerpt",
+        "type": "text"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "fields": [
+          {
+            "name": "alt",
+            "type": "string"
+          }
+        ],
+        "name": "cover",
+        "type": "image"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "publishedAt",
+        "type": "datetime"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 1
+              }
+            ]
+          }
+        ],
+        "of": [
+          {
+            "fields": [
+              {
+                "options": {
+                  "list": [
+                    "paragraph",
+                    "heading",
+                    "quote",
+                    "image",
+                    "list"
+                  ]
+                },
+                "initialValue": "paragraph",
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "valid",
+                        "constraint": [
+                          "paragraph",
+                          "heading",
+                          "quote",
+                          "image",
+                          "list"
+                        ]
+                      },
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "kind",
+                "type": "string"
+              },
+              {
+                "rows": 5,
+                "name": "text",
+                "type": "text",
+                "title": "Text / image alt text"
+              },
+              {
+                "options": {
+                  "list": [
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "valid",
+                        "constraint": [
+                          2,
+                          3,
+                          4
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "hidden": "conditional",
+                "name": "level",
+                "type": "number",
+                "title": "Heading level"
+              },
+              {
+                "options": {
+                  "hotspot": true
+                },
+                "hidden": "conditional",
+                "name": "image",
+                "type": "image"
+              },
+              {
+                "of": [
+                  {
+                    "type": "string"
+                  }
+                ],
+                "hidden": "conditional",
+                "name": "items",
+                "type": "array"
+              }
+            ],
+            "type": "object",
+            "name": "contentBlock"
+          }
+        ],
+        "name": "body",
+        "type": "array"
+      },
+      {
+        "of": [
+          {
+            "fields": [
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "question",
+                "type": "string"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "answer",
+                "type": "text"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "name": "faqs",
+        "type": "array",
+        "title": "Frequently asked questions"
+      }
+    ],
+    "name": "blogPost",
+    "type": "document",
+    "title": "Blog articles"
+  },
+  {
+    "fields": [
+      {
+        "initialValue": "Projects by Izart Studio",
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "heading",
+        "type": "string",
+        "title": "Page heading"
+      },
+      {
+        "rows": 4,
+        "initialValue": "Brand strategy and identity design, built from the inside out. Every project begins with a point of view and becomes a system the world remembers.",
+        "name": "gridIntroduction",
+        "type": "text",
+        "title": "Grid introduction"
+      },
+      {
+        "initialValue": "Gallery View",
+        "name": "galleryLabel",
+        "type": "string"
+      },
+      {
+        "initialValue": "Grid View",
+        "name": "gridLabel",
+        "type": "string"
+      },
+      {
+        "initialValue": "gallery",
+        "options": {
+          "list": [
+            "gallery",
+            "grid"
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "gallery",
+                  "grid"
+                ]
+              }
+            ]
+          }
+        ],
+        "name": "defaultView",
+        "type": "string"
+      },
+      {
+        "initialValue": true,
+        "name": "showArchive",
+        "type": "boolean",
+        "title": "Show case-study link archive"
+      },
+      {
+        "initialValue": "Explore our case studies",
+        "name": "archiveHeading",
+        "type": "string"
+      },
+      {
+        "description": "Drag projects into order. Other visible projects follow their own order setting.",
+        "of": [
+          {
+            "to": [
+              {
+                "type": "project"
+              }
+            ],
+            "type": "reference",
+            "title": "Reference to case study"
+          }
+        ],
+        "name": "projects",
+        "type": "array",
+        "title": "Optional portfolio order"
+      },
+      {
+        "initialValue": false,
+        "description": "Enable after importing. Local fallback projects then disappear, so unpublishing and deleting in Sanity also removes them from the website.",
+        "name": "useCmsProjects",
+        "type": "boolean",
+        "title": "Manage all projects in Sanity"
+      }
+    ],
+    "name": "portfolioPage",
+    "type": "document",
+    "title": "Portfolio page"
+  },
+  {
+    "fields": [
+      {
+        "initialValue": "Our Services",
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "heading",
+        "type": "string",
+        "title": "Accessible section heading"
+      },
+      {
+        "rows": 3,
+        "initialValue": "At Izart Studio, brand strategy shapes the visual identities, packaging and retail spaces we design. Our completely in-house team in New Delhi designs and develops websites and e-commerce stores, creates launch campaigns, and produces original content series.",
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "introduction",
+        "type": "text"
+      },
+      {
+        "initialValue": "Learn More",
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "learnMoreLabel",
+        "type": "string",
+        "title": "Learn More cursor label"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 1
+              }
+            ]
+          }
+        ],
+        "of": [
+          {
+            "fields": [
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "title",
+                "type": "string"
+              },
+              {
+                "rows": 3,
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "name": "description",
+                "type": "text"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      },
+                      {
+                        "flag": "custom"
+                      }
+                    ]
+                  }
+                ],
+                "description": "Use a relative site path or an HTTPS URL.",
+                "name": "href",
+                "type": "string",
+                "title": "Learn More destination"
+              },
+              {
+                "options": {
+                  "accept": ".svg,image/svg+xml"
+                },
+                "description": "Displayed in its original format when supplied.",
+                "name": "backgroundSvg",
+                "type": "file",
+                "title": "Original SVG background"
+              },
+              {
+                "options": {
+                  "hotspot": true
+                },
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "custom"
+                      }
+                    ]
+                  }
+                ],
+                "name": "background",
+                "type": "image",
+                "title": "Full-screen background"
+              },
+              {
+                "validation": [
+                  {
+                    "level": "error",
+                    "rules": [
+                      {
+                        "flag": "presence",
+                        "constraint": "required"
+                      }
+                    ]
+                  }
+                ],
+                "fields": [
+                  {
+                    "options": {
+                      "hotspot": true
+                    },
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "presence",
+                            "constraint": "required"
+                          },
+                          {
+                            "flag": "assetRequired",
+                            "constraint": {
+                              "assetType": "image"
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "fields": [
+                      {
+                        "validation": [
+                          {
+                            "level": "error",
+                            "rules": [
+                              {
+                                "flag": "presence",
+                                "constraint": "required"
+                              }
+                            ]
+                          }
+                        ],
+                        "name": "alt",
+                        "type": "string",
+                        "title": "Alternative text"
+                      }
+                    ],
+                    "name": "image",
+                    "type": "image"
+                  },
+                  {
+                    "initialValue": "View Projects",
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "presence",
+                            "constraint": "required"
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "label",
+                    "type": "string",
+                    "title": "Link label"
+                  },
+                  {
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "regex",
+                            "constraint": {
+                              "pattern": "/^\\d{4}$/",
+                              "invert": false
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "name": "year",
+                    "type": "string",
+                    "title": "Header year"
+                  },
+                  {
+                    "validation": [
+                      {
+                        "level": "error",
+                        "rules": [
+                          {
+                            "flag": "custom"
+                          }
+                        ]
+                      }
+                    ],
+                    "description": "Leave blank until the case study is available.",
+                    "name": "href",
+                    "type": "string",
+                    "title": "Project destination"
+                  }
+                ],
+                "name": "project",
+                "type": "object",
+                "title": "Featured project card"
+              }
+            ],
+            "type": "object",
+            "name": "homeService"
+          }
+        ],
+        "name": "services",
+        "type": "array",
+        "title": "Service tabs"
+      },
+      {
+        "initialValue": [
+          "Jewellery",
+          "Health & Wellness",
+          "Real Estate",
+          "Food & Beverage"
+        ],
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              },
+              {
+                "flag": "min",
+                "constraint": 1
+              }
+            ]
+          }
+        ],
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "industries",
+        "type": "array"
+      },
+      {
+        "initialValue": {
+          "label": "View All Industries",
+          "href": "/industries"
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "fields": [
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              }
+            ],
+            "name": "label",
+            "type": "string"
+          },
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  },
+                  {
+                    "flag": "custom"
+                  }
+                ]
+              }
+            ],
+            "description": "Use a relative site path or an HTTPS URL.",
+            "name": "href",
+            "type": "string",
+            "title": "Industries destination"
+          }
+        ],
+        "name": "industriesLink",
+        "type": "object",
+        "title": "View All Industries link"
+      }
+    ],
+    "name": "homeServices",
+    "type": "document",
+    "title": "Homepage Our Services"
+  }
+]
