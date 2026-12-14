@@ -1,8 +1,11 @@
+import type { IndustryHeroBlob } from "./industry-hero";
 import type { ServicesHeroImage } from "@/sanity/services";
 
 type Copy = { title: string; description: string };
 export type IndustrySpecialtyContent = {
   heroTitle?: string;
+  heroActionLabel?: string;
+  heroBlobs?: IndustryHeroBlob[];
   heroDescription?: string;
   heroImages?: ServicesHeroImage[];
   problem?: { heading?: string; statement?: string; actionLabel?: string; points?: Copy[] };

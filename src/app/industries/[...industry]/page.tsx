@@ -5,7 +5,8 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { pageMetadata } from "@/lib/seo";
 import { getIndustrySpecialty } from "@/sanity/industry-specialty";
 import { getIndustrySpecialtyProjects } from "@/sanity/projects";
-import { ServicesHero } from "@/components/services/services-hero";
+import { IndustryHero } from "@/components/industries/industry-hero";
+import { getDefaultIndustryHeroBlobs } from "@/content/industry-hero";
 import { IndustrySpecialtySections } from "@/components/industries/industry-specialty";
 import { OutcomeSection } from "@/components/services/outcome-section";
 import { Showcase } from "@/components/home/showcase";
@@ -48,7 +49,7 @@ export default async function IndustryPage({ params }: Props) {
   const { slug, title } = await resolve((await params).industry);
   const [content, projects] = await Promise.all([getIndustrySpecialty(slug), getIndustrySpecialtyProjects()]);
   return <><main id="main">
-    <ServicesHero industry title={content.heroTitle || title} description={content.heroDescription} images={content.heroImages} />
+    <IndustryHero industryLabel={title} description={content.heroDescription} title={content.heroTitle || title} blobs={content.heroBlobs ?? getDefaultIndustryHeroBlobs(slug)} />
     <IndustrySpecialtySections content={content} />
     <OutcomeSection content={content.outcome} showStats={false} />
     <Showcase variant="industries" projects={projects} />

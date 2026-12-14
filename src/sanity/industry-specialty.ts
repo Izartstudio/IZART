@@ -1,5 +1,7 @@
 import "server-only";
 
+import { getDefaultIndustryHeroBlobs } from "@/content/industry-hero";
+
 import { createClient } from "@sanity/client";
 import { cache } from "react";
 import { seededIndustryFaqs, skincareContent, type IndustrySpecialtyContent } from "@/content/industry-specialty";
@@ -20,23 +22,28 @@ const client = process.env.SANITY_PROJECT_ID ? createClient({
 }) : null;
 
 export const getIndustrySpecialty = cache(async (slug: string): Promise<IndustrySpecialtyContent> => {
-  const fallback: IndustrySpecialtyContent = slug === "skincare-cosmetics" ? skincareContent : {
+  const fallback: IndustrySpecialtyContent = slug === "skincare-cosmetics" ? { ...skincareContent } : {
     problem: skincareContent.problem,
     findings: {
       title: skincareContent.findings?.title,
       intro: skincareContent.findings?.intro,
     },
   };
+  fallback.heroBlobs = getDefaultIndustryHeroBlobs(slug);
   if (!client) return fallback;
   try {
     const data = await client.fetch<IndustrySpecialtyQuery | null>(
-      '*[_type == "industrySpecialty" && specialty == $slug][0]{heroTitle,heroDescription,"heroImages":heroImages[defined(asset._ref)]{alt,"url":asset->url,hotspot},problem,findings,outcome,whyUs,faqs}',
+      '*[_type == "industrySpecialty" && specialty == $slug][0]{heroTitle,heroActionLabel,heroBlobs,heroDescription,"heroImages":heroImages[defined(asset._ref)]{alt,"url":asset->url,hotspot},problem,findings,outcome,whyUs,faqs}',
       { slug }, { next: { revalidate: 60 } },
     );
     if (!data) return fallback;
     return {
       ...data,
       heroTitle: data.heroTitle || fallback.heroTitle,
+      heroBlobs: data.heroBlobs?.length ? data.heroBlobs.slice(0, 6).map((blob, index) => ({
+        ...fallback.heroBlobs![index % fallback.heroBlobs!.length],
+        ...Object.fromEntries(Object.entries(blob).filter(([, value]) => value != null)),
+      })) : fallback.heroBlobs,
       heroImages: data.heroImages?.length === 7 ? data.heroImages.map(({ hotspot, ...image }) => ({
         ...image,
         position: hotspot ? `${hotspot.x * 100}% ${hotspot.y * 100}%` : undefined,
