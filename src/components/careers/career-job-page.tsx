@@ -29,10 +29,10 @@ export async function CareerJobPage({ job }: { job: CareerJob }) {
         <section id="about"><h2>{job.aboutTitle}</h2>{job.aboutCopy.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</section>
         <section id="team"><h2>{job.teamTitle}</h2>{job.teamCopy.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</section>
         <section id="responsibilities" className="career-detail__list"><h2>{job.responsibilitiesTitle}</h2>
-          <ol>{job.responsibilities.map((item, index) => <li key={index}><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}</ol>
+          <ol>{job.responsibilities.map((item, index) => <li key={index}><p>{item}</p></li>)}</ol>
         </section>
         {job.requirements.length > 0 && <section id="requirements" className="career-detail__list"><h2>{job.requirementsTitle}</h2>
-          <ol>{job.requirements.map((item, index) => <li key={index}><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}</ol>
+          <ol>{job.requirements.map((item, index) => <li key={index}><p>{item}</p></li>)}</ol>
         </section>}
         <SiteButton className="career-detail__back" href="/careers"><span aria-hidden="true">←</span> {copy.back}</SiteButton>
       </div>

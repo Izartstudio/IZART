@@ -7,11 +7,12 @@ const copyItems = (name: string, title: string) => defineField({
   of: [defineArrayMember({ type: "object", fields: [string("title", "Title"), text("description", "Description")] })],
 });
 const highlighted = (name: string, title: string) => defineField({
-  name, title, type: "text", rows: 4, description: "Wrap text in **double asterisks** to highlight it in green.",
+  name, title, type: "text", rows: 4, description: "Wrap text in **double asterisks** to emphasize it.",
 });
 
 export const industrySpecialty = defineType({
   name: "industrySpecialty", title: "Industry Specialty Pages", type: "document",
+  fieldsets: [{ name: "hero", title: "Hero", options: { collapsible: true, collapsed: false } }],
   fields: [
     defineField({
       name: "specialty", title: "Specialty URL slug", type: "string",
@@ -26,10 +27,22 @@ export const industrySpecialty = defineType({
         return count === 0 || "A page already exists for this specialty.";
       }),
     }),
-    string("heroTitle", "Hero heading"),
-    defineField({ name: "heroActionLabel", title: "Hero button label", type: "string", initialValue: "Get Quote" }),
+    defineField({ name: "heroIndustryLabel", title: "Large bottom heading", type: "string", fieldset: "hero", description: "Defaults to the industry name. Automatically fits on one line." }),
+    defineField({ name: "heroTitle", title: "Small specialty statement", type: "text", rows: 3, fieldset: "hero" }),
+    ...([
+      ["heroIndex", "Studio / expertise text", "Izart Studio\nIndustry expertise"],
+      ["heroDiscipline", "Strategy / identity text", "Brand strategy\nVisual identity"],
+      ["heroServices", "Services text", "Packaging design\nDigital experiences\nBuilt to stand out"],
+    ] as const).map(([name, title, initialValue]) => defineField({ name, title, type: "text", rows: 3, initialValue, fieldset: "hero", description: "Each new line is shown as a separate line in the hero." })),
+    defineField({ name: "heroDescription", title: "Hero description", type: "text", rows: 4, fieldset: "hero" }),
+    defineField({ name: "heroScrollLabel", title: "Explore label", type: "string", initialValue: "Explore this industry", fieldset: "hero" }),
+    ...([
+      ["heroShowFrame", "Show white frame"],
+      ["heroShowGrid", "Show background grid"],
+      ["heroAnimateBlobs", "Animate blobs"],
+    ] as const).map(([name, title]) => defineField({ name, title, type: "boolean", initialValue: true, fieldset: "hero" })),
     defineField({
-      name: "heroBlobs", title: "Hero background blobs", type: "array",
+      name: "heroBlobs", title: "Hero background blobs", type: "array", fieldset: "hero",
       description: "Customize this page’s colors and movement. Positions use percentages of the hero: 0 is left/top, 100 is right/bottom. Each blob drifts to its end position and back. Leave empty to automatically generate 2–4 blobs with flowing irregular shapes, occasional soft connections, dark gaps between groups, and varied colors, sizes, positions, directions and speeds for this page. The arrangement stays consistent on refresh. Skincare keeps the red palette from the reference. Add blobs here to override the generated design.",
       validation: rule => rule.max(6),
       of: [defineArrayMember({
@@ -43,12 +56,12 @@ export const industrySpecialty = defineType({
           defineField({ name: "rotation", title: "Rotation (degrees)", type: "number", validation: rule => rule.min(-180).max(180) }),
           defineField({ name: "blur", title: "Blur (px)", type: "number", validation: rule => rule.required().min(0).max(160) }),
           defineField({ name: "opacity", title: "Opacity (0–1)", type: "number", validation: rule => rule.required().min(0).max(1) }),
+          defineField({ name: "delay", title: "Animation delay (seconds)", description: "Use the same duration and delay on blobs that should move together. Negative values start partway through the motion.", type: "number", validation: rule => rule.min(-240).max(120) }),
           defineField({ name: "duration", title: "Travel time (seconds, one way)", type: "number", validation: rule => rule.required().min(10).max(120) }),
         ],
         preview: { select: { color: "color", x: "x", y: "y" }, prepare: ({ color, x, y }) => ({ title: color || "Blob", subtitle: `Starts at ${x}%, ${y}%` }) },
       })],
     }),
-    defineField({ name: "heroDescription", title: "Legacy hero description", type: "text", hidden: true }),
     defineField({
       name: "heroImages", title: "Legacy hero images", type: "array", hidden: true,
       description: "Add seven images. The fourth starts in the center card.",

@@ -1,3 +1,27 @@
+export type IndustryHeroSettings = {
+  heroIndustryLabel?: string;
+  heroIndex?: string;
+  heroDiscipline?: string;
+  heroServices?: string;
+  heroScrollLabel?: string;
+  heroShowFrame?: boolean;
+  heroShowGrid?: boolean;
+  heroAnimateBlobs?: boolean;
+};
+
+export function getDefaultIndustryHeroSettings(industryLabel: string) {
+  return {
+    heroIndustryLabel: industryLabel,
+    heroIndex: "Izart Studio\nIndustry expertise",
+    heroDiscipline: "Brand strategy\nVisual identity",
+    heroServices: "Packaging design\nDigital experiences\nBuilt to stand out",
+    heroScrollLabel: "Explore this industry",
+    heroShowFrame: true,
+    heroShowGrid: true,
+    heroAnimateBlobs: true,
+  };
+}
+
 export type IndustryHeroBlob = {
   _key?: string;
   color: string;

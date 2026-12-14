@@ -22,13 +22,6 @@ export async function IndustrySpecialtySections({ content }: { content: Industry
       <SectionLabel id="industry-problem-title" title={problem?.heading || copy.problemHeading} />
       {problem?.statement && <p className={styles.statement}><Highlights text={problem.statement} /></p>}
       <SiteButton variant="solid" className={styles.contact} href="/contact" icon={<ArrowIcon />}>{problem?.actionLabel || copy.contactAction}</SiteButton>
-      {Boolean(problem?.points?.length) && <ol className={styles.points}>
-        {problem?.points?.map((point, index) => <li key={index}>
-          <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-          <h3>{point.title}</h3>
-          <p>{point.description}</p>
-        </li>)}
-      </ol>}
     </section>
     <IndustryFindings content={findings} label={<SectionLabel id="industry-findings-title" title={findings?.heading || copy.findingsHeading} />}
       takeaway={findings?.takeaway ? <Highlights text={findings.takeaway} /> : undefined} />

@@ -126,7 +126,6 @@ export function BrandProcess({ steps, heading, variant = "default", id }: Proces
             <span>{step.weekEnd}</span>
           </div>
           <div className="brand-process__content">
-            <strong>{step.number}</strong>
             <h3>{step.title}</h3>
             <p>{step.description}</p>
           </div>

@@ -34,10 +34,9 @@ export function WhyUs() {
     <SectionLabel id="industries-why-us" title={copy.heading} />
     <p className={styles.intro}>{copy.introduction}</p>
     <ol className={styles.reasons} role="list">
-      {reasons.map((reason, index) => <li key={reason.title}>
+      {reasons.map((reason) => <li key={reason.title}>
         <h3>{reason.title}</h3>
         <p>{reason.description}</p>
-        <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
       </li>)}
     </ol>
   </section>;

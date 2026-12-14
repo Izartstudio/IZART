@@ -33,7 +33,7 @@ export const getIndustrySpecialty = cache(async (slug: string): Promise<Industry
   if (!client) return fallback;
   try {
     const data = await client.fetch<IndustrySpecialtyQuery | null>(
-      '*[_type == "industrySpecialty" && specialty == $slug][0]{heroTitle,heroActionLabel,heroBlobs,heroDescription,"heroImages":heroImages[defined(asset._ref)]{alt,"url":asset->url,hotspot},problem,findings,outcome,whyUs,faqs}',
+      '*[_type == "industrySpecialty" && specialty == $slug][0]{heroTitle,heroIndustryLabel,heroIndex,heroDiscipline,heroServices,heroScrollLabel,heroShowFrame,heroShowGrid,heroAnimateBlobs,heroBlobs,heroDescription,"heroImages":heroImages[defined(asset._ref)]{alt,"url":asset->url,hotspot},problem,findings,outcome,whyUs,faqs}',
       { slug }, { next: { revalidate: 60 } },
     );
     if (!data) return fallback;

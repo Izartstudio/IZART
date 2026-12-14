@@ -91,7 +91,7 @@ export function IndustryDirectory({ content }: { content: IndustryDirectoryConte
         }}
         onWheel={releaseDestination} onTouchStart={releaseDestination} onPointerDown={releaseDestination} onKeyDown={releaseDestination} onFocus={releaseDestination}>
         {groups.map(({ title, slug, specialties }, index) => <section className={styles.group} data-active={index === active} key={slug} id={`directory-${slug}`}>
-          <h3><span data-active={index === active}>{String(index + 1).padStart(2, "0")}</span>{title}</h3>
+          <h3>{title}</h3>
           <ul>
             {specialties.map(item => <li key={item.slug}><Link href={`/industries/${item.slug}`}>{item.title} <span aria-hidden="true">→</span></Link></li>)}
           </ul>
@@ -102,7 +102,6 @@ export function IndustryDirectory({ content }: { content: IndustryDirectoryConte
     {groups.map((item, index) => item.artwork?.url && <figure className={styles.preview} data-active={index === featured} aria-hidden={index !== featured} key={item.slug}>
       <div className={styles.frame}>
         <ArtworkStrip />
-        <span className={styles.frameNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
         <div className={styles.artwork}>
           <Image src={item.artwork.url} fill
             sizes="(max-width: 767px) 90vw, (max-width: 1050px) 40vw, 34vw" alt={item.artwork.alt || ""} />

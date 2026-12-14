@@ -18,7 +18,15 @@ function MarqueeGroup({ duplicate = false }: { duplicate?: boolean }) {
 }
 
 export async function SiteFooter() {
-  const { footer: copy } = await getSiteCopy();
+  const { footer } = await getSiteCopy();
+  const cleanHeading = (heading: string) => heading.replace(/\s*[/–—-]?\s*0\d+\s*$/, "");
+  const copy = {
+    ...footer,
+    studioHeading: cleanHeading(footer.studioHeading),
+    exploreHeading: cleanHeading(footer.exploreHeading),
+    discoverHeading: cleanHeading(footer.discoverHeading),
+    connectHeading: cleanHeading(footer.connectHeading),
+  };
   const exploreLinks = [
     [copy.work, "/projects"], [copy.authors, "/authors"],
     [copy.blog, "/blogs"], [copy.contact, "/contact"],

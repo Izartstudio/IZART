@@ -27,7 +27,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: auto auto minmax(0, 15.625rem);
+  grid-template-columns: auto minmax(0, 15.625rem);
   justify-content: start;
   align-items: center;
   gap: clamp(1.25rem, 4vw, 4.75rem);
@@ -53,6 +53,6 @@
 @media (max-width: 620px) {
   .intro { flex-direction: column; }
   .intro p { width: min(100%, 30rem); }
-  .row { grid-template-columns: 2.125rem minmax(0, 1fr); gap: 0.5rem 0.75rem; }
-  .description { grid-column: 2; }
+  .row { grid-template-columns: minmax(0, 1fr); gap: 0.5rem 0.75rem; }
+  .description { grid-column: 1; }
 }

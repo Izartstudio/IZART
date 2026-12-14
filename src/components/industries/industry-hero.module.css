@@ -77,7 +77,7 @@
   line-height: 1.5;
   text-transform: uppercase;
 }
-.editorial p { margin: 0; }
+.editorial p { margin: 0; white-space: pre-line; }
 .index { grid-column: 4 / 7; grid-row: 1; }
 .discipline { grid-column: 2 / 4; grid-row: 2; text-align: right; }
 .specialty { grid-column: 4 / 7; grid-row: 3; max-width: 15rem; }
@@ -125,3 +125,5 @@
 @media (prefers-reduced-motion: reduce) {
   .blob { animation: none; }
 }
+
+.background[data-animated="false"] .blob { animation: none; }

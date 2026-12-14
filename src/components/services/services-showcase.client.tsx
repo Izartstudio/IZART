@@ -88,11 +88,11 @@ export function ServicesShowcase({ circularCursor = true, stickyIntro: pinIntro 
         <div className={styles.entryFade} aria-hidden="true" />
         {stickyIntro && introContent}
         <div className={styles.content}>
-          {previous && <p className={styles.previous} aria-hidden="true">{String(active).padStart(2,"0")}{"//"} &nbsp; {previous.title}</p>}
+          {previous && <p className={styles.previous} aria-hidden="true">{previous.title}</p>}
           <div className={styles.timeline} aria-hidden="true"><span ref={fillRef} className={styles.fill} /></div>
           <div className={styles.copies}>
             {showcaseServices.map((service, index) => <div className={styles.copy} key={service.slug} data-active={active === index} aria-hidden={active !== index} inert={active !== index}>
-              <h3><span>{String(index + 1).padStart(2,"0")}{"//"}</span><span>{service.title}</span></h3>
+              <h3><span>{service.title}</span></h3>
               <div className={styles.details}><p className={styles.description}>{service.description}</p>{(!circularCursor || mobile) && <SiteButton custom className={`site-button ${styles.learn}`} href={service.href} aria-label={`Learn more about ${service.title}`}>Learn More <span aria-hidden="true">→</span></SiteButton>}</div>
             </div>)}
           </div>

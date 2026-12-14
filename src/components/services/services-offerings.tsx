@@ -18,9 +18,8 @@ export function ServicesOfferings({ heading = "Services", introduction, offering
       <p>{introduction}</p>
     </header>
     <ol className={styles.list}>
-      {offerings.map(({ title, description, href }, index) => <li key={href}>
+      {offerings.map(({ title, description, href }) => <li key={href}>
         <Link href={href} className={styles.row}>
-          <span className={styles.number} aria-hidden="true">[{String(index + 1).padStart(2, "0")}]</span>
           <span className={styles.title}>{title}</span>
           {description && <span className={styles.description}>{description}</span>}
         </Link>

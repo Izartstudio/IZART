@@ -49,7 +49,7 @@ export default async function IndustryPage({ params }: Props) {
   const { slug, title } = await resolve((await params).industry);
   const [content, projects] = await Promise.all([getIndustrySpecialty(slug), getIndustrySpecialtyProjects()]);
   return <><main id="main">
-    <IndustryHero industryLabel={title} description={content.heroDescription} title={content.heroTitle || title} blobs={content.heroBlobs ?? getDefaultIndustryHeroBlobs(slug)} />
+    <IndustryHero settings={content} industryLabel={title} description={content.heroDescription} title={content.heroTitle || title} blobs={content.heroBlobs ?? getDefaultIndustryHeroBlobs(slug)} />
     <IndustrySpecialtySections content={content} />
     <OutcomeSection content={content.outcome} showStats={false} />
     <Showcase variant="industries" projects={projects} />
