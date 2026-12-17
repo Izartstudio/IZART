@@ -5,7 +5,7 @@ import { useSiteCopy } from "./site-copy-provider.client";
 import { HomeLink } from "@/components/site/home-link.client";
 import Image from "next/image";
 import { NavigationContrast } from "./navigation-contrast";
-import Link from "next/link";
+import Link from "@/components/site/transition-link.client";
 import { usePathname } from "next/navigation";
 import type { MouseEvent } from "react";
 import { useEffect, useState, useRef } from "react";

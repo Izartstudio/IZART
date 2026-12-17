@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useSiteCopy } from "@/components/site/site-copy-provider.client";
 import { SiteButton } from "@/components/site/site-button";
-import Link from 'next/link';
+import Link from '@/components/site/transition-link.client';
 import { useState } from 'react';
 import type { BlogPost } from '@/sanity/blogs';
 type BlogCard = Pick<BlogPost, 'slug' | 'title' | 'author' | 'image' | 'imageAlt'> & { excerpt?: string };

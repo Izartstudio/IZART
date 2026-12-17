@@ -1,6 +1,6 @@
 import { getSiteCopy } from "@/sanity/site-copy";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/transition-link.client";
 import { SocialIcon } from "./social-icon";
 import { FooterImageCycle } from "./footer-image-cycle.client";
 

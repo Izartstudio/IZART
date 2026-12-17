@@ -3,7 +3,7 @@ import { FaqSection } from "@/components/site/faq-section.client";
 import { getSiteCopy } from "@/sanity/site-copy";
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/components/site/transition-link.client';
 import { JsonLd } from '@/components/seo/json-ld';
 import { absoluteUrl, breadcrumbData, pageMetadata } from '@/lib/seo';
 import { notFound } from 'next/navigation';

@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/site/transition-link.client";
 import { ArtworkStrip } from "@/components/site/artwork-strip";
 import { SiteButton, ArrowIcon } from "@/components/site/site-button";
 import { ProjectImageView } from "@/components/project/project-image";

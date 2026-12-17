@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { isSanityPortfolioImage, portfolioImageLoader } from "../portfolio-image";
-import Link from "next/link";
+import Link from "@/components/site/transition-link.client";
 import type { RefObject, ReactNode, CSSProperties } from "react";
 import type { ListingProject, ProjectsView } from "../project-types";
 import { ProjectPagination } from "./project-pagination";

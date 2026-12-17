@@ -1,7 +1,7 @@
 import { showcaseArtwork } from "@/content/showcase-artwork";
 import { getSiteCopy } from "@/sanity/site-copy";
 import { SiteButton } from "@/components/site/site-button";
-import Link from "next/link";
+import Link from "@/components/site/transition-link.client";
 import Image from "next/image";
 import type { HomepageProject } from "@/sanity/projects";
 import { PointToPixel } from "./point-to-pixel";

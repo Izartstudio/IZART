@@ -3,6 +3,7 @@ import { SiteCopyProvider } from "@/components/site/site-copy-provider.client";
 import { getMenuProject } from "@/sanity/projects";
 import type { Metadata } from "next";
 import { SiteNavigation } from "@/components/site/site-navigation";
+import { PageTransition } from "@/components/site/page-transition.client";
 import { SiteMotion } from "@/components/site/site-motion.client";
 import { LocalWebVitals } from "@/components/site/local-web-vitals.client";
 import { site } from "@/lib/site";
@@ -23,6 +24,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     <a className="skip-link" href="#main">{copy.utility.skipLink}</a>
     <SiteNavigation project={project} />
     {children}
+    <PageTransition />
     <SiteMotion />
     <LocalWebVitals />
   </SiteCopyProvider></body></html>;

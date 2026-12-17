@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/site/transition-link.client";
 import type { ComponentProps } from "react";
 import { restartHome } from "@/components/home/home-navigation";
 

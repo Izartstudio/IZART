@@ -2,7 +2,7 @@
 
 import { useSectionCursor } from "@/hooks/use-section-cursor";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/transition-link.client";
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { ArrowIcon, SiteButton, SiteButtonBadge } from "@/components/site/site-button";
 import { ScrollIndicator } from "@/components/site/scroll-indicator";
@@ -170,6 +170,9 @@ export function HomeServices({ content, mobileArtwork }: { content: HomeServices
                 aria-labelledby={`${id}-tab-${index}`} hidden />
             ))}
           </div>
+          <Link className={`${styles.learn} service-learn-target`} href={service.href} aria-label={`${learnMoreLabel} about ${service.title}`}>
+            <SiteButtonBadge className={styles.learnText}>{learnMoreLabel} <span aria-hidden="true">→</span></SiteButtonBadge>
+          </Link>
           <div className={styles.steps} aria-hidden="true">
             {services.map((service, index) => <i key={service.id} data-active={active === index} />)}
           </div>
@@ -192,9 +195,6 @@ function ServiceDetails({ service, learnMoreLabel }: { service: HomeService; lea
     <div className={styles.details}>
       <h3>{service.title}</h3>
       <p>{service.description}</p>
-      <Link className={`${styles.learn} service-learn-target`} href={service.href} aria-label={`${learnMoreLabel} about ${service.title}`}>
-        <SiteButtonBadge className={styles.learnText}>{learnMoreLabel} <span aria-hidden="true">→</span></SiteButtonBadge>
-      </Link>
       <SiteButton variant="pixel" className={styles.mobileLearn} href={service.href} icon={<ArrowIcon />}>{learnMoreLabel}</SiteButton>
     </div>
   );

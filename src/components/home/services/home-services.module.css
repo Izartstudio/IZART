@@ -62,6 +62,7 @@
 
 .tabs {
   position: relative;
+  z-index: 2;
   display: flex;
   align-items: stretch;
   justify-content: space-between;
@@ -97,7 +98,9 @@
 
 .panels {
   position: relative;
+  z-index: 2;
   min-height: 0;
+  pointer-events: none;
 }
 
 .panel:not([hidden]) {
@@ -127,6 +130,7 @@
 
 .learn {
   position: absolute;
+  z-index: 1;
   inset: 0;
   text-decoration: none;
 }
@@ -244,6 +248,7 @@
   }
   .learn, .cursor, .scrollCue { display: none; }
   .mobileLearn {
+    pointer-events: auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;

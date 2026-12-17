@@ -1,5 +1,5 @@
 import { ButtonPixels } from "./button-pixels.client";
-import Link from "next/link";
+import Link from "@/components/site/transition-link.client";
 import type { ComponentProps, ReactNode } from "react";
 
 type Appearance = { children: ReactNode; icon?: ReactNode; custom?: boolean; variant?: "pixel" | "solid" };

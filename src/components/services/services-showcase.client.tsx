@@ -1,7 +1,7 @@
 "use client";
 import { SiteButton } from "@/components/site/site-button";
 
-import Link from "next/link";
+import Link from "@/components/site/transition-link.client";
 import { ScrollIndicator } from "@/components/site/scroll-indicator";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { showcaseServices as defaultShowcaseServices, serviceScrollState, type ShowcaseService } from "./service-showcase-data";

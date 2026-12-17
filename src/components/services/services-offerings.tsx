@@ -1,5 +1,5 @@
 import { SectionLabel } from "@/components/site/section-label";
-import Link from "next/link";
+import Link from "@/components/site/transition-link.client";
 import { useId } from "react";
 import styles from "./services-offerings.module.css";
 
